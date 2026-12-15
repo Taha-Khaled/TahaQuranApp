@@ -228,8 +228,8 @@ explaining why. Repeat with location services off and with "don't ask again".
   (entries with only an English name after them, by English name).
 - **FR-011**: Each step's filter box MUST filter its list as the user types, matching the start of
   any word of the entry's Arabic or English name (for an Egyptian governorate, also its capital's
-  name, so «الزقازيق» finds الشرقية), ignoring diacritics, letter case, and the differences between
-  أ إ آ ا, ة and ه, ى and ي. With no matches, the step MUST show a line saying nothing was found.
+  name, so «الزقازيق» finds الشرقية), ignoring diacritics, letter case, a leading «ال» on a word (so
+  «شرق» finds الشرقية), and the differences between أ إ آ ا, ة and ه, ى and ي. With no matches, the step MUST show a line saying nothing was found.
   These filters are the only search in the app (constitution V).
 - **FR-012**: In each step the bottom button MUST be disabled until an entry is selected, then read
   «كمّل بـ» plus the selected name. In step 1 it opens step 2; in step 2 it saves the place
@@ -254,7 +254,8 @@ explaining why. Repeat with location services off and with "don't ask again".
   | No matches | «مفيش بلد بالاسم ده» | «مفيش محافظة بالاسم ده» | «مفيش منطقة بالاسم ده» |
 
   Reason lines above step 1: refused → «مفيش مشكلة، اختار مكانك من القايمة»; location off or not
-  found → «مقدرناش نحدد موقعك، اختار مكانك من القايمة».
+  found → «مقدرناش نحدد موقعك، اختار مكانك من القايمة». While the position is being found, the
+  tapped button («اسمح بالموقع» or «استخدم موقعي الحالي») is disabled and reads «بندوّر على موقعك…».
 
 ### Key Entities
 
