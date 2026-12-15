@@ -22,8 +22,8 @@ registration).
 
 **Primary Dependencies** (each with its reason in research.md):
 `@react-navigation/native`, `/bottom-tabs`, `/native-stack`, `react-native-screens`,
-`react-native-safe-area-context` (R2); `react-native-edge-to-edge` (R7);
-`react-native-bootsplash` (R8); `react-native-mmkv` (R9); `@react-native-firebase/app`,
+`react-native-safe-area-context` (R2); `@zoontek/react-native-navigation-bar` (R7);
+`react-native-bootsplash` (R8); `react-native-mmkv` + its required `react-native-nitro-modules` (R9); `@react-native-firebase/app`,
 `/crashlytics` (R10); `react-native-svg` (R12). Dev: Jest, `@testing-library/react-native`,
 ESLint (`@react-native/eslint-config`), Prettier.
 
@@ -118,7 +118,7 @@ tests/unit/                      # settings, theme, digits, tabs, crashReporting
 tests/components/                # TabBar, SettingsScreen
 scripts/
 ├── fetch-fonts.sh               # pinned URLs + SHA-256
-├── gen-icons.sh                 # adaptive icon, splash icon and name images
+├── gen-icons.js                 # adaptive icon, splash icon and name images
 └── gen-build-flags.js           # writes src/config/buildFlags.ts (postinstall + Gradle)
 licenses/fonts/                  # OFL (Plex, Amiri)
 .github/workflows/android.yml

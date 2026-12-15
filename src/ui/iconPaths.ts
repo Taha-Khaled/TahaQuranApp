@@ -1,0 +1,41 @@
+/**
+ * 24×24 stroke icons copied from docs/design/tokens.json (icons_svg_24x24_stroke).
+ * Each icon is a list of SVG elements. Add icons here as features need them.
+ */
+export type IconElement =
+  | { type: 'path'; d: string }
+  | { type: 'circle'; cx: number; cy: number; r: number };
+
+export const iconPaths = {
+  home: [{ type: 'path', d: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z' }],
+  book: [
+    { type: 'path', d: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z' },
+    { type: 'path', d: 'M5 17a3 3 0 0 1 3-3h11' },
+  ],
+  clock: [
+    { type: 'circle', cx: 12, cy: 12, r: 8 },
+    { type: 'path', d: 'M12 8v4l3 2' },
+  ],
+  open: [
+    { type: 'path', d: 'M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z' },
+    { type: 'path', d: 'M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z' },
+  ],
+  beads: [
+    { type: 'circle', cx: 12, cy: 5, r: 2 },
+    { type: 'circle', cx: 18, cy: 9, r: 2 },
+    { type: 'circle', cx: 18, cy: 16, r: 2 },
+    { type: 'circle', cx: 12, cy: 20, r: 2 },
+    { type: 'circle', cx: 6, cy: 16, r: 2 },
+    { type: 'circle', cx: 6, cy: 9, r: 2 },
+  ],
+  gear: [
+    { type: 'circle', cx: 12, cy: 12, r: 3 },
+    {
+      type: 'path',
+      d: 'M12 2.5l2 2.6 3.2-.6.9 3.1 3 1.4-1.2 3 1.2 3-3 1.4-.9 3.1-3.2-.6-2 2.6-2-2.6-3.2.6-.9-3.1-3-1.4 1.2-3-1.2-3 3-1.4.9-3.1 3.2.6z',
+    },
+  ],
+  back: [{ type: 'path', d: 'M9 6l6 6-6 6' }],
+} satisfies Record<string, IconElement[]>;
+
+export type IconName = keyof typeof iconPaths;

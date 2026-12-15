@@ -1,0 +1,4 @@
+<resources>
+    <!-- Launcher label when the phone is in Arabic (FR-016). -->
+    <string name="app_name">طه</string>
+</resources>

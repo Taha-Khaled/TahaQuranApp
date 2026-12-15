@@ -1,0 +1,44 @@
+/* Mocks for native modules that do not exist in the Jest environment. */
+
+jest.mock('react-native-safe-area-context', () =>
+  require('react-native-safe-area-context/jest/mock').default,
+);
+
+jest.mock('react-native-bootsplash', () => ({
+  hide: jest.fn().mockResolvedValue(undefined),
+  isVisible: jest.fn().mockReturnValue(false),
+  useHideAnimation: jest.fn().mockReturnValue({
+    container: {},
+    logo: { source: 0 },
+    brand: { source: 0 },
+  }),
+}));
+
+jest.mock('@zoontek/react-native-navigation-bar', () => ({
+  NavigationBar: () => null,
+}));
+
+jest.mock('react-native-mmkv', () => {
+  const store = new Map<string, string>();
+  return {
+    createMMKV: () => ({
+      getString: (key: string) => store.get(key),
+      set: (key: string, value: string) => {
+        store.set(key, value);
+      },
+      remove: (key: string) => store.delete(key),
+      clearAll: () => store.clear(),
+    }),
+  };
+});
+
+jest.mock('@react-native-firebase/app', () => ({
+  getApps: jest.fn().mockReturnValue([]),
+  getApp: jest.fn(),
+}));
+
+jest.mock('@react-native-firebase/crashlytics', () => ({
+  getCrashlytics: jest.fn(),
+  setCrashlyticsCollectionEnabled: jest.fn().mockResolvedValue(undefined),
+  crash: jest.fn(),
+}));

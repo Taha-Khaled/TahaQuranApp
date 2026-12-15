@@ -86,9 +86,13 @@ reason, as constitution principle V requires.
   Native's built-in `Appearance.setColorScheme` (`'unspecified'` for تلقائي), which sets Android's
   app night mode so native parts (system bars, native dialogs) follow. No custom native module.
   This call is made only after the launch screen is hidden (R8), and on every change in Settings.
-- **System bars**: `react-native-edge-to-edge` (`SystemBars` with `style` from the theme).
-  Reason: Android 15+ forces edge-to-edge, and this library gives one consistent behavior from
-  Android 8 up, with light/dark icons on both the status bar and the navigation bar (FR-007).
+- **System bars**: React Native's built-in edge-to-edge (`edgeToEdgeEnabled=true` in
+  `android/gradle.properties`, on in the 0.89 template), React Native's `StatusBar` for the status
+  bar icons, and `@zoontek/react-native-navigation-bar` (`NavigationBar barStyle`) for the button
+  navigation bar icons (FR-007). Reason: Android 15+ forces edge-to-edge, and React Native has no
+  API for the navigation bar's icon style. (Changed during implementation: the planned
+  `react-native-edge-to-edge` is deprecated since React Native 0.86, and its README points to these
+  two instead.)
   `react-native-safe-area-context` keeps the top bar and tab bar clear of cutouts and gesture areas.
 - **Considered**: a theming library (not needed for two fixed color sets); `StatusBar` from React
   Native alone (does not handle the navigation bar).
@@ -172,7 +176,7 @@ reason, as constitution principle V requires.
 - **Decision**: `react-native-svg` with an `Icon` component that draws the 24×24 stroke paths from
   `tokens.json` (`home`, `book`, `clock`, `beads`, `gear`, `back`…), stroke width 2, round caps,
   color from the theme. The launcher icon is an adaptive icon made from `assets/icon/taha-icon.svg`
-  by `scripts/gen-icons.sh` (vector drawable foreground, gold background).
+  by `scripts/gen-icons.js` (vector drawable foreground, gold background).
 - **Why**: the designs define icons as SVG paths; drawing them as is keeps them identical to the
   designs in both themes.
 - **Considered**: an icon font (extra build step, harder to keep identical).

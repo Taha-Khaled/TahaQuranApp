@@ -1,0 +1,8 @@
+node_modules/
+android/
+coverage/
+docs/
+data/
+.specify/
+.claude/
+package-lock.json

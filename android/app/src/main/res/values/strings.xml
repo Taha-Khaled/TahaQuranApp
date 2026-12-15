@@ -1,0 +1,4 @@
+<resources>
+    <!-- Launcher label for every phone language except Arabic (FR-016). -->
+    <string name="app_name">Taha</string>
+</resources>

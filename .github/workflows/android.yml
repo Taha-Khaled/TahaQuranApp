@@ -1,0 +1,69 @@
+# Builds an installable, debug-signed test APK on every push (FR-015, SC-004, constitution 1.1.1).
+name: Android test APK
+
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test -- --ci
+
+      # Crash reporting is on only when this secret exists (research R10).
+      - name: Firebase config (optional)
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        if: env.GOOGLE_SERVICES_JSON != ''
+        run: echo "$GOOGLE_SERVICES_JSON" | base64 --decode > android/app/google-services.json
+
+      - name: Build APK
+        working-directory: android
+        # Release build type (bundles the JS) signed with the committed debug key, so every test
+        # APK installs over the previous one. ARM only: every supported phone is ARM.
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a --no-daemon
+
+      - name: Name APK
+        id: name
+        run: |
+          BRANCH="${GITHUB_REF_NAME//\//-}"
+          NAME="taha-${BRANCH}-${GITHUB_SHA::7}"
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/app-release.apk "out/${NAME}.apk"
+          echo "name=${NAME}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.name.outputs.name }}
+          path: out/*.apk
+          retention-days: 30

@@ -1,0 +1,21 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- App theme after the launch screen. -->
+    <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+        <item name="android:windowBackground">@color/bootsplash_background</item>
+        <!-- Transparent button navigation bar; icon color set from JS (@zoontek/react-native-navigation-bar). -->
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+        <item name="enforceNavigationBarContrast">false</item>
+    </style>
+
+    <!-- Launch screen (FR-001): follows the phone's light/dark mode through values-night and
+         drawable-night resources, never the in-app theme. Written by hand: see scripts/gen-icons.js. -->
+    <style name="BootTheme" parent="Theme.BootSplash">
+        <item name="bootSplashBackground">@color/bootsplash_background</item>
+        <item name="bootSplashLogo">@drawable/bootsplash_logo</item>
+        <item name="bootSplashBrand">@drawable/bootsplash_brand</item>
+        <item name="postBootSplashTheme">@style/AppTheme</item>
+    </style>
+
+</resources>
