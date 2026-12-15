@@ -25,6 +25,11 @@ Backend (later): ASP.NET Core + SQL Server on MonsterASP, with an admin dashboar
 | `data/hadith_of_day.json` | 365 hadiths, one per day of the year (Jan 1 = day 1; Feb 29 uses day 365), matn only with source. |
 | `assets/adhan/` | The owner's own adhan recordings: `adhan_1/2/3.m4a` and `adhan_fajr.m4a` (has «الصلاة خير من النوم»). |
 | `assets/icon/taha-icon.svg` | App icon (calligraphy «طه» by the owner). |
+| `src/` | App code (TypeScript): `navigation/`, `screens/`, `ui/` (AppText, icons, controls), `theme/`, `settings/` (MMKV store), `crash/` (the only module that may import Firebase), `config/buildFlags.ts` (generated, not in git). Tests in `tests/`. |
+| `android/` | Native Android project (`app.taha.quran`): RTL forced, fonts, launch screen, adaptive icon. |
+| `scripts/` | `fetch-fonts.sh` (pinned fonts + checksums), `gen-icons.js` (icon and launch screen assets), `gen-build-flags.js` (writes `src/config/buildFlags.ts`). |
+| `licenses/` | Licenses of bundled third-party content (fonts now; more with later features). |
+| `.github/workflows/android.yml` | CI: typecheck, lint, tests, then a debug-signed test APK for every push (artifact `taha-<branch>-<sha7>`). Crashlytics only when the `GOOGLE_SERVICES_JSON` secret is set. |
 
 Not in the repo yet: the 17 hadith books (≈71 MB of diacritized text). They get a build script in
 the hadith feature. The Quran text, mushaf font, page data and city list also arrive with their
@@ -44,7 +49,7 @@ The app ships in 3 releases (section «خطة الإصدارات» in the claude
 
 Release 1 (no server):
 
-1. App shell — spec and plan written; next step is `/speckit-tasks`
+1. App shell — implemented on `001-app-shell`; waiting for the owner's phone check before merge
 2. First run
 3. Prayer times & qibla
 4. Adhan

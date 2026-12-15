@@ -60,3 +60,13 @@ Expected: all green, and an artifact `taha-<branch>-<sha>` with one APK.
 ## 5. Backup off
 
 `android/app/src/main/AndroidManifest.xml` has `android:allowBackup="false"`. (FR-014)
+
+## 6. Performance (T049, filled in from the owner's phone)
+
+Release build from CI, on a mid-range phone with Android 8 or newer. Fill in the results.
+
+| Check | Target | Phone / Android | Result |
+|---|---|---|---|
+| Cold start (app closed from recents) to Home drawn | ≤ 2 s (SC-001) | | |
+| Tab switch | ≤ 300 ms (SC-002) | | |
+| Appearance change applied to all visible screens | ≤ 1 s, kept after restart (SC-003) | | |

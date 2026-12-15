@@ -23,12 +23,20 @@ module.exports = {
             message: 'Use AppText from src/ui/AppText.tsx (ignores system font scale).',
           },
         ],
+        // Every Firebase call goes through the guard, so a build without the config file never
+        // touches Firebase (FR-013, research R10).
+        patterns: [
+          {
+            group: ['@react-native-firebase/*'],
+            message: 'Use src/crash/crashReporting.ts.',
+          },
+        ],
       },
     ],
   },
   overrides: [
     {
-      files: ['src/ui/AppText.tsx'],
+      files: ['src/ui/AppText.tsx', 'src/crash/crashReporting.ts'],
       rules: { 'no-restricted-imports': 'off' },
     },
   ],

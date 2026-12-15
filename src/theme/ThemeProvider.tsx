@@ -18,7 +18,7 @@ const ThemeContext = createContext<Theme>({
 });
 
 type Props = {
-  /** The user's choice. Until User Story 2 wires the settings, it stays 'auto'. */
+  /** The user's choice from Settings (default 'auto'). */
   appearance?: Appearance;
   children: React.ReactNode;
 };

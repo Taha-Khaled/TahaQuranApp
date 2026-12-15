@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import {
   DarkTheme,
   DefaultTheme,
@@ -7,8 +7,23 @@ import {
 } from '@react-navigation/native';
 import BootSplash from 'react-native-bootsplash';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { enableCrashReporting } from './crash/crashReporting';
 import { RootNavigator } from './navigation/RootNavigator';
+import { applyNativeAppearance, getSettings, useSettings } from './settings/store';
 import { ThemeProvider, useTheme } from './theme/ThemeProvider';
+
+/**
+ * Hides the launch screen once the first screen has drawn, then tells Android the stored mode.
+ * Never before: the launch screen always follows the phone's own mode (research R7, R8;
+ * US2 scenario 3).
+ */
+async function hideLaunchScreen() {
+  try {
+    await BootSplash.hide({ fade: true });
+  } finally {
+    applyNativeAppearance(getSettings().appearance);
+  }
+}
 
 function Navigation() {
   const { scheme, colors } = useTheme();
@@ -29,22 +44,22 @@ function Navigation() {
   }, [scheme, colors]);
 
   return (
-    <NavigationContainer
-      theme={navigationTheme}
-      // The launch screen stays until the first screen has drawn, so there is no blank frame
-      // (research R8).
-      onReady={() => {
-        BootSplash.hide({ fade: true });
-      }}>
+    <NavigationContainer theme={navigationTheme} onReady={hideLaunchScreen}>
       <RootNavigator />
     </NavigationContainer>
   );
 }
 
 export function App() {
+  const { appearance } = useSettings();
+
+  useEffect(() => {
+    enableCrashReporting();
+  }, []);
+
   return (
     <SafeAreaProvider>
-      <ThemeProvider>
+      <ThemeProvider appearance={appearance}>
         <Navigation />
       </ThemeProvider>
     </SafeAreaProvider>

@@ -8,7 +8,8 @@ export type TabParamList = {
   Adhkar: undefined;
 };
 
-/** contracts/navigation.md. User Story 2 adds `Settings`. */
+/** contracts/navigation.md. */
 export type RootStackParamList = {
   Tabs: NavigatorScreenParams<TabParamList>;
+  Settings: undefined;
 };

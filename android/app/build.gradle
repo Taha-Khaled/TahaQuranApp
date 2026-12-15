@@ -2,6 +2,28 @@ apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 
+// Crash reporting is on only when the Firebase config file exists. It is not in the repo; CI
+// writes it from the GOOGLE_SERVICES_JSON secret when that secret is set (research R10).
+if (file("google-services.json").exists()) {
+    apply plugin: "com.google.gms.google-services"
+    apply plugin: "com.google.firebase.crashlytics"
+}
+
+// Writes src/config/buildFlags.ts before the JS bundle is built. Pass -PstoreBuild=true for a
+// store build: it turns off the hidden test crash (research R10).
+def storeBuild = (findProperty("storeBuild") ?: "false").toString() == "true"
+def genBuildFlags = tasks.register("genBuildFlags", Exec) {
+    workingDir rootProject.file("..")
+    def cmd = ["node", "scripts/gen-build-flags.js"]
+    if (storeBuild) {
+        cmd += "--store-build"
+    }
+    commandLine cmd
+}
+tasks.matching { it.name.startsWith("createBundle") && it.name.endsWith("JsAndAssets") }.configureEach {
+    dependsOn genBuildFlags
+}
+
 /**
  * This is the configuration block to customize your React Native Android app.
  * By default you don't need to apply any configuration, just uncomment the lines you need.

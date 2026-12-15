@@ -6,8 +6,8 @@ import { RoundButton, ScreenHeader } from '../ui/ScreenHeader';
 import { PLACEHOLDER_LINE } from './PlaceholderScreen';
 
 type Props = {
-  /** Opens Settings. Wired in User Story 2 (T037). */
-  onOpenSettings?: () => void;
+  /** Opens Settings (the gear, contracts/navigation.md). */
+  onOpenSettings: () => void;
 };
 
 /** Home (S01Home top row): greeting and the gear; the rest comes with later features. */
@@ -18,6 +18,7 @@ export function HomeScreen({ onOpenSettings }: Props) {
       <ScreenHeader
         title="السلام عليكم"
         titleSize={24}
+        layout="home"
         end={
           <RoundButton
             icon="gear"

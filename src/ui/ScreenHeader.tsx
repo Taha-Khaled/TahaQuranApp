@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from './AppText';
@@ -45,6 +45,12 @@ type Props = {
   end?: React.ReactNode;
   /** Extra content under the title (e.g. a subtitle). */
   children?: React.ReactNode;
+  /** Hidden action on a long press of the title (test crash on Settings). Nothing visible. */
+  onTitleLongPress?: () => void;
+  /** Long press duration in ms. */
+  titleLongPressMs?: number;
+  /** Design spacing: S01 Home is 28 top / 8 bottom, aligned to the top; S11 is 24 / 12, centered. */
+  layout?: 'home' | 'screen';
 };
 
 export function ScreenHeader({
@@ -54,20 +60,41 @@ export function ScreenHeader({
   start,
   end,
   children,
+  onTitleLongPress,
+  titleLongPressMs = 3000,
+  layout = 'screen',
 }: Props) {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
+  const titleText = (
+    <AppText
+      accessibilityRole="header"
+      weight={700}
+      size={titleSize}
+      color={colors[titleColor]}>
+      {title}
+    </AppText>
+  );
   return (
-    <View style={[styles.row, { paddingTop: insets.top + 12 }]}>
+    <View
+      style={[
+        styles.row,
+        layout === 'home' ? styles.home : styles.screen,
+        { paddingTop: insets.top + (layout === 'home' ? 28 : 24) },
+      ]}>
       {start}
       <View style={styles.titleBlock}>
-        <AppText
-          accessibilityRole="header"
-          weight={700}
-          size={titleSize}
-          color={colors[titleColor]}>
-          {title}
-        </AppText>
+        {onTitleLongPress ? (
+          <Pressable
+            accessible={false}
+            delayLongPress={titleLongPressMs}
+            onLongPress={onTitleLongPress}
+            testID="screen-header-title">
+            {titleText}
+          </Pressable>
+        ) : (
+          titleText
+        )}
         {children}
       </View>
       {end}
@@ -78,11 +105,11 @@ export function ScreenHeader({
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
-    alignItems: 'center',
     gap: 12,
     paddingHorizontal: 20,
-    paddingBottom: 12,
   },
+  home: { alignItems: 'flex-start', paddingBottom: 8 },
+  screen: { alignItems: 'center', paddingBottom: 12 },
   titleBlock: {
     flex: 1,
     gap: 4,
