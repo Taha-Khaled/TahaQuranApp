@@ -228,7 +228,9 @@ explaining why. Repeat with location services off and with "don't ask again".
   countries by Arabic name. No country appears twice. Step 1 also has the «استخدم موقعي الحالي»
   button from S17.
 
-  "Every country" means every country and dependent territory in GeoNames, with one change:
+  "Every country" means every country and dependent territory in GeoNames that has at least one
+  place to pick (a division or a capital; uninhabited territories such as Antarctica have none),
+  with one change:
   there is no "Israel" entry. Its first-level divisions (GeoNames country `IL`) are listed under
   «فلسطين» together with the Palestine (`PS`) divisions, as one country «فلسطين» (code `PS`).
   Those divisions are named in Arabic after their main city. Planned names (the final list is in

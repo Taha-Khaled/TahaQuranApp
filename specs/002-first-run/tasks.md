@@ -44,7 +44,7 @@ own.
 ### Place data
 
 - [ ] T004 Write `data/places-overrides.json`: Egypt's 27 governorates with their capitals (spec FR-008 table, each capital as a GeoNames city id plus Arabic and English names), the Arab League country names (spec FR-009), the extra entry جدة for `SA`, and the `palestine` map from `IL` and `PS` admin1 codes to Arabic main-city names and city ids (spec FR-009 table; data-model.md `Place.name`)
-- [ ] T005 Write `scripts/build-places.js` per research R3 and contracts/places-data.md: download and hash `countryInfo.txt`, `admin1CodesASCII.txt`, `cities500.zip`, `alternateNamesV2.zip`; build countries (no `IL`; `IL` + `PS` divisions merged into «فلسطين» `PS`, failing on any division missing from the `palestine` map; same shown name → one entry), places (PPLA/PPLC capital, else most populated city), Egypt from the overrides (fail if a capital is missing), جدة, countries with no division → capital; Arabic names (overrides, else `ar` alternate names, else English); time zone table; display order with `Intl.Collator('ar')` (data-model.md `Country.code`, `Country.name`, `Country.arab`, `Place.name`, `Place.alt`, `Place.lat`, `Place.lon`, `Place.tz`); fail above 500 KB; write `data/places.json` and `data/places-report.md` (Arab countries' places, a «فلسطين» section with source code, coordinates and city for each division, divisions left out, file hashes) (depends on T004)
+- [ ] T005 Write `scripts/build-places.js` per research R3 and contracts/places-data.md: download and hash `countryInfo.txt`, `admin1CodesASCII.txt`, `cities500.zip`, `alternateNamesV2.zip`; build countries (no `IL`; `IL` + `PS` divisions merged into «فلسطين» `PS`, failing on any division missing from the `palestine` map; same shown name → one entry), places (PPLA/PPLC capital, else most populated city), Egypt from the overrides (fail if a capital is missing), جدة, countries with no division → capital; Arabic names (overrides, else `ar` alternate names, else English); time zone table; display order with `Intl.Collator('ar')` (data-model.md `Country.code`, `Country.name`, `Country.en`, `Country.arab`, `Country.places`, `Place.name`, `Place.en`, `Place.alt`, `Place.lat`, `Place.lon`, `Place.tz`); fail above 500 KB; write `data/places.json` and `data/places-report.md` (Arab countries' places, a «فلسطين» section with source code, coordinates and city for each division, divisions left out, file hashes) (depends on T004)
 - [ ] T006 Run `node scripts/build-places.js`, check `data/places-report.md` (Egypt's 27 and the «فلسطين» list match the spec), and commit `data/places.json` and the report; add `licenses/data/GeoNames.md` with the CC BY 4.0 credit, source URL and download date (FR-016) (depends on T005)
 - [ ] T007 [P] Data test in `tests/unit/placesData.test.ts`: no `IL` country; `PS` named «فلسطين» with the spec FR-009 names; `EG` has exactly the 27 governorates of FR-008 with valid coordinates; `SA` has «جدة»; every country has ≥ 1 place; every `tz` index is valid; countries ordered مصر, Arab, rest; file ≤ 500 KB (depends on T006)
 
@@ -137,7 +137,7 @@ time (quickstart 12–14).
 ### Implementation for User Story 3
 
 - [ ] T037 [US3] On `LocationPermissionScreen`, navigate to `PickCountry` with `reason` `'denied'` or `'unavailable'` from the `failed` outcome; on `PickCountryScreen`, show the reason line from the route param or from a failed «استخدم موقعي الحالي» (FR-007, FR-018) (depends on T028, T035)
-- [ ] T038 [US3] In `src/location/locate.ts`, skip the permission request when it was already answered `never_ask_again` in this session or `PermissionsAndroid.check` shows it is blocked, returning `denied` at once (US3 scenario 2) (depends on T025)
+- [ ] T038 [US3] In `src/location/locate.ts`, treat a `never_ask_again` result for both permissions as `denied` (Android returns it at once with no dialog, so tapping again never loops), and never open the phone's settings; cover it in `tests/unit/locate.test.ts` (US3 scenario 2) (depends on T025)
 
 **Checkpoint**: all stories work; quickstart 1–17.
 
@@ -147,7 +147,7 @@ time (quickstart 12–14).
 
 - [ ] T039 [P] Check S20Welcome, S21Location and S17CityPicker (both steps) against the light and dark designs (layout, colors, copy) and fix differences (FR-003)
 - [ ] T040 [P] Measure on a mid-range phone with a CI build: filter update per letter (≤ 100 ms, SC-003), first run with GPS (SC-001) and with the picker (SC-002); note results in `specs/002-first-run/quickstart.md`
-- [ ] T041 Run `npm run typecheck`, `npm run lint`, `npm test` and confirm the CI run on `002-first-run` is green and produces the APK
+- [ ] T041 Run `npm run typecheck`, `npm run lint`, `npm test`, confirm the CI run on `002-first-run` is green and produces the APK, and run quickstart 6–11 in airplane mode to confirm nothing needs the network (FR-014)
 - [ ] T042 Update `CLAUDE.md` ("Where things are": `data/places.json`, `data/places-overrides.json`, `scripts/build-places.js`, `licenses/data/`; feature 2 status)
 
 ---
