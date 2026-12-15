@@ -44,6 +44,7 @@ Expected: all green, and an artifact `taha-<branch>-<sha>` with one APK.
 | 10 | Set the phone font size to the largest. | App text size unchanged. | FR-010 |
 | 11 | Rotate the phone. | Stays portrait. | FR-010 |
 | 12 | Turn on airplane mode, reopen. | Everything above still works. | Edge case offline |
+| 12b | Look at the icon on the home screen with the phone in English, then in Arabic. | "Taha" under the icon in English, «طه» in Arabic. The app's screens stay Arabic in both. | FR-016 |
 | 13 | With TalkBack: move over the tabs and the gear. | Arabic labels; the active tab announced as selected. | FR-003, FR-011 |
 
 ## 4. Crash reporting (needs `GOOGLE_SERVICES_JSON`)

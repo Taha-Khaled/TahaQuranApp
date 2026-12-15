@@ -133,8 +133,11 @@ reporting console.
   random installation identifier only, and MUST NOT send any other data.
 - **FR-014**: The app MUST NOT allow Android's automatic cloud backup of its data.
 - **FR-015**: Every push to the repository MUST produce a downloadable installable test build.
-- **FR-016**: The app MUST run on Android 8.0 and newer, with the package name `app.taha.quran`
-  and the name «طه» under the icon.
+- **FR-016**: The app MUST run on Android 8.0 and newer, with the package name `app.taha.quran`.
+  The name under the launcher icon MUST follow the phone language: «طه» when the phone is in
+  Arabic, "Taha" in every other language. Only this label changes; the app's own screens stay
+  Arabic-only (FR-005). The Google Play listing title ("Taha - Quran & Adhan" in English,
+  «طه - قرآن وأذان» in Arabic) is set in Play Console, not in the app.
 
 ### Key Entities
 
