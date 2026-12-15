@@ -102,7 +102,8 @@ reporting console.
 ### Functional Requirements
 
 - **FR-001**: The app MUST show a launch screen with the Taha icon centered on the app background
-  color, with the app name below it. On every Android version the launch screen uses the light or
+  color, with the app name below it. The name on the launch screen is «طه» (with «قرآن وأذان»
+  under it) in every phone language. On every Android version the launch screen uses the light or
   dark colors of the phone's own appearance, not the in-app theme; the app switches to the
   user's chosen theme right after the launch screen.
 - **FR-002**: In release 1 the app MUST provide four main sections reachable from a bottom bar, in
@@ -116,7 +117,8 @@ reporting console.
 - **FR-005**: The app MUST be right-to-left and Arabic in every screen regardless of the device
   language, and MUST show numbers as Eastern Arabic numerals.
 - **FR-006**: The app MUST use the fonts of the designs: IBM Plex Sans Arabic for the interface and
-  Amiri for adhkar text (and hadith text from release 3); the mushaf font is bundled now for later use.
+  Amiri for adhkar text (and hadith text from release 3). The mushaf font (KFGQPC) is not part of
+  this feature; it is added with its license in feature 5 (Mushaf).
 - **FR-007**: The app MUST support three appearance modes, تلقائي، فاتح، غامق, with تلقائي as the
   default, and apply a change immediately everywhere including system bars.
 - **FR-008**: Settings MUST be saved on the device and restored on the next launch; unreadable
@@ -129,8 +131,11 @@ reporting console.
   accessibility labels.
 - **FR-012**: The system back button MUST follow the behavior in User Story 1, scenario 3, and
   User Story 2, scenario 4.
-- **FR-013**: The app MUST report crashes with device model, Android version, app version and a
-  random installation identifier only, and MUST NOT send any other data.
+- **FR-013**: The app MUST report crashes with only what the privacy policy lists: device model,
+  Android version, app version, technical details of the crash (where the error happened in the
+  code and the app's state at that moment), and a random installation identifier not linked to
+  the user's name, number or email. It MUST NOT send location, favorites, settings or any content
+  the user reads or writes.
 - **FR-014**: The app MUST NOT allow Android's automatic cloud backup of its data.
 - **FR-015**: Every push to the repository MUST produce a downloadable installable test build.
 - **FR-016**: The app MUST run on Android 8.0 and newer, with the package name `app.taha.quran`.

@@ -53,8 +53,8 @@ Two color sets with the same keys:
 | `strip` | `#F2E6C8` | `#24211A` | segmented control background (Settings «المظهر») |
 | `gold`, `goldbg`, `inkbg`, `deep` | see tokens | see tokens | used by later features (prayer card) |
 
-Fonts: `ui` = IBM Plex Sans Arabic (400/500/600/700), `adhkar` = Amiri (400/700), `mushaf` =
-KFGQPC Uthmanic Hafs (bundled, used from feature 5).
+Fonts: `ui` = IBM Plex Sans Arabic (400/500/600/700), `adhkar` = Amiri (400/700). The mushaf
+font is added in feature 5.
 
 ## Tabs (static config)
 

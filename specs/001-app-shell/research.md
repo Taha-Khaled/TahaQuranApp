@@ -63,16 +63,17 @@ reason, as constitution principle V requires.
 
 ## R6. Fonts
 
-- **Decision**: bundle `IBMPlexSansArabic` 400/500/600/700, `Amiri` 400/700, and
-  `KFGQPC Uthmanic Hafs` (v2, for the mushaf feature). Android font resources in
+- **Decision**: bundle `IBMPlexSansArabic` 400/500/600/700 and `Amiri` 400/700. The mushaf font
+  (KFGQPC Uthmanic Hafs) is not bundled in this feature; feature 5 (Mushaf) adds it with its
+  license, using the same script and folders. Android font resources in
   `android/app/src/main/res/font/` with an XML font family per family (`ibm_plex_sans_arabic.xml`
   lists the four weights), registered with `ReactFontManager` in `MainApplication`, so
   `fontWeight` picks the right file. Files come from `scripts/fetch-fonts.sh` (pinned URLs and
   SHA-256 checksums), and each family's license is kept next to it in `licenses/fonts/`.
 - **Why**: XML font families are the reliable way to get several weights of one family on Android
   in React Native. The script follows the constitution rule that binary files come from a script in
-  the repo. Plex and Amiri are under the SIL Open Font License; the KFGQPC font allows free use
-  without modification. All three are listed in About > Sources in feature 8.
+  the repo. Plex and Amiri are under the SIL Open Font License; both are listed in About > Sources
+  in feature 8.
 - **Considered**: one family name per weight file (each screen must know file names; error prone);
   Google Fonts at runtime (needs network, against principle I).
 
@@ -127,15 +128,27 @@ reason, as constitution principle V requires.
 
 - **Decision**: `@react-native-firebase/app` + `@react-native-firebase/crashlytics`, nothing else
   from Firebase (no Analytics, so no breadcrumbs or user data). No custom keys, no user id, no logs
-  with content. A crash report then holds only what FR-013 lists: device model, Android version,
-  app version, the random installation id, and the stack trace.
-- **Missing config**: `google-services.json` is not in the repo yet (spec assumption). The Gradle
-  `google-services` and Crashlytics plugins are applied only when the file exists, and
-  `firebase.json` turns collection off in that case, so the build works without it. In CI, the file
-  comes from a repository secret when present.
-- **Test crash**: in test builds only (`BuildConfig.TEST_CRASH_ENABLED`, true for the CI test
-  build, false for store builds later), a 3-second long press on the «الإعدادات» title calls
-  `crashlytics().crash()`. Nothing about it is visible on screen.
+  with content. A crash report then holds only what FR-013 and the privacy policy list: device
+  model, Android version, app version, technical details of the crash (stack trace, app state),
+  and the random installation id.
+- **Crashlytics only when configured**: `google-services.json` is not in the repo yet (spec
+  assumption). Crashlytics is enabled only when the file exists:
+  - The Gradle `google-services` and Crashlytics plugins are applied only when the file exists.
+  - The build flag `CRASH_REPORTING_CONFIGURED` (see "Build flags" below) is true only when the
+    file exists.
+  - Every Firebase call goes through `src/crash/crashReporting.ts`, which does nothing unless
+    `CRASH_REPORTING_CONFIGURED` is true and the default Firebase app is initialized
+    (`getApps().length > 0`). No other module imports `@react-native-firebase/*` (ESLint
+    `no-restricted-imports`).
+  - In CI, the file comes from a repository secret when present.
+- **Build flags**: `scripts/gen-build-flags.js` writes `src/config/buildFlags.ts` (gitignored)
+  with two constants: `TEST_CRASH_ENABLED` (true unless the Gradle property `storeBuild=true`)
+  and `CRASH_REPORTING_CONFIGURED` (true if `android/app/google-services.json` exists). It runs on
+  `postinstall` (so `tsc` and Jest always have the file) and from a Gradle task before the JS
+  bundle is built, with the `storeBuild` property passed in. No native code needed.
+- **Test crash**: when `TEST_CRASH_ENABLED` (CI test builds; false for store builds later), a
+  3-second long press on the «الإعدادات» title calls `crashlytics().crash()` through
+  `crashReporting.ts`. Nothing about it is visible on screen.
 - **Considered**: Sentry (not allowed by the constitution).
 
 ## R11. Installable build for every push
@@ -148,8 +161,9 @@ reason, as constitution principle V requires.
   owner has no local tooling (SC-004). The release type bundles the JS, and the committed debug
   key means every test APK has the same signature, so each one installs over the previous one
   without uninstalling. Release signing for the store comes in a later feature (spec assumption).
-- **Prerequisite**: the repository has no GitHub remote yet. The owner creates a GitHub repository
-  and pushes before SC-004 can be checked.
+- **Constitution**: this is the "debug-signed test APK" the constitution's quality gates require
+  (1.1.1).
+- **Repository**: `github.com/Taha-Khaled/taha.quran` (pushed 2026-12-15).
 - **Considered**: Firebase App Distribution (another account and service); GitHub Releases per push
   (clutters releases).
 
@@ -163,11 +177,14 @@ reason, as constitution principle V requires.
   designs in both themes.
 - **Considered**: an icon font (extra build step, harder to keep identical).
 
-## R13. Portrait only, 44dp targets, accessibility
+## R13. Portrait only, touch targets, accessibility
 
-- **Decision**: `android:screenOrientation="portrait"` on the activity. Shared `PressableTarget`
-  with `minWidth/minHeight 48` (the spec's 44 is the floor; Android guidance is 48dp, as in the
-  project spec) and a required Arabic `accessibilityLabel` prop (TypeScript makes it mandatory).
+- **Decision**: `android:screenOrientation="portrait"` on the activity. Buttons are drawn at the
+  sizes in the designs (round buttons and segmented options 44dp), and the hit area is at least
+  48×48dp, as the project spec asks («مساحتها 44 على الأقل (48dp في أندرويد)، حتى لو شكلها أصغر»). Shared `PressableTarget`
+  takes the drawn size and adds `hitSlop` so the hit area reaches 48dp in each dimension without
+  changing the layout. It has a required Arabic `accessibilityLabel` prop (TypeScript makes it
+  mandatory).
 - **Why**: FR-010 and FR-011; making the label a required prop catches missing labels at compile
   time.
 

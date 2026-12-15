@@ -44,15 +44,18 @@ Expected: all green, and an artifact `taha-<branch>-<sha>` with one APK.
 | 10 | Set the phone font size to the largest. | App text size unchanged. | FR-010 |
 | 11 | Rotate the phone. | Stays portrait. | FR-010 |
 | 12 | Turn on airplane mode, reopen. | Everything above still works. | Edge case offline |
-| 12b | Look at the icon on the home screen with the phone in English, then in Arabic. | "Taha" under the icon in English, «طه» in Arabic. The app's screens stay Arabic in both. | FR-016 |
-| 13 | With TalkBack: move over the tabs and the gear. | Arabic labels; the active tab announced as selected. | FR-003, FR-011 |
+| 13 | Look at the icon on the home screen with the phone in English, then in Arabic; open the app each time. | "Taha" under the icon in English, «طه» in Arabic. The launch screen shows «طه» in both, and the app's screens stay Arabic. | FR-016, FR-001 |
+| 14 | With TalkBack: move over the tabs and the gear. | Arabic labels; the active tab announced as selected. | FR-003, FR-011 |
 
 ## 4. Crash reporting (needs `GOOGLE_SERVICES_JSON`)
 
 1. Open Settings and press and hold the «الإعدادات» title for 3 seconds. The app closes.
 2. Reopen the app (the report is sent on the next launch), with network on.
 3. In the Firebase console > Crashlytics, within a few minutes: one crash with device model,
-   Android version and app version, and no other user data. (US3-2, FR-013)
+   Android version, app version and the stack trace, and no location, settings or user content.
+   (US3-2, FR-013)
+4. Without `GOOGLE_SERVICES_JSON`: the APK installs and runs normally, and the long press does
+   nothing. (research R10)
 
 ## 5. Backup off
 
