@@ -50,3 +50,5 @@ function nearestPlace(lat: number, lon: number): { country: Country; place: Plac
   coordinates. Saudi Arabia (`SA`) has an entry named «جدة».
 - File size ≤ 500 KB. The build script fails otherwise.
 - Credit: GeoNames, CC BY 4.0, in `licenses/data/GeoNames.md` and later on the About screen.
+- There is no country with code `IL`. «فلسطين» (`PS`) holds the `IL` and `PS` divisions, each named
+  in Arabic after its main city (spec FR-009); `getCountries` maps region `IL` to `PS`.

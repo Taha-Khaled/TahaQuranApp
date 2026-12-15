@@ -42,6 +42,7 @@ data) for a true first run: the old version has no location, but this makes the 
 | 13 | Back, tap «اسمح بالموقع» again (after "don't ask again" if Android offered it). | Step 1 again, no dialog loop. | US3-2 |
 | 14 | Clear data. Allow location but turn location off in quick settings, tap «اسمح بالموقع». | Step 1 with «مقدرناش نحدد موقعك…» within 15 s. | US3-3, FR-007 |
 | 15 | Phone language English, region another country (e.g. Saudi Arabia). Clear data, open the picker. | السعودية first, then مصر; step 2 for Saudi Arabia includes جدة. | FR-009, FR-008 |
+| 15b | In step 1 pick فلسطين. | No "Israel" in step 1. Step 2 shows القدس، حيفا، يافا، بئر السبع، الناصرة، الرملة، غزة، رام الله (as in `data/places-report.md`). | FR-009 |
 | 16 | Dark mode on, repeat steps 1–2 and 6. | Dark versions of S20, S21, S17. | FR-003 |
 | 17 | TalkBack on: go over the buttons and rows; select a row. | Arabic labels; selected row announced as selected. | FR-015 |
 

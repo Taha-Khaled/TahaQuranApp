@@ -26,6 +26,9 @@ by the owner to a two-step country → governorate picker (see Clarifications).
   Each step has a filter box (still the only search in v1). GPS users get their exact position,
   shown with the nearest governorate's name. Both steps keep the S17 style, with a back arrow
   from step 2 to step 1. docs/spec.md and the claude.ai spec were updated to match.
+- Q: Which countries are listed? → A: every GeoNames country and dependent territory, except that
+  there is no "Israel" entry: its divisions are listed under «فلسطين» with the Palestine divisions,
+  named in Arabic after their main city (FR-009). FR-018 copy approved as written.
 - Other decisions approved by the owner: nothing preselected; refusal or failure (15 s) opens the
   picker with a reason; approximate location is enough; the «احفظ» mode comes with features 3
   and 8.
@@ -224,6 +227,27 @@ explaining why. Repeat with location services off and with "don't ask again".
   السودان، ليبيا، تونس، الجزائر، المغرب، موريتانيا، الصومال، جيبوتي، جزر القمر); then all other
   countries by Arabic name. No country appears twice. Step 1 also has the «استخدم موقعي الحالي»
   button from S17.
+
+  "Every country" means every country and dependent territory in GeoNames, with one change:
+  there is no "Israel" entry. Its first-level divisions (GeoNames country `IL`) are listed under
+  «فلسطين» together with the Palestine (`PS`) divisions, as one country «فلسطين» (code `PS`).
+  Those divisions are named in Arabic after their main city. Planned names (the final list is in
+  `data/places-report.md` for the owner's review):
+
+  | Source division | Shown as | Coordinates of |
+  |---|---|---|
+  | IL Jerusalem | القدس | القدس |
+  | IL Haifa | حيفا | حيفا |
+  | IL Tel Aviv | يافا | يافا |
+  | IL Southern | بئر السبع | بئر السبع |
+  | IL Northern | الناصرة | الناصرة |
+  | IL Central | الرملة | الرملة |
+  | PS Gaza Strip | غزة | غزة |
+  | PS West Bank | رام الله | رام الله |
+
+  If the source has other `IL` or `PS` divisions, each gets its main city's Arabic name the same
+  way; two divisions with the same shown name become one entry. A phone whose region is `IL` is
+  treated as `PS` (فلسطين moves to the top).
 - **FR-010**: Step 2 MUST list the chosen country's governorates or provinces by Arabic name
   (entries with only an English name after them, by English name).
 - **FR-011**: Each step's filter box MUST filter its list as the user types, matching the start of
@@ -244,7 +268,7 @@ explaining why. Repeat with location services off and with "don't ask again".
   (shown on the About screen in feature 8).
 - **FR-017**: The saved location MUST be readable by later features (prayer times, qibla) and MUST
   record whether it came from the phone's location or from the picker.
-- **FR-018**: The picker copy not in the designs MUST be (for the owner's review):
+- **FR-018**: The picker copy not in the designs MUST be (approved by the owner):
 
   | Where | Step 1 (country) | Step 2, Egypt | Step 2, other countries |
   |---|---|---|---|

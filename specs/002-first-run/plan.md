@@ -35,7 +35,7 @@ react-native-svg) plus React Native's built-in `PermissionsAndroid` and `I18nMan
 cold start stays ≤ 2 s; position or fallback within 15 s.
 
 **Constraints**: fully offline; no new network destination; no background location; no Google
-Play services; data ≤ 500 KB; copy in FR-018 pending the owner's review.
+Play services; data ≤ 500 KB; copy as approved in FR-018.
 
 **Scale/Scope**: 4 new screens (2 of them one shared picker component), ~250 countries and
 ~3,900 places, 1 native module, 1 data script.
@@ -49,7 +49,7 @@ Play services; data ≤ 500 KB; copy in FR-018 pending the owner's review.
 | I. Offline-first, private | Everything works offline, including the nearest place (R6). Location stays on the device in MMKV, never in crash reports (R10). No new network destination. Matches the privacy policy (location for prayer times/qibla only, can be refused, no background location). | Pass |
 | II. Sacred text integrity | No sacred text. Search normalization applies only to place names and typed text (R5). GeoNames credited (CC BY 4.0) in `licenses/data/` and later on About. | Pass |
 | III. Adhan reliability | Not in scope. The saved location is what feature 3 computes times from; feature 4 inserts its setup step in the flow. | N/A |
-| IV. Arabic-first, faithful to designs | S20, S21 as designed; both picker steps in the S17 style as the owner decided; new copy listed in the spec for review (FR-018); Arabic labels and ≥ 48dp targets; light/dark/auto. | Pass |
+| IV. Arabic-first, faithful to designs | S20, S21 as designed; both picker steps in the S17 style as the owner decided; new copy approved by the owner (FR-018); Arabic labels and ≥ 48dp targets; light/dark/auto. | Pass |
 | V. Phased scope, simplicity | The picker filter is the one allowed search. No «احفظ» mode or adhan setup step yet (their features). No new npm dependency; ~80 lines of Kotlin where JS cannot read location. | Pass |
 | Tech constraints | Bare RN, TS strict, Kotlin only for location, bundled JSON for the city data as the constitution says. | Pass |
 | Workflow gates | Pure logic (`normalizeForSearch`, `filterEntries`, `getCountries`, `nearestPlace`, `parseLocation`, the flow decision) in plain TS modules with tests. Data produced by a script in the repo; generated file and its review report committed. CI unchanged. | Pass |

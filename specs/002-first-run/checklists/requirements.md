@@ -33,6 +33,7 @@
 
 - The 3 open questions (FR-004, FR-008, FR-009) were answered by the owner on 2026-12-15; see the
   Clarifications section. The owner then replaced the list rules with a two-step country →
-  governorate picker; the new picker copy in FR-018 is waiting for the owner's review.
+  governorate picker. FR-018 copy approved; the final «فلسطين» divisions are reviewed in
+  data/places-report.md.
 - GeoNames, CC BY 4.0 and the two-step country → governorate picker are product decisions by the
   owner, not implementation details.

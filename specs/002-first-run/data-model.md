@@ -37,7 +37,7 @@ File `data/places.json`, built by `scripts/build-places.js` (research R3). Shape
 
 | Field | Rules |
 |---|---|
-| `code` | ISO alpha-2, unique. |
+| `code` | ISO alpha-2, unique. Never `IL`: its divisions are under `PS` «فلسطين» (spec FR-009). |
 | `name` | Arabic name, or English when the source has none. Arab League countries: the spec's names. |
 | `en` | English name. |
 | `arab` | true for the 21 Arab League countries other than Egypt; Egypt is its own group. |
@@ -50,7 +50,7 @@ name. At runtime the phone's region country is moved to the top (FR-009), never 
 
 | Field | Rules |
 |---|---|
-| `name` | Shown name: Egyptian governorate name (spec FR-008 table), division's Arabic name, or English when none; «جدة» for the extra entry. |
+| `name` | Shown name: Egyptian governorate name (spec FR-008 table), «فلسطين» division's main-city name (spec FR-009 table), division's Arabic name, or English when none; «جدة» for the extra entry. |
 | `en` | English name. |
 | `alt` | Extra search names (Egypt: the capital's Arabic and English names). May be empty. |
 | `lat`, `lon` | Capital's coordinates, 4 decimals. |

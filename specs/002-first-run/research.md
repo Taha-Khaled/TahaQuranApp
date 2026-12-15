@@ -36,7 +36,8 @@ MMKV, the S17 style pieces (`ScreenHeader`, `RoundButton`, `AppText`, `Pressable
 
 - **Decision**: `I18nManager.getConstants().localeIdentifier` (built into React Native; on Android
   it is the phone locale, e.g. `ar_EG`, `en_US`). The region is the part after `_`, upper-cased.
-  No region, or one not in the data → no country is moved to the top (spec edge case).
+  No region, or one not in the data → no country is moved to the top (spec edge case). Region
+  `IL` is read as `PS` (spec FR-009).
 - **Considered**: `react-native-localize` (`getCountry()`): same answer, one more dependency.
 
 ## R3. Place data: source and build
@@ -55,6 +56,13 @@ MMKV, the S17 style pieces (`ScreenHeader`, `RoundButton`, `AppText`, `Pressable
     (the spec FR-008 table), matched to GeoNames admin1 codes by capital. The script fails if any
     of the 27 capitals is not found.
   - **Extra**: جدة under Saudi Arabia, from `places-overrides.json`.
+  - **فلسطين** (spec FR-009): no `IL` country is written. The `IL` and `PS` divisions are merged
+    into one country, code `PS`, named «فلسطين». Each division's shown name and coordinates come
+    from the `palestine` map in `places-overrides.json` (the spec FR-009 table: source admin1 code →
+    Arabic main-city name and that city's GeoNames id). Any `IL` or `PS` division missing from the
+    map makes the script fail, so a new one is never shown under an English or Hebrew-derived
+    name; it is added to the map first. Same shown name twice → one entry. The report has a
+    «فلسطين» section listing every final division with its source code, coordinates and city.
   - **Countries with no division**: one place, the country's capital (spec edge case).
   - **Arabic names**: from `alternateNamesV2` rows with language `ar`, not historic, not
     colloquial; preferred name first, then short name, then the first. Countries: the short form
@@ -137,7 +145,7 @@ MMKV, the S17 style pieces (`ScreenHeader`, `RoundButton`, `AppText`, `Pressable
   scale, allowed by the ESLint rule like `AppText`), optional «استخدم موقعي الحالي» button, list
   heading, `FlatList` rows (name, and country under it only in step 2 when useful; check mark on
   the selected row), empty line, bottom «كمّل بـ…» button above the gesture area.
-- **Copy**: all new copy is in the spec (FR-018), pending the owner's review.
+- **Copy**: all new copy is in the spec (FR-018), approved by the owner.
 
 ## R10. Permissions and privacy
 
