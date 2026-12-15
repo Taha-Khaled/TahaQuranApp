@@ -106,7 +106,7 @@ most.
   `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement`, on its own branch
   named `NNN-short-name`, merged into `main` only after the owner tried it on a device.
 - Quality gates for every merge: TypeScript compiles with no errors, lint passes, unit tests pass,
-  and GitHub Actions produces a debug APK the owner can install.
+  and GitHub Actions produces a debug-signed test APK the owner can install.
 - Pure logic (prayer times, schedule building, counter resets, share-image text splitting, content
   version checks) lives in plain TypeScript modules with unit tests, separate from UI and native
   code.
@@ -121,4 +121,4 @@ principle, MINOR for adding a principle or section, PATCH for wording. Every fea
 a constitution check, and any deviation is written down with its justification in that plan.
 Product decisions live in the spec document; this file only records the rules for building.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-15
+**Version**: 1.1.1 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-15
