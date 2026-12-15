@@ -58,8 +58,8 @@ switch to تلقائي and change the phone's dark mode, and confirm the app fol
 2. **Given** the theme is تلقائي and the phone is in dark mode, **When** the app is open, **Then**
    the app shows the dark colors; switching the phone to light mode switches the app to light
    without restarting it.
-3. **Given** the user selects غامق, **When** they close and reopen the app, **Then** it opens dark,
-   including the launch screen background.
+3. **Given** the user selects غامق, **When** they close and reopen the app, **Then** the launch
+   screen follows the phone's own light/dark mode, and the app opens dark right after it.
 4. **Given** the user is in Settings, **When** they press back or the back arrow, **Then** they
    return to the tab they came from.
 
@@ -102,15 +102,17 @@ reporting console.
 ### Functional Requirements
 
 - **FR-001**: The app MUST show a launch screen with the Taha icon centered on the app background
-  color of the current theme, with the app name below it.
+  color, with the app name below it. On every Android version the launch screen uses the light or
+  dark colors of the phone's own appearance, not the in-app theme; the app switches to the
+  user's chosen theme right after the launch screen.
 - **FR-002**: In release 1 the app MUST provide four main sections reachable from a bottom bar, in
   this order from the right: الرئيسية، القرآن، المواقيت، الأذكار, each with its icon and label as
   in the designs. The الأحاديث tab is added in release 3 (feature 11); until then the bar MUST NOT
   show it or any placeholder for it.
 - **FR-003**: The active section in the bottom bar MUST be visually highlighted and announced as
   selected to screen readers.
-- **FR-004**: Sections not yet built MUST show their title and a one-line notice that the section
-  is being prepared; they MUST NOT show any non-working buttons.
+- **FR-004**: Sections not yet built MUST show their title and the one-line notice «القسم ده لسه
+  بيتجهّز»; they MUST NOT show any non-working buttons.
 - **FR-005**: The app MUST be right-to-left and Arabic in every screen regardless of the device
   language, and MUST show numbers as Eastern Arabic numerals.
 - **FR-006**: The app MUST use the fonts of the designs: IBM Plex Sans Arabic for the interface and

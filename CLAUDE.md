@@ -44,7 +44,7 @@ The app ships in 3 releases (section «خطة الإصدارات» in the claude
 
 Release 1 (no server):
 
-1. App shell — `specs/001-app-shell/spec.md` written; next step is `/speckit-plan`
+1. App shell — spec and plan written; next step is `/speckit-tasks`
 2. First run
 3. Prayer times & qibla
 4. Adhan
