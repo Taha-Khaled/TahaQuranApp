@@ -50,7 +50,7 @@ The app ships in 3 releases (section «خطة الإصدارات» in the claude
 Release 1 (no server):
 
 1. App shell — implemented on `001-app-shell`; waiting for the owner's phone check before merge
-2. First run
+2. First run — spec written; next step is `/speckit-plan`
 3. Prayer times & qibla
 4. Adhan
 5. Mushaf & bookmarks
