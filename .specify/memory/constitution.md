@@ -5,13 +5,16 @@
 ### I. Offline-First and Private by Design
 
 - Every v1 feature MUST work with no network connection from the first launch, except streaming or
-  downloading recitations and checking for content updates.
+  downloading recitations (release 2) and, if release 3 uses a server, checking for content
+  updates.
 - No personal data leaves the device. Location, favorites, bookmarks, counters and settings are
   stored on the device only. Android Auto Backup is disabled in v1 (`allowBackup="false"`).
-- The only outbound traffic allowed: recitation audio from mp3quran.net, the content-update check
-  against our own server, and crash reports to Firebase Crashlytics. No analytics, no ads, no
-  tracking SDKs. Adding any other network destination requires amending this constitution and the
-  privacy policy first.
+- Outbound traffic allowed, by release: release 1 sends crash reports to Firebase Crashlytics and
+  nothing else; release 2 adds recitation audio from mp3quran.net (the reciter list is bundled and
+  changes only with an app update); release 3 may add the content-update check against our own
+  server, if release 3 decides to have one. No analytics, no ads, no tracking SDKs. Adding any
+  other network destination, or adding one before its release, requires amending this
+  constitution and the privacy policy first.
 
 Rationale: the privacy policy and the Play Data Safety form promise this, and users rely on the
 app where connectivity is poor.
@@ -63,6 +66,18 @@ other way around.
   search in the city picker is the only search in v1), accounts, font-size controls outside the
   mushaf page, system font scaling, per-prayer minute offsets, Ramadan imsak/iftar, tablet layouts
   and Auto Backup.
+- v1 ships in three releases, each published to the store on its own (spec section «خطة
+  الإصدارات», decided 2026-12-15). Phase 2 comes after all three.
+  - Release 1, no server at all, all content inside the app: app shell, first run, prayer times
+    and qibla, adhan, mushaf reading and bookmarks, adhkar, Hisn al-Muslim and sebha, adhkar
+    notifications, settings and About.
+  - Release 2: listening to recitations, downloads and the mini player; share as image. The
+    reciter list is bundled and updated with app updates.
+  - Release 3: the 17 hadith books, hadith of the day, hadith favorites, content updates, backend
+    and dashboard. Whether a server and dashboard are needed, or content stays in the app and is
+    updated with app updates, is decided when release 3 starts.
+- A feature or screen MUST NOT be built, partially built or left as hidden UI before its release
+  (for example, no الأحاديث tab and no mini player in release 1).
 - Prefer the simplest implementation that meets the spec. New dependencies need a stated reason in
   the feature plan.
 
@@ -76,14 +91,14 @@ most.
 - App: React Native (bare project, no Expo), TypeScript in strict mode, Hermes. Native Android code
   (Kotlin) only where JavaScript cannot do the job: alarms, the adhan foreground service,
   full-screen intent, boot/time-change receivers, audio focus.
-- Data: bundled SQLite for hadith books (compressed asset, unpacked once in the background on
-  first launch); bundled JSON for Quran text and page data, Hisn al-Muslim, notification adhkar,
-  hadith of the day and cities. No plain (undiacritized) search copies in v1.
+- Data: bundled SQLite for hadith books from release 3 (compressed asset, unpacked once in the
+  background on first launch); bundled JSON for Quran text and page data, Hisn al-Muslim,
+  notification adhkar, hadith of the day and cities. No plain (undiacritized) search copies in v1.
 - Prayer times: the `adhan` library; default method Egyptian General Authority of Survey; Asr
   default Shafi'i (الجمهور).
 - Crash reporting: Firebase Crashlytics only.
-- Backend (later features): ASP.NET Core with SQL Server on MonsterASP, content published as
-  versioned JSON files fetched from a fixed URL; the admin dashboard is part of the backend.
+- Backend (release 3, only if release 3 decides it is needed): ASP.NET Core with SQL Server on
+  MonsterASP, content published as versioned JSON files fetched from a fixed URL; the admin dashboard is part of the backend.
 
 ## Development Workflow
 
@@ -106,4 +121,4 @@ principle, MINOR for adding a principle or section, PATCH for wording. Every fea
 a constitution check, and any deviation is written down with its justification in that plan.
 Product decisions live in the spec document; this file only records the rules for building.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-10
+**Version**: 1.1.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-15
