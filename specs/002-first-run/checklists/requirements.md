@@ -32,6 +32,7 @@
 ## Notes
 
 - The 3 open questions (FR-004, FR-008, FR-009) were answered by the owner on 2026-12-15; see the
-  Clarifications section. The default city list in FR-009 is waiting for the owner's review.
-- GeoNames, CC BY 4.0 and the 15,000-people threshold are product decisions from docs/spec.md,
-  not implementation details.
+  Clarifications section. The list was then changed to governorates and capitals; the default
+  list in FR-009 (27 governorates, then Arab cities) is waiting for the owner's review.
+- GeoNames, CC BY 4.0 and "governorates and first-level capitals" are product decisions by the
+  owner, not implementation details.
