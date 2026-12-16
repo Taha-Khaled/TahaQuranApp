@@ -287,10 +287,12 @@ late by a few minutes, and Home and «المواقيت» show a banner in the sa
 - The phone is off at prayer time: no adhan is played late after it turns on.
 - The clock is moved back past a prayer that already fired: that prayer may fire again; moved
   forward past a prayer: that prayer is not played late.
-- The user sets the volume to zero for media: the adhan follows the phone's alarm or media volume
-  as decided in the plan; the screen and notification still show.
+- The adhan uses the phone's alarm volume, like an alarm clock: it is heard even when media
+  volume is zero; the screen and notification show at any volume.
 - The user swipes the adhan notification away while it plays: the adhan stops.
-- Headphones plugged in: the adhan plays in the headphones like other media.
+- Headphones plugged in: the adhan plays like an alarm, in the headphones and out loud.
+- While adhans are scheduled, the phone may show an alarm-clock icon in the status bar and the
+  next adhan as its "next alarm"; this is what keeps the adhan on the exact minute.
 - Exact alarms taken away while adhans are already scheduled: the schedule is rebuilt as inexact
   the next time the app opens or the daily job runs.
 - Notifications off but exact alarms on: the sound may still be blocked by the system; the S31
