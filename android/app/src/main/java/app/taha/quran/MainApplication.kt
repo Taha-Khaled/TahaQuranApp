@@ -8,6 +8,7 @@ import com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative
 import com.facebook.react.common.assets.ReactFontManager
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 import com.facebook.react.modules.i18nmanager.I18nUtil
+import app.taha.quran.adhan.AdhanActivity
 import app.taha.quran.adhan.TahaAdhanPackage
 import app.taha.quran.calendar.TahaCalendarPackage
 import app.taha.quran.compass.TahaCompassPackage
@@ -44,5 +45,7 @@ class MainApplication : Application(), ReactApplication {
     fonts.addCustomFont(this, "Amiri", R.font.amiri)
 
     loadReactNative(this)
+    // Feature 4: knows when the app is in front, to open the adhan screen directly (research R5).
+    AdhanActivity.track(this)
   }
 }

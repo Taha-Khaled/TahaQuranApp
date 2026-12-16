@@ -60,6 +60,25 @@
         </intent-filter>
       </activity>
 
+      <!-- Feature 4: the adhan screen S15 over the lock screen (research R5). -->
+      <activity
+        android:name=".adhan.AdhanActivity"
+        android:exported="false"
+        android:theme="@style/AppTheme"
+        android:screenOrientation="portrait"
+        android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+        android:launchMode="singleInstance"
+        android:taskAffinity=""
+        android:excludeFromRecents="true"
+        android:showWhenLocked="true"
+        android:turnScreenOn="true" />
+
+      <!-- Feature 4: plays the adhan (research R4). -->
+      <service
+        android:name=".adhan.AdhanService"
+        android:exported="false"
+        android:foregroundServiceType="mediaPlayback" />
+
       <!-- Feature 4: an alarm of the adhan plan fired (research R3). -->
       <receiver
         android:name=".adhan.AdhanAlarmReceiver"

@@ -5,6 +5,7 @@ import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.WritableMap
 import org.json.JSONArray
+import org.json.JSONObject
 
 /**
  * The adhan's native side (contracts/native-adhan.md). Nothing here throws to JS. Methods for
@@ -18,10 +19,14 @@ class TahaAdhanModule(reactContext: ReactApplicationContext) :
     OpenRequests.listener = { target ->
       emitOnOpenRequest(Arguments.createMap().apply { putString("target", target) })
     }
+    AdhanService.endedListener = { id ->
+      emitOnAdhanEnded(Arguments.createMap().apply { putString("id", id) })
+    }
   }
 
   override fun invalidate() {
     OpenRequests.listener = null
+    AdhanService.endedListener = null
     super.invalidate()
   }
 
@@ -69,13 +74,26 @@ class TahaAdhanModule(reactContext: ReactApplicationContext) :
 
   override fun stopPreview() = Unit
 
-  override fun testAdhan(entryJson: String) = Unit
+  /** «جرّب الأذان دلوقتي» (research R12): the alarm's fire path, now. */
+  override fun testAdhan(entryJson: String) {
+    val entry =
+      try {
+        PlanEntry.from(JSONObject(entryJson))
+      } catch (e: Exception) {
+        return
+      }
+    AdhanFire.fire(reactApplicationContext, entry)
+  }
 
-  override fun getCurrentAdhan(): String? = null
+  override fun getCurrentAdhan(): String? = AdhanService.current?.toJson()
 
-  override fun stopAdhan() = Unit
+  override fun stopAdhan() {
+    AdhanService.stop(reactApplicationContext)
+  }
 
-  override fun muteAdhan() = Unit
+  override fun muteAdhan() {
+    AdhanService.mute(reactApplicationContext)
+  }
 
   override fun takeOpenRequest(): String? = OpenRequests.take()
 
