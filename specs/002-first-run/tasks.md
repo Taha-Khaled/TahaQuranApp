@@ -108,16 +108,16 @@ reopen → Home (quickstart 1–5).
 
 ### Tests for User Story 2
 
-- [ ] T029 [P] [US2] Component test `PlacePickerList` in `tests/components/PlacePickerList.test.tsx`: title, filter placeholder and heading from props; typing filters; no matches → the empty line; button disabled until a row is picked; picked row has a check mark and is announced selected; button reads «كمّل بمصر» / «كمّل بالشرقية»; a second quick press calls `onContinue` once
-- [ ] T030 [P] [US2] Component test the picker flow in `tests/components/picker.test.tsx`: step 1 order (region country first, then مصر); مصر → step 2 «اختار محافظتك» with 27 rows; back → step 1 with مصر still selected; الشرقية → Home and the saved location has source `picker`, the capital's coordinates, «الشرقية» and «مصر»; another country shows «اختار منطقتك»
+- [X] T029 [P] [US2] Component test `PlacePickerList` in `tests/components/PlacePickerList.test.tsx`: title, filter placeholder and heading from props; typing filters; no matches → the empty line; button disabled until a row is picked; picked row has a check mark and is announced selected; button reads «كمّل بمصر» / «كمّل بالشرقية»; a second quick press calls `onContinue` once
+- [X] T030 [P] [US2] Component test the picker flow in `tests/components/picker.test.tsx`: step 1 order (region country first, then مصر); مصر → step 2 «اختار محافظتك» with 27 rows; back → step 1 with مصر still selected; الشرقية → Home and the saved location has source `picker`, the capital's coordinates, «الشرقية» and «مصر»; another country shows «اختار منطقتك»
 
 ### Implementation for User Story 2
 
-- [ ] T031 [US2] Implement `PlacePickerList` in `src/firstRun/PlacePickerList.tsx` in the S17 style: `ScreenHeader` with the «رجوع» arrow, filter box (`AppTextInput` + `search` icon), optional «استخدم موقعي الحالي» button (`pin` icon), optional reason line, list heading, `FlatList` rows with `check` on the selected row (`accessibilityState.selected`), empty line, bottom `PrimaryButton` «كمّل ب» + name above the gesture area (FR-003, FR-011, FR-012, FR-015) (depends on T009, T017, T018)
-- [ ] T032 [US2] Implement `PickCountryScreen` in `src/firstRun/PickCountryScreen.tsx`: step 1 copy from FR-018, `getCountries(getRegionCode())`, «كمّل ب<country>» → `PickPlace` with `countryCode` (FR-009, FR-012) (depends on T011, T031)
-- [ ] T033 [US2] Implement `PickPlaceScreen` in `src/firstRun/PickPlaceScreen.tsx`: step 2 copy from FR-018 (Egypt: محافظة; others: منطقة), the country's places, «كمّل ب<place>» → `saveLocation` with source `picker` then `navigation.reset` to `Tabs` (FR-010, FR-012, FR-017) (depends on T014, T031)
-- [ ] T034 [US2] Register `PickCountry` and `PickPlace` in `src/navigation/RootNavigator.tsx` and make «اختار المدينة بنفسك» on `LocationPermissionScreen` open `PickCountry`; back from `PickPlace` keeps the step 1 selection, back from `PickCountry` returns to the location screen (FR-013) (depends on T032, T033)
-- [ ] T035 [US2] Add «استخدم موقعي الحالي» on `PickCountryScreen`: runs `locateAndBuildLocation()` with the busy label; `located` → save and reset to `Tabs` (US2 scenario 8) (depends on T025, T032)
+- [X] T031 [US2] Implement `PlacePickerList` in `src/firstRun/PlacePickerList.tsx` in the S17 style: `ScreenHeader` with the «رجوع» arrow, filter box (`AppTextInput` + `search` icon), optional «استخدم موقعي الحالي» button (`pin` icon), optional reason line, list heading, `FlatList` rows with `check` on the selected row (`accessibilityState.selected`), empty line, bottom `PrimaryButton` «كمّل ب» + name above the gesture area (FR-003, FR-011, FR-012, FR-015) (depends on T009, T017, T018)
+- [X] T032 [US2] Implement `PickCountryScreen` in `src/firstRun/PickCountryScreen.tsx`: step 1 copy from FR-018, `getCountries(getRegionCode())`, «كمّل ب<country>» → `PickPlace` with `countryCode` (FR-009, FR-012) (depends on T011, T031)
+- [X] T033 [US2] Implement `PickPlaceScreen` in `src/firstRun/PickPlaceScreen.tsx`: step 2 copy from FR-018 (Egypt: محافظة; others: منطقة), the country's places, «كمّل ب<place>» → `saveLocation` with source `picker` then `navigation.reset` to `Tabs` (FR-010, FR-012, FR-017) (depends on T014, T031)
+- [X] T034 [US2] Register `PickCountry` and `PickPlace` in `src/navigation/RootNavigator.tsx` and make «اختار المدينة بنفسك» on `LocationPermissionScreen` open `PickCountry`; back from `PickPlace` keeps the step 1 selection, back from `PickCountry` returns to the location screen (FR-013) (depends on T032, T033)
+- [X] T035 [US2] Add «استخدم موقعي الحالي» on `PickCountryScreen`: runs `locateAndBuildLocation()` with the busy label; `located` → save and reset to `Tabs` (US2 scenario 8) (depends on T025, T032)
 
 **Checkpoint**: both P1 stories work; quickstart steps 1–11, 15, 15b.
 
@@ -132,12 +132,12 @@ time (quickstart 12–14).
 
 ### Tests for User Story 3
 
-- [ ] T036 [P] [US3] Extend `tests/components/firstRun.test.tsx`: denied → `PickCountry` with «مفيش مشكلة، اختار مكانك من القايمة»; `never_ask_again` then tap again → `PickCountry` with no permission dialog loop; `UNAVAILABLE` / `TIMEOUT` → `PickCountry` with «مقدرناش نحدد موقعك، اختار مكانك من القايمة»; on `PickCountry`, «استخدم موقعي الحالي» failing → stays there and shows the line
+- [X] T036 [P] [US3] Extend `tests/components/firstRun.test.tsx`: denied → `PickCountry` with «مفيش مشكلة، اختار مكانك من القايمة»; `never_ask_again` then tap again → `PickCountry` with no permission dialog loop; `UNAVAILABLE` / `TIMEOUT` → `PickCountry` with «مقدرناش نحدد موقعك، اختار مكانك من القايمة»; on `PickCountry`, «استخدم موقعي الحالي» failing → stays there and shows the line
 
 ### Implementation for User Story 3
 
-- [ ] T037 [US3] On `LocationPermissionScreen`, navigate to `PickCountry` with `reason` `'denied'` or `'unavailable'` from the `failed` outcome; on `PickCountryScreen`, show the reason line from the route param or from a failed «استخدم موقعي الحالي» (FR-007, FR-018) (depends on T028, T035)
-- [ ] T038 [US3] In `src/location/locate.ts`, treat a `never_ask_again` result for both permissions as `denied` (Android returns it at once with no dialog, so tapping again never loops), and never open the phone's settings; cover it in `tests/unit/locate.test.ts` (US3 scenario 2) (depends on T025)
+- [X] T037 [US3] On `LocationPermissionScreen`, navigate to `PickCountry` with `reason` `'denied'` or `'unavailable'` from the `failed` outcome; on `PickCountryScreen`, show the reason line from the route param or from a failed «استخدم موقعي الحالي» (FR-007, FR-018) (depends on T028, T035)
+- [X] T038 [US3] In `src/location/locate.ts`, treat a `never_ask_again` result for both permissions as `denied` (Android returns it at once with no dialog, so tapping again never loops), and never open the phone's settings; cover it in `tests/unit/locate.test.ts` (US3 scenario 2) (depends on T025)
 
 **Checkpoint**: all stories work; quickstart 1–17.
 
@@ -145,10 +145,10 @@ time (quickstart 12–14).
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T039 [P] Check S20Welcome, S21Location and S17CityPicker (both steps) against the light and dark designs (layout, colors, copy) and fix differences (FR-003)
+- [X] T039 [P] Check S20Welcome, S21Location and S17CityPicker (both steps) against the light and dark designs (layout, colors, copy) and fix differences (FR-003)
 - [ ] T040 [P] Measure on a mid-range phone with a CI build: filter update per letter (≤ 100 ms, SC-003), first run with GPS (SC-001) and with the picker (SC-002); note results in `specs/002-first-run/quickstart.md`
 - [ ] T041 Run `npm run typecheck`, `npm run lint`, `npm test`, confirm the CI run on `002-first-run` is green and produces the APK, and run quickstart 6–11 in airplane mode to confirm nothing needs the network (FR-014)
-- [ ] T042 Update `CLAUDE.md` ("Where things are": `data/places.json`, `data/places-overrides.json`, `scripts/build-places.js`, `licenses/data/`; feature 2 status)
+- [X] T042 Update `CLAUDE.md` ("Where things are": `data/places.json`, `data/places-overrides.json`, `scripts/build-places.js`, `licenses/data/`; feature 2 status)
 
 ---
 

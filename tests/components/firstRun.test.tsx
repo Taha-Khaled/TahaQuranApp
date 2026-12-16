@@ -80,6 +80,68 @@ describe('first run', () => {
     expect(await screen.findByText('السلام عليكم')).toBeOnTheScreen();
   });
 
+  describe('location refused or unavailable (US3)', () => {
+    const DENIED_LINE = 'مفيش مشكلة، اختار مكانك من القايمة';
+    const UNAVAILABLE_LINE = 'مقدرناش نحدد موقعك، اختار مكانك من القايمة';
+
+    async function tapAllow() {
+      await render(<App />);
+      await fireEvent.press(screen.getByRole('button', { name: 'يلا نبدأ' }));
+      await fireEvent.press(await screen.findByRole('button', { name: 'اسمح بالموقع' }));
+    }
+
+    test('denied → picker with the refusal line', async () => {
+      freshInstall();
+      jest
+        .spyOn(permissions, 'requestMultiple')
+        .mockResolvedValue({ [FINE]: 'denied', [COARSE]: 'denied' } as PermissionResult);
+      await tapAllow();
+      expect(await screen.findByText('اختار بلدك')).toBeOnTheScreen();
+      expect(screen.getByText(DENIED_LINE)).toBeOnTheScreen();
+      expect(native.getCurrentPosition).not.toHaveBeenCalled();
+    });
+
+    test('never_ask_again: back and tap again → picker again, no loop', async () => {
+      freshInstall();
+      const request = jest.spyOn(permissions, 'requestMultiple').mockResolvedValue({
+        [FINE]: 'never_ask_again',
+        [COARSE]: 'never_ask_again',
+      } as PermissionResult);
+      await tapAllow();
+      expect(await screen.findByText(DENIED_LINE)).toBeOnTheScreen();
+
+      await fireEvent.press(screen.getByRole('button', { name: 'رجوع' }));
+      await fireEvent.press(await screen.findByRole('button', { name: 'اسمح بالموقع' }));
+      expect(await screen.findByText(DENIED_LINE)).toBeOnTheScreen();
+      expect(request).toHaveBeenCalledTimes(2);
+    });
+
+    test.each(['UNAVAILABLE', 'TIMEOUT'])('%s → picker with the not-found line', async code => {
+      freshInstall();
+      jest.spyOn(permissions, 'requestMultiple').mockResolvedValue(granted);
+      native.getCurrentPosition.mockRejectedValueOnce(Object.assign(new Error(code), { code }));
+      await tapAllow();
+      expect(await screen.findByText(UNAVAILABLE_LINE)).toBeOnTheScreen();
+    });
+
+    test('«استخدم موقعي الحالي» failing on step 1 stays there and shows the line', async () => {
+      freshInstall();
+      jest.spyOn(permissions, 'requestMultiple').mockResolvedValue(granted);
+      native.getCurrentPosition.mockRejectedValue(
+        Object.assign(new Error('TIMEOUT'), { code: 'TIMEOUT' }),
+      );
+      await render(<App />);
+      await fireEvent.press(screen.getByRole('button', { name: 'يلا نبدأ' }));
+      await fireEvent.press(await screen.findByRole('button', { name: 'اختار المدينة بنفسك' }));
+      expect(await screen.findByText('اختار بلدك')).toBeOnTheScreen();
+      expect(screen.queryByText(UNAVAILABLE_LINE)).toBeNull();
+
+      await fireEvent.press(screen.getByRole('button', { name: 'استخدم موقعي الحالي' }));
+      expect(await screen.findByText(UNAVAILABLE_LINE)).toBeOnTheScreen();
+      expect(screen.getByText('اختار بلدك')).toBeOnTheScreen();
+    });
+  });
+
   test('with a saved location the app starts on Home', async () => {
     store.saveLocation({
       latitude: 30.0444,

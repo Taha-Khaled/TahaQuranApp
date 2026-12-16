@@ -13,11 +13,8 @@ export const LOCATING_LABEL = 'بندوّر على موقعك…';
 type Props = {
   /** The location is saved; leave first run. */
   onLocated: () => void;
-  /**
-   * Opens the picker, with the reason when the phone's location could not be used.
-   * Not given until the picker exists (User Story 2): the button is then disabled.
-   */
-  onPickManually?: (reason?: PickReason) => void;
+  /** Opens the picker, with the reason when the phone's location could not be used (FR-007). */
+  onPickManually: (reason?: PickReason) => void;
 };
 
 /** S21: asks for the location; the picker is the way out (FR-005, FR-006, FR-007). */
@@ -41,7 +38,7 @@ export function LocationPermissionScreen({ onLocated, onPickManually }: Props) {
     }
     running.current = false;
     setBusy(false);
-    onPickManually?.(result.reason);
+    onPickManually(result.reason);
   };
 
   return (
@@ -72,8 +69,8 @@ export function LocationPermissionScreen({ onLocated, onPickManually }: Props) {
       />
       <SecondaryButton
         label="اختار المدينة بنفسك"
-        disabled={busy || onPickManually === undefined}
-        onPress={() => onPickManually?.()}
+        disabled={busy}
+        onPress={() => onPickManually()}
       />
     </FirstRunLayout>
   );
