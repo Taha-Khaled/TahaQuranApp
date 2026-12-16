@@ -54,7 +54,7 @@ the owner's phone test (quickstart §0)** before any UI work (Phase 2C onward).
 
 ### 2C. Shared JS
 
-The owner had no Android phone (2026-12-16): T018 stays open and the §0 timing check runs before the merge, in T047. Work continues without the gate.
+The owner had no Android phone (2026-12-16): T018 stays open and the §0 timing check runs before the merge, in T047. Work continues without the gate. On 2026-12-17 the owner merged without a phone: T018 and T047 stay open and moved to the «Before Release 1» checklist in `CLAUDE.md`, to be done on a phone before publishing.
 
 - [X] T019 [P] `src/mushaf/meta.ts`: typed `meta.json` (`data-model.md` «Mushaf metadata».`surahs[]`, `.juz[]`, `.hizb[]`), `toGlobal({surah, ayah})`, `fromGlobal(index)`, `juzOf(index)` (binary search on `juz`), `surahName(n)` («سورة …»), `typeLabel` («مكية» / «مدنية»); unit tests in `tests/unit/mushafMeta.test.ts` (extend T010)
 - [X] T020 [P] `src/mushaf/pages.ts`: `bookmarksOnPage(bookmarks, firstAyah, nextFirstAyah)` using the two global indexes of the last `onPageChange` (contracts/native-mushaf.md; no page arrays in JS); unit tests `tests/unit/mushafPages.test.ts` (no bookmark, one, two on one page, last page with `nextFirstAyah` 6236; an ayah X that starts in the middle of a page and continues on two more pages: its bookmark is on the start page (range `[W, X+1)`) and on both continuing pages (range `[X, X+1)`); a bookmark on the ayah before X is not on X's continuing pages)

@@ -267,8 +267,10 @@ row, then remove one with «×».
 - **FR-021**: The header bookmark button MUST add a bookmark at the visible page's first ayah when no
   bookmarked ayah is on the page, and remove every bookmark whose ayah is on the page otherwise; it
   MUST show as filled while the page holds a bookmark.
-- **FR-022**: «العلامات» MUST list bookmarks newest first, each with the surah name, «آية N · الجزء N · <age>» with the age («النهارده», «امبارح», «من N أيام» under a week, «من أسبوع», «من أسبوعين», «من ٣
-  أسابيع», «من شهر», «من N شهور»), a bookmark icon, and «×» to remove it at once.
+- **FR-022**: «العلامات» MUST list bookmarks newest first, each with the surah name, «آية N · الجزء N · <age>» with the age («النهارده», «امبارح», «من يومين», «من N أيام» under a week, «من أسبوع»,
+  «من أسبوعين», «من ٣ أسابيع»; then months of 30 days: «من شهر», «من شهرين», «من ٣ شهور» … «من ١٠
+  شهور», «من ١١ شهر»; from 365 days years: «من سنة», «من سنتين», «من ٣ سنين» … «من ١٠ سنين», «من
+  ١١ سنة» and up; Egyptian counting: plural for 3–10, singular from 11), a bookmark icon, and «×» to remove it at once.
 - **FR-023**: Tapping a bookmark row MUST open the page that holds its ayah at the current size.
 - **FR-024**: With no bookmarks the tab MUST show «لسه مفيش علامات»; the hint line «ضيف علامة من زرار
   العلامة فوق صفحة المصحف. العلامات بتتحفظ على موبايلك.» MUST always show under the list.
@@ -320,7 +322,7 @@ row, then remove one with «×».
   card from this feature; the hadith-of-the-day and other Home parts come with their features.
 - The juz and hizb rows show the first surah and ayah, not a page, because pages change with the
   size.
-- The bookmark age uses the phone's date; «امبارح», «من ٣ أسابيع» and «من N شهور» fill the steps the
+- The bookmark age uses the phone's date; «امبارح», «من ٣ أسابيع», the months and the years fill the steps the
   design does not show.
 - «لسه مفيش علامات» is new copy (no empty-state design).
 - docs/spec.md is synced with the claude.ai doc: the Complex's Hafs data file as the text source,

@@ -124,7 +124,7 @@ src/
 │   ├── store.ts                   # MMKV `mushaf`
 │   ├── pages.ts                   # bookmarksOnPage(firstAyah, nextFirstAyah)
 │   ├── TimingDebugScreen.tsx      # temporary, quickstart §0 (hidden route); removed in T047
-│   ├── age.ts                     # «النهارده» … «من N شهور»
+│   ├── age.ts                     # «النهارده» … «من ١١ سنة»
 │   ├── NativeTahaMushaf.ts        # TurboModule spec
 │   ├── TahaMushafViewNativeComponent.ts  # Fabric view spec
 │   ├── QuranIndexScreen.tsx       # S02 tabs: SurahList, JuzList, BookmarkList (S40)

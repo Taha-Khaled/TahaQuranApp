@@ -58,7 +58,7 @@ Release 1 (no server):
 2. First run — done, merged (plus `fix/location-timeout`, merged)
 3. Prayer times & qibla — done, merged
 4. Adhan — done, merged
-5. Mushaf & bookmarks
+5. Mushaf & bookmarks — done, merged (phone checks open: see «Before Release 1»)
 6. Adhkar, Hisn al-Muslim & sebha
 7. Adhkar notifications
 8. Settings & About
@@ -73,6 +73,46 @@ Release 3:
 11. Hadith books & hadith of the day
 12. Content updates
 13. Backend & dashboard (to be decided)
+
+## Before Release 1 (on a phone)
+
+Feature 5 was merged without a phone (owner, 2026-12-17). Before publishing Release 1, run these on
+a mid-range Android phone with the latest `main` APK, then close T018 and T047 in
+`specs/005-mushaf/tasks.md`.
+
+**Pagination timing (quickstart §0).** The timing screen stays behind a hidden entry until this passes:
+
+1. Open the «القرآن» tab and long-press the title «القرآن الكريم» for 3 seconds: the timing screen opens.
+2. Tap «ابدأ». It lays out the whole mushaf at sizes 18, 26 and 44 (cold, then from cache) and
+   times the page lookup for ayah 6236.
+3. Pass: ≤ 700 ms at 26 and ≤ 1 s at 44 (cold), ≤ 50 ms from cache, lookup ≤ 1 ms. If slower,
+   stop and use the fallbacks in `specs/005-mushaf/research.md` R5.
+4. After a pass: remove `src/mushaf/TimingDebugScreen.tsx`, the `MushafTiming` route and its long
+   press, and `debugTiming` (TS spec, Kotlin, Jest mock). Run the tests locally with
+   `.cache/quran/v30.zip` present so the full byte check of the Quran text (T009) runs.
+
+**Device steps (quickstart 1–20, `specs/005-mushaf/quickstart.md`):**
+
+- [ ] 1. Airplane mode on. «القرآن» → «سورة الكهف»: title box, basmala and ayah ١ open in under a second.
+- [ ] 2. Swipe left to right: next page (comes from the left); back: previous. Ten fast swipes: no blank or half-drawn page.
+- [ ] 3. Al-Fatiha: no separate basmala line (ayah ١ is the basmala). At-Tawbah: no basmala.
+- [ ] 4. A page where a surah ends and the next starts: header shows the first surah; the next title box and basmala sit in the page; a title is never alone at the bottom.
+- [ ] 5. Header «الجزء N · صفحة P من T · اضغط على الاسم للتنقل»; P at the bottom. Tap the surah name → index; back → same page.
+- [ ] 6. Al-A'raf 206 shows «۩»; quarter marks «۞» show where the text has them.
+- [ ] 7. Dark mode: warm light text on dark; title box in the dark colors.
+- [ ] 8. Mid Al-Baqarah, note the first ayah; «أ+» ×3, «أ−» ×1: the ayah stays on the visible page, T changes, value ٢٨…٣٢. At ٤٤ bookmark a page where Al-Baqarah ٢٨٢ continues; open it from «العلامات»: the page where ٢٨٢ starts opens (same after «أ−»).
+- [ ] 9. At ٤٤ «أ+» is disabled; at ١٨ «أ−» is disabled.
+- [ ] 10. Close from recents and reopen: the size is kept.
+- [ ] 11. Largest system font size: the mushaf does not change.
+- [ ] 12. Fresh install: no «كمّل القراءة». Open «سورة يس», swipe twice, close, reopen: Home «سورة يس · آية N», index «سورة يس · آية N · الجزء ٢٢»; both open the same page.
+- [ ] 13. «السور»: 114 rows «مكية/مدنية · N آية», no page column; header «١١٤ سورة · ٣٠ جزء».
+- [ ] 14. «الأجزاء»: 30 rows with first surah and ayah; «الحزب ١» … «الحزب ٦٠» open the right ayah («الحزب ٢» = Al-Baqarah 75, «الجزء ٣٠» = An-Naba 1).
+- [ ] 15. Bookmarks on three pages; the button fills. «العلامات»: newest first, «آية N · الجزء N · النهارده».
+- [ ] 16. Change the size so two bookmarks share a page: button filled; one tap removes both.
+- [ ] 17. «×» removes a row at once; with none left: «لسه مفيش علامات» and the hint line.
+- [ ] 18. Close and reopen: bookmarks are kept.
+- [ ] 19. TalkBack: Arabic labels on every button and row; a page reads «صفحة P من T، سورة …، من آية N»; swiping turns pages.
+- [ ] 20. No «قراءة | استماع», speaker button or mini player anywhere.
 
 ## Fixed technical decisions
 
