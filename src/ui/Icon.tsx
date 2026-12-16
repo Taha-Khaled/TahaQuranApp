@@ -26,11 +26,24 @@ export function Icon({ name, size = 24, color, strokeWidth = 2 }: Props) {
       importantForAccessibility="no-hide-descendants">
       {(iconPaths[name] as readonly IconElement[]).map((el, i) =>
         el.type === 'path' ? (
-          <Path key={i} d={el.d} />
+          el.fill ? (
+            <Path key={i} d={el.d} fill={color} stroke="none" />
+          ) : (
+            <Path key={i} d={el.d} />
+          )
         ) : el.type === 'circle' ? (
           <Circle key={i} cx={el.cx} cy={el.cy} r={el.r} />
         ) : (
-          <Rect key={i} x={el.x} y={el.y} width={el.width} height={el.height} rx={el.rx} />
+          <Rect
+            key={i}
+            x={el.x}
+            y={el.y}
+            width={el.width}
+            height={el.height}
+            rx={el.rx}
+            fill={el.fill ? color : undefined}
+            stroke={el.fill ? 'none' : undefined}
+          />
         ),
       )}
     </Svg>

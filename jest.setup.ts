@@ -98,3 +98,51 @@ jest.mock('./src/qibla/NativeTahaCompass', () => {
     },
   };
 });
+
+// Feature 4: the Kotlin adhan module (contracts/native-adhan.md). Tests change the setup state
+// with `getSetupState.mockReturnValue(...)` and fire events through `__emit`.
+type MockAdhanEvent = 'onAdhanEnded' | 'onPreviewEnded' | 'onOpenRequest';
+type MockAdhanListener = (mockEvent: Record<string, string>) => void;
+
+jest.mock('./src/adhan/NativeTahaAdhan', () => {
+  const mockListeners: Record<MockAdhanEvent, Set<MockAdhanListener>> = {
+    onAdhanEnded: new Set(),
+    onPreviewEnded: new Set(),
+    onOpenRequest: new Set(),
+  };
+  const mockEmitter = (name: MockAdhanEvent) =>
+    jest.fn((mockListener: MockAdhanListener) => {
+      mockListeners[name].add(mockListener);
+      return { remove: () => mockListeners[name].delete(mockListener) };
+    });
+  return {
+    __esModule: true,
+    default: {
+      setPlan: jest.fn(),
+      ensureDailyRefresh: jest.fn(),
+      getPlanInfo: jest.fn().mockReturnValue({ count: 0, exact: true, nextAt: 0 }),
+      getSetupState: jest.fn().mockReturnValue({
+        notifications: true,
+        exactAlarms: true,
+        fullScreen: true,
+        battery: true,
+        autostartAvailable: false,
+      }),
+      openSetupStep: jest.fn(),
+      playPreview: jest.fn(),
+      stopPreview: jest.fn(),
+      onPreviewEnded: mockEmitter('onPreviewEnded'),
+      testAdhan: jest.fn(),
+      getCurrentAdhan: jest.fn().mockReturnValue(null),
+      stopAdhan: jest.fn(),
+      muteAdhan: jest.fn(),
+      onAdhanEnded: mockEmitter('onAdhanEnded'),
+      takeOpenRequest: jest.fn().mockReturnValue(null),
+      onOpenRequest: mockEmitter('onOpenRequest'),
+      scheduleReplanSoon: jest.fn(),
+      __emit: (name: MockAdhanEvent, mockEvent: Record<string, string>) => {
+        mockListeners[name].forEach(mockListener => mockListener(mockEvent));
+      },
+    },
+  };
+});

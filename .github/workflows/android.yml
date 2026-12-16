@@ -40,6 +40,11 @@ jobs:
       - name: Test
         run: npm test -- --ci
 
+      # Kotlin unit tests (feature 4: the adhan decision, research R13).
+      - name: Kotlin unit tests
+        working-directory: android
+        run: ./gradlew testReleaseUnitTest --no-daemon
+
       # Crash reporting is on only when this secret exists (research R10).
       - name: Firebase config (optional)
         env:

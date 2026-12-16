@@ -17,12 +17,12 @@ dependency on an unfinished task). Kotlin paths are under
 
 ## Phase 1: Setup
 
-- [ ] T001 Add `androidx.work:work-runtime-ktx` (pinned) and `junit:junit` (testImplementation) to `android/app/build.gradle`, and `sourceSets.main.assets.srcDirs += "$rootDir/../assets/adhan"` so the four recordings ship as APK assets without a copy (research R4, R14)
-- [ ] T002 [P] Declare in `android/app/src/main/AndroidManifest.xml`: permissions `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `USE_FULL_SCREEN_INTENT`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`, each with a comment; not `USE_EXACT_ALARM` nor `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` (research R8)
-- [ ] T003 [P] Codegen spec `src/adhan/NativeTahaAdhan.ts` exactly as contracts/native-adhan.md (methods and the three event emitters)
-- [ ] T004 [P] Mock `src/adhan/NativeTahaAdhan` in `jest.setup.ts`: `jest.fn` for every method, a settable `getSetupState` (default all granted, `autostartAvailable: false`), event emitters with a test helper to fire `onAdhanEnded`, `onPreviewEnded`, `onOpenRequest`
-- [ ] T005 [P] Add icons from `docs/design/tokens.json` / the S04, S12, S22, S24, S31 HTML to `src/ui/iconPaths.ts`: bell (sound), bell silent, bell off (S31), play, stop, speaker (S22/S24), alert triangle (S01/S11), check circle (S22/S12), step number circle
-- [ ] T006 [P] CI: run `./gradlew testDebugUnitTest --no-daemon` before the APK build in `.github/workflows/android.yml` (research R13)
+- [X] T001 Add `androidx.work:work-runtime-ktx` (pinned) and `junit:junit` (testImplementation) to `android/app/build.gradle`, and `sourceSets.main.assets.srcDirs += "$rootDir/../assets/adhan"` so the four recordings ship as APK assets without a copy (research R4, R14)
+- [X] T002 [P] Declare in `android/app/src/main/AndroidManifest.xml`: permissions `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `USE_FULL_SCREEN_INTENT`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`, each with a comment; not `USE_EXACT_ALARM` nor `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` (research R8)
+- [X] T003 [P] Codegen spec `src/adhan/NativeTahaAdhan.ts` exactly as contracts/native-adhan.md (methods and the three event emitters)
+- [X] T004 [P] Mock `src/adhan/NativeTahaAdhan` in `jest.setup.ts`: `jest.fn` for every method, a settable `getSetupState` (default all granted, `autostartAvailable: false`), event emitters with a test helper to fire `onAdhanEnded`, `onPreviewEnded`, `onOpenRequest`
+- [X] T005 [P] Add icons from `docs/design/tokens.json` / the S04, S12, S22, S24, S31 HTML to `src/ui/iconPaths.ts`: bell (sound), bell silent, bell off (S31), play, stop, speaker (S22/S24), alert triangle (S01/S11), check circle (S22/S12), step number circle
+- [X] T006 [P] CI: run `./gradlew testReleaseUnitTest --no-daemon` before the APK build in `.github/workflows/android.yml` (research R13)
 
 ## Phase 2: Foundational (blocks every user story)
 
@@ -142,7 +142,7 @@ dependency on an unfinished task). Kotlin paths are under
 - [ ] T056 [P] Design and a11y pass on S22, S12, S24, S28, S15, banners and bells against `docs/design/html/` in light and dark (S15 fixed), 48dp targets, Arabic labels, no font scaling (constitution IV)
 - [ ] T057 [P] Privacy check: no network code added in `src/adhan/` or `adhan/`; `docs/privacy-policy.md` still true (notifications, alarms, on-device settings); note the Play Console declarations (full-screen intent, exact alarms) in `docs/spec.md` «قبل النشر» only if missing
 - [ ] T058 [P] Update `CLAUDE.md`: feature 3 «done, merged» stays; feature 4 status; `src/adhan/` and `app.taha.quran.adhan` in «Where things are»
-- [ ] T059 Run `npm run typecheck`, `npm run lint`, `npm test`, `./gradlew testDebugUnitTest`; push; CI APK green
+- [ ] T059 Run `npm run typecheck`, `npm run lint`, `npm test`, `./gradlew testReleaseUnitTest`; push; CI APK green
 - [ ] T060 Owner runs the full [quickstart.md](./quickstart.md) on their phone and on a battery-saving brand (constitution III, SC-001–SC-008)
 
 ## Dependencies

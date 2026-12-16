@@ -1,7 +1,7 @@
 # Quickstart: Adhan
 
 Validation on a phone with the CI APK (`taha-004-adhan-<sha7>`), after `npm run typecheck`,
-`npm run lint`, `npm test` and `./gradlew testDebugUnitTest` pass. Do it on the owner's phone and,
+`npm run lint`, `npm test` and `./gradlew testReleaseUnitTest` pass. Do it on the owner's phone and,
 before release, on one battery-saving brand (Xiaomi, Oppo, Realme or similar; constitution III).
 
 To get an adhan soon without waiting: use S12 «جرّب الأذان دلوقتي», or pick a place whose next

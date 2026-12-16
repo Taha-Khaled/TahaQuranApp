@@ -209,7 +209,7 @@ Decisions for [plan.md](./plan.md). Each item: decision, why, what else was cons
   - Jest component: S22, S24, S28 (per-prayer rows), S12, bells on S04, banners on Home and S04,
     S15 screen (texts and buttons), Settings rows. `TahaAdhan` is mocked in `jest.setup`.
   - JUnit (Kotlin, `android/app/src/test`): `decideAdhan` (late, silent, DND, call, bell, tone).
-    CI adds `./gradlew testDebugUnitTest` before the APK build.
+    CI adds `./gradlew testReleaseUnitTest` before the APK build.
   - Device: [quickstart.md](./quickstart.md), including a battery-saving brand (constitution III).
 
 ## R14. New dependencies

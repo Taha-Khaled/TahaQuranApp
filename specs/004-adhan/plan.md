@@ -31,7 +31,7 @@ codegen library `TahaSpec`.
 last plan in `SharedPreferences` `taha_adhan`.
 
 **Testing**: Jest unit and component tests; JUnit for the Kotlin decision function, added to CI
-(`./gradlew testDebugUnitTest`); device checks in [quickstart.md](./quickstart.md).
+(`./gradlew testReleaseUnitTest`); device checks in [quickstart.md](./quickstart.md).
 
 **Target Platform**: Android 8.0+ (API 26) to target 37, phones, portrait.
 
