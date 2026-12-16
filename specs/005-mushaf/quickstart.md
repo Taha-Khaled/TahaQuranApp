@@ -30,6 +30,8 @@ each, the page totals, and the time to find the page of ayah 6236.
 
 8. On a page in the middle of Al-Baqarah note the first ayah. «أ+» ×3, «أ−» ×1: the noted ayah is
    on the visible page each time; T changes; the value shows ٢٨…٣٢.
+   At ٤٤, go to a page where Al-Baqarah ٢٨٢ continues (not where it starts), add a bookmark, open
+   it from «العلامات»: the page where ٢٨٢ starts opens. Same after «أ−» on that page.
 9. At ٤٤ «أ+» is disabled; at ١٨ «أ−» is disabled.
 10. Close the app from recents, reopen: the size is kept.
 11. Make the phone's own font size the largest: the mushaf does not change.

@@ -187,7 +187,8 @@ row, then remove one with «×».
   page's first ayah; the next surah's title box and basmala show in the page where it starts.
 - A long ayah does not fit on one page at a large size: it continues on the next page; the page
   that starts in the middle of the ayah counts that ayah as its first ayah for position and
-  bookmarks.
+  bookmarks. Every jump to an ayah (surah, juz, hizb, bookmark, «كمّل القراءة», size change) opens
+  the page where that ayah starts, not a page where it continues (owner, 2026-12-16).
 - Two bookmarks end up on one page after a size change: the button shows as filled, and one tap
   removes both.
 - The device is turned sideways: the app stays in portrait (fixed decision).
@@ -238,8 +239,8 @@ row, then remove one with «×».
 
 - **FR-012**: «حجم الخط» MUST change the size in steps of 2 from 18 to 44, default 26, showing the
   current value between «أ−» and «أ+»; the end buttons MUST be disabled at the limits.
-- **FR-013**: After a size change the reader MUST show the page that holds the ayah that was first on
-  the screen before the change.
+- **FR-013**: After a size change the reader MUST show the page where the ayah that was first on the
+  screen before the change starts.
 - **FR-014**: The size MUST be saved on the phone and used on the next launch; the mushaf MUST ignore
   the system font scale.
 
@@ -258,7 +259,8 @@ row, then remove one with «×».
 - **FR-018**: «السور» MUST list the 114 surahs in order: number, name «سورة …», «مكية|مدنية · N آية», with no page column; the index header MUST read «القرآن الكريم» and «١١٤ سورة · ٣٠ جزء».
 - **FR-019**: «الأجزاء» MUST list the 30 juz like the surah rows, each with its first surah and ayah,
   and two hizb buttons («الحزب ١» … «الحزب ٦٠»).
-- **FR-020**: Every surah row, juz row and hizb button MUST open the page that holds its first ayah.
+- **FR-020**: Every surah row, juz row and hizb button MUST open the page where its first ayah starts;
+  the same applies to bookmarks and «كمّل القراءة» (FR-016, FR-023).
 
 **Bookmarks**
 

@@ -53,7 +53,7 @@ with S40 tab, S03) and a Home card; ~6 Kotlin files; ~10 TS modules; 1 build scr
 | Packing into pages | One sequential pass over line heights, O(lines); titles never orphaned | R5 |
 | Not doing it twice | Cache by (size, width, height, line height, font SHA, text SHA), last 4 kept; neighbours ±2 warmed after a size change | R5 |
 | Smooth turns | Native ViewPager2, RTL, one page pre-drawn each side; a page lays out only its own few hundred characters; nothing crosses to JS during a swipe except the settle event | R6 |
-| Page of a given ayah | `pageFirstAyah[]` + binary search, native only; JS gets `firstAyah` and `nextFirstAyah` in `onPageChange` for the bookmark button | R5, data-model, contracts |
+| Page of a given ayah | `pageFirstAyah[]` + `pageStartsInsideAyah[]`, binary search to the page where the ayah starts, native only; JS gets `firstAyah` and `nextFirstAyah` in `onPageChange` for the bookmark button | R5, data-model, contracts |
 | Size change | Old page stays visible while re-paginating; then jump to the page of the same first ayah | R7 |
 | Proof | Timing check on the owner's phone **before** the UI work (quickstart §0), with fallbacks if slow | R5 |
 

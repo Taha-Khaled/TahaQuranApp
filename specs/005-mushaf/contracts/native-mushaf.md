@@ -13,7 +13,7 @@ size minus its own padding.
 | Prop | Type | Meaning |
 |---|---|---|
 | `fontSize` | Int32 (dp) | 18–44, even. Changing it re-paginates (R5) |
-| `target` | `{ ayah: Int32, request: Int32 }` | global ayah index 0–6235. A new `request` jumps (no animation) to the page holding `ayah` |
+| `target` | `{ ayah: Int32, request: Int32 }` | global ayah index 0–6235. A new `request` jumps (no animation) to the page where `ayah` **starts** (not a later page where it continues), research R5 |
 | `textColor` | Color | mushaf text (light `#241A0D`, dark warm light from the theme) |
 | `titleFill`, `titleBorder`, `titleText` | Color | surah title box (S03 / S03Dark) |
 | `pageNumberColor` | Color | number at the bottom of each page |
@@ -37,7 +37,7 @@ left/right with TalkBack turns pages.
 | Method | Returns | Meaning |
 |---|---|---|
 | `warm(fontSize: number, width: number, height: number)` | `void` | compute in the background and cache, no result (neighbour sizes) |
-| `debugTiming(width: number, height: number)` | `Promise<{ size, coldMs, cachedMs, pageCount, lookupUs }[]>` | **temporary** (quickstart §0 only; removed before the UI work): clears the cache, paginates sizes 18, 26, 44 cold and again from cache, and times 1000 `pageOfAyah(6235)` lookups, all inside native |
+| `debugTiming(width: number, height: number)` | `Promise<{ size, coldMs, cachedMs, pageCount, lookupUs }[]>` | **temporary** (quickstart §0 only; removed before the UI work): clears the cache, paginates sizes 18, 26, 44 cold and again from cache, and times 1000 `pageOfAyahStart(6235)` lookups, all inside native |
 
 JS never receives page arrays and never computes a page from an ayah: jumps go through the view's `target` prop, and the bookmark button uses `onPageChange`'s `firstAyah` and `nextFirstAyah`.
 
@@ -47,4 +47,6 @@ JS never receives page arrays and never computes a page from an ayah: jumps go t
 - Page N's first ayah = the ayah that holds the first character of the page's first body line, or
   the next ayah if the page starts with a title/basmala block.
 - A title or basmala block is never the last thing on a page.
+- Every jump (the `target` prop, and the jump after a size change) lands on the page where the ayah
+  starts.
 - Jest mocks both in `jest.setup.ts`.

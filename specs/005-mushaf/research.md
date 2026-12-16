@@ -114,10 +114,14 @@ time (screen width and font size vary per phone).
 3. Packing is a single sequential pass over all blocks' line heights into pages of the reading
    area's height: O(lines), a few milliseconds. A title or basmala block is never left alone at the
    bottom of a page (it moves to the next page with the first body line).
-4. The result is two int arrays: `pageStartLine[]` and `pageFirstAyah[]` (global ayah index 0–6235
-   of the first ayah on each page, counting an ayah that continues from the previous page).
-5. Finding the page of an ayah is a binary search on `pageFirstAyah` (the last page whose first
-   ayah ≤ the ayah): O(log pages), done in native code only. JS never holds the arrays: jumps go
+4. The result is two int arrays and one flag array: `pageStartLine[]`, `pageFirstAyah[]` (global
+   ayah index 0–6235 of the first ayah on each page, counting an ayah that continues from the
+   previous page) and `pageStartsInsideAyah[]` (true when the page's first line continues that ayah).
+5. Every jump to an ayah (surah, juz, hizb, bookmark, «كمّل القراءة», size change) opens the page
+   where the ayah **starts** (owner, 2026-12-16): `pageOfAyahStart(x)` = binary search for the last
+   page p with `pageFirstAyah[p] ≤ x`, then step back while `pageFirstAyah[p] == x` and
+   `pageStartsInsideAyah[p]` (the few pages one long ayah spans). O(log pages), done in native code
+   only. JS never holds the arrays: jumps go
    through the view's `target`, and `onPageChange` carries `firstAyah` and `nextFirstAyah` for the
    bookmark button (so JS never needs the reading box size to match native).
 6. Cache: the arrays are stored in a file keyed by (font size px, reading width px, reading height
