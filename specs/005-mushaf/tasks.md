@@ -97,10 +97,10 @@ The owner had no Android phone (2026-12-16): T018 stays open and the §0 timing 
 
 **Independent test**: quickstart step 12.
 
-- [ ] T033 [P] [US3] Component test `tests/components/continueCard.test.tsx`: hidden while `position` is `null`; index variant «سورة الكهف · آية ٧٥ · الجزء ١٥», Home variant «سورة الكهف · آية ٧٥»; tap calls the open handler with the position
-- [ ] T034 [US3] `src/mushaf/MushafScreen.tsx`: `savePosition(fromGlobal(firstAyah))` on every `onPageChange` (store debounces)
-- [ ] T035 [P] [US3] `src/mushaf/ContinueCard.tsx` (S02 / S01 card styles, two variants, Arabic-Indic digits, accessibility label)
-- [ ] T036 [US3] Show the card at the top of `src/mushaf/QuranIndexScreen.tsx` and in `src/screens/HomeScreen.tsx` (new prop `onContinueReading(ayah)`, wired in `RootNavigator.tsx` with `navigate('Tabs', { screen: 'Quran', params: { screen: 'Mushaf', params: { ayah } } })`); update `tests/components/HomeCard.test.tsx` if Home's props change
+- [X] T033 [P] [US3] Component test `tests/components/continueCard.test.tsx`: hidden while `position` is `null`; index variant «سورة الكهف · آية ٧٥ · الجزء ١٥», Home variant «سورة الكهف · آية ٧٥»; tap calls the open handler with the position
+- [X] T034 [US3] `src/mushaf/MushafScreen.tsx`: `savePosition(fromGlobal(firstAyah))` on every `onPageChange` (store debounces)
+- [X] T035 [P] [US3] `src/mushaf/ContinueCard.tsx` (S02 / S01 card styles, two variants, Arabic-Indic digits, accessibility label)
+- [X] T036 [US3] Show the card at the top of `src/mushaf/QuranIndexScreen.tsx` and in `src/screens/HomeScreen.tsx` (new prop `onContinueReading(ayah)`, wired in `RootNavigator.tsx` with `navigate('Tabs', { screen: 'Quran', params: { screen: 'Mushaf', params: { ayah } } })`); update `tests/components/HomeCard.test.tsx` if Home's props change
 
 **Checkpoint**: quickstart 12.
 

@@ -6,6 +6,7 @@ import type { QuranStackParamList } from '../navigation/types';
 import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from '../ui/AppText';
 import { RoundButton, ScreenHeader } from '../ui/ScreenHeader';
+import { ContinueCard } from './ContinueCard';
 import { IndexRow } from './IndexRows';
 import {
   SURAHS,
@@ -67,6 +68,7 @@ export function QuranIndexScreen({ navigation, onOpenSettings }: Props) {
           ١١٤ سورة · ٣٠ جزء
         </AppText>
       </ScreenHeader>
+      <ContinueCard variant="index" onOpen={open} />
       <View
         style={[
           styles.list,

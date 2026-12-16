@@ -11,7 +11,7 @@ import { PressableTarget } from '../ui/PressableTarget';
 import { RoundButton } from '../ui/ScreenHeader';
 import { fromGlobal, juzOf, surahName, toGlobal } from './meta';
 import { MAX_SIZE, MIN_SIZE, SIZE_STEP } from './record';
-import { setSize, useMushaf } from './store';
+import { savePosition, setSize, useMushaf } from './store';
 import TahaMushafView, {
   type LayoutStateEvent,
   type PageChangeEvent,
@@ -69,6 +69,8 @@ export function MushafScreen({ navigation, route }: Props) {
   const onPageChange = (e: { nativeEvent: PageChangeEvent }) => {
     const { page: p, pageCount, firstAyah: f, nextFirstAyah } = e.nativeEvent;
     setPage({ page: p, pageCount, firstAyah: f, nextFirstAyah });
+    // FR-015: the store writes it 500 ms after the last page change.
+    savePosition(fromGlobal(f));
   };
   const onLayoutState = (e: { nativeEvent: LayoutStateEvent }) => {
     setLayingOut(e.nativeEvent.state !== 'ready');

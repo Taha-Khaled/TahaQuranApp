@@ -67,12 +67,24 @@ function Tabs({ navigation }: TabsProps) {
                     initial: false,
                   })
                 }
+                onContinueReading={ayah =>
+                  tabNavigation.navigate('Quran', {
+                    screen: 'Mushaf',
+                    params: { ayah },
+                    // Keep the index under the reader, so back from it lands on S02.
+                    initial: false,
+                  })
+                }
               />
             )}
           </Tab.Screen>
         ) : tab.route === 'Quran' ? (
           <Tab.Screen key={tab.route} name="Quran">
-            {() => <QuranStack onOpenSettings={() => navigation.navigate('Settings')} />}
+            {() => (
+              <QuranStack
+                onOpenSettings={() => navigation.navigate('Settings')}
+              />
+            )}
           </Tab.Screen>
         ) : tab.route === 'Prayer' ? (
           <Tab.Screen key={tab.route} name="Prayer">
