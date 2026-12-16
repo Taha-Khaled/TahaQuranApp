@@ -75,3 +75,42 @@ describe('src/mushaf/data/meta.json', () => {
     expect(surah(78).name).toBe('النبأ');
   });
 });
+
+// T019: src/mushaf/meta.ts over the same data.
+describe('src/mushaf/meta.ts', () => {
+  const m = require('../../src/mushaf/meta') as typeof import('../../src/mushaf/meta');
+
+  test('toGlobal and fromGlobal round-trip every ayah', () => {
+    for (let g = 0; g < 6236; g++) {
+      expect(m.toGlobal(m.fromGlobal(g))).toBe(g);
+    }
+    expect(m.fromGlobal(0)).toEqual({ surah: 1, ayah: 1 });
+    expect(m.fromGlobal(6235)).toEqual({ surah: 114, ayah: 6 });
+    expect(m.toGlobal({ surah: 2, ayah: 1 })).toBe(7);
+  });
+
+  test('juzOf', () => {
+    expect(m.juzOf(0)).toBe(1);
+    expect(m.juzOf(m.toGlobal({ surah: 2, ayah: 141 }))).toBe(1);
+    expect(m.juzOf(m.toGlobal({ surah: 2, ayah: 142 }))).toBe(2);
+    expect(m.juzOf(m.toGlobal({ surah: 3, ayah: 92 }))).toBe(4);
+    expect(m.juzOf(m.toGlobal({ surah: 18, ayah: 75 }))).toBe(16);
+    expect(m.juzOf(6235)).toBe(30);
+  });
+
+  test('labels', () => {
+    expect(m.surahName(18)).toBe('سورة الكهف');
+    expect(m.typeLabel('makki')).toBe('مكية');
+    expect(m.typeLabel('madani')).toBe('مدنية');
+    expect(m.placeLabel({ surah: 18, ayah: 74 }, true)).toBe('سورة الكهف · آية ٧٤ · الجزء ١٥');
+    expect(m.placeLabel({ surah: 18, ayah: 74 })).toBe('سورة الكهف · آية ٧٤');
+  });
+
+  test('isValidRef', () => {
+    expect(m.isValidRef({ surah: 1, ayah: 7 })).toBe(true);
+    expect(m.isValidRef({ surah: 1, ayah: 8 })).toBe(false);
+    expect(m.isValidRef({ surah: 0, ayah: 1 })).toBe(false);
+    expect(m.isValidRef({ surah: 1.5, ayah: 1 })).toBe(false);
+    expect(m.isValidRef(null)).toBe(false);
+  });
+});

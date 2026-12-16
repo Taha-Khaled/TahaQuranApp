@@ -1,4 +1,5 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
+import type { AyahRef } from '../mushaf/meta';
 
 /** Feature 3: the «المواقيت» tab is a stack, so the tab bar stays on S05 (research R8). */
 export type PrayerStackParamList = {
@@ -7,10 +8,18 @@ export type PrayerStackParamList = {
   Qibla: { from?: 'Home' } | undefined;
 };
 
+/** Feature 5 (specs/005-mushaf/contracts/navigation.md): the «القرآن» tab is a stack. */
+export type QuranStackParamList = {
+  QuranIndex: { tab?: 'surahs' | 'juz' | 'bookmarks' } | undefined;
+  Mushaf: { ayah: AyahRef };
+  /** TEMPORARY: the quickstart §0 timing screen, opened by a long press on the index title. */
+  MushafTiming: undefined;
+};
+
 /** contracts/navigation.md. Release 3 adds `Hadith` between Prayer and Adhkar. */
 export type TabParamList = {
   Home: undefined;
-  Quran: undefined;
+  Quran: NavigatorScreenParams<QuranStackParamList> | undefined;
   Prayer: NavigatorScreenParams<PrayerStackParamList> | undefined;
   Adhkar: undefined;
 };

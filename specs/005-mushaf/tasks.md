@@ -52,15 +52,17 @@ the owner's phone test (quickstart §0)** before any UI work (Phase 2C onward).
 - [X] T017 Temporary `src/mushaf/TimingDebugScreen.tsx` shown by the «القرآن» tab instead of the placeholder (in `src/navigation/RootNavigator.tsx`): a box sized like S03's reading area (window minus the S03 header and size bar heights from the design) measured with `onLayout`, a «ابدأ» button that calls `debugTiming` and shows per size: cold ms, cached ms, page count, and the lookup time per search (µs); plain Arabic labels, no design work
 - [ ] T018 Push branch `005-mushaf`; the CI workflow `.github/workflows/android.yml` must be green (typecheck, lint, Jest, `:app:testDebugUnitTest`, APK). **STOP**: give the owner quickstart §0 steps and the pass marks (≤ 700 ms at 26, ≤ 1 s at 44 cold, ≤ 50 ms cached, lookup ≤ 1 ms). Continue only after the owner reports a pass; if it fails, report and propose the research R5 fallbacks
 
-### 2C. Shared JS (after the owner's §0 pass)
+### 2C. Shared JS
 
-- [ ] T019 [P] `src/mushaf/meta.ts`: typed `meta.json` (`data-model.md` «Mushaf metadata».`surahs[]`, `.juz[]`, `.hizb[]`), `toGlobal({surah, ayah})`, `fromGlobal(index)`, `juzOf(index)` (binary search on `juz`), `surahName(n)` («سورة …»), `typeLabel` («مكية» / «مدنية»); unit tests in `tests/unit/mushafMeta.test.ts` (extend T010)
-- [ ] T020 [P] `src/mushaf/pages.ts`: `bookmarksOnPage(bookmarks, firstAyah, nextFirstAyah)` using the two global indexes of the last `onPageChange` (contracts/native-mushaf.md; no page arrays in JS); unit tests `tests/unit/mushafPages.test.ts` (no bookmark, one, two on one page, last page with `nextFirstAyah` 6236; an ayah X that starts in the middle of a page and continues on two more pages: its bookmark is on the start page (range `[W, X+1)`) and on both continuing pages (range `[X, X+1)`); a bookmark on the ayah before X is not on X's continuing pages)
-- [ ] T021 `src/mushaf/store.ts` (MMKV key `mushaf`, `useSyncExternalStore` pattern of `src/settings/store.ts`): `data-model.md` «User data».`size` (default and fallback rules), `.position`, `.bookmarks[]` (`addedAt`, one per ayah, newest first), and `data-model.md` «User data».`AyahRef` (refs outside its ranges dropped on read); exports exactly contracts/navigation.md «Store»; `savePosition` debounced 500 ms and flushed on `AppState` background; `toggleBookmarkOnPage` per `data-model.md` «Bookmark toggle on a page»; unit tests `tests/unit/mushafStore.test.ts` (defaults, bad record, size clamp 18–44 even, toggle add/remove-all, remove, persistence across a reload)
-- [ ] T022 `src/navigation/QuranStack.tsx` with routes `QuranIndex` and `Mushaf` (contracts/navigation.md «Quran stack»), `QuranStackParamList` in `src/navigation/types.ts`, `Quran: NavigatorScreenParams<QuranStackParamList> | undefined` in `TabParamList`; wire it in `src/navigation/RootNavigator.tsx` like `PrayerStack`, with `onOpenSettings`
-- [ ] T023 Remove the timing debug screen and `debugTiming` (TS spec, Kotlin, mock) from T016–T017; the «القرآن» tab shows the Quran stack (T022)
+The owner had no Android phone (2026-12-16): T018 stays open and the §0 timing check runs before the merge, in T047. Work continues without the gate.
 
-**Checkpoint**: Jest and JUnit pass; owner's §0 passed; the «القرآن» tab opens an empty stack.
+- [X] T019 [P] `src/mushaf/meta.ts`: typed `meta.json` (`data-model.md` «Mushaf metadata».`surahs[]`, `.juz[]`, `.hizb[]`), `toGlobal({surah, ayah})`, `fromGlobal(index)`, `juzOf(index)` (binary search on `juz`), `surahName(n)` («سورة …»), `typeLabel` («مكية» / «مدنية»); unit tests in `tests/unit/mushafMeta.test.ts` (extend T010)
+- [X] T020 [P] `src/mushaf/pages.ts`: `bookmarksOnPage(bookmarks, firstAyah, nextFirstAyah)` using the two global indexes of the last `onPageChange` (contracts/native-mushaf.md; no page arrays in JS); unit tests `tests/unit/mushafPages.test.ts` (no bookmark, one, two on one page, last page with `nextFirstAyah` 6236; an ayah X that starts in the middle of a page and continues on two more pages: its bookmark is on the start page (range `[W, X+1)`) and on both continuing pages (range `[X, X+1)`); a bookmark on the ayah before X is not on X's continuing pages)
+- [X] T021 `src/mushaf/store.ts` (MMKV key `mushaf`, `useSyncExternalStore` pattern of `src/settings/store.ts`): `data-model.md` «User data».`size` (default and fallback rules), `.position`, `.bookmarks[]` (`addedAt`, one per ayah, newest first), and `data-model.md` «User data».`AyahRef` (refs outside its ranges dropped on read); exports exactly contracts/navigation.md «Store»; `savePosition` debounced 500 ms and flushed on `AppState` background; `toggleBookmarkOnPage` per `data-model.md` «Bookmark toggle on a page»; unit tests `tests/unit/mushafStore.test.ts` (defaults, bad record, size clamp 18–44 even, toggle add/remove-all, remove, persistence across a reload)
+- [X] T022 `src/navigation/QuranStack.tsx` with routes `QuranIndex` and `Mushaf` (contracts/navigation.md «Quran stack»), `QuranStackParamList` in `src/navigation/types.ts`, `Quran: NavigatorScreenParams<QuranStackParamList> | undefined` in `TabParamList`; wire it in `src/navigation/RootNavigator.tsx` like `PrayerStack`, with `onOpenSettings`
+- [X] T023 The «القرآن» tab shows the Quran stack (T022); the timing screen moves off the tab to a hidden stack route `MushafTiming`, opened by a 3-second long press on the S02 title «القرآن الكريم» (owner, 2026-12-16: no phone yet, §0 runs before the merge). Removing the screen and `debugTiming` (TS spec, Kotlin, mock) moves to T047
+
+**Checkpoint**: Jest and JUnit pass; the «القرآن» tab opens the Quran stack.
 
 ## Phase 3: User Story 1 — read page by page (P1) 🎯 MVP
 
@@ -132,11 +134,11 @@ the owner's phone test (quickstart §0)** before any UI work (Phase 2C onward).
 - [ ] T044 [P] Accessibility pass on S02, S03, S40 and the card: Arabic labels, 48dp targets, TalkBack page swipe (FR-028, SC-007)
 - [ ] T045 [P] Light and dark check against the S02, S03, S40 PNGs in `docs/design/` (FR-029); mushaf text ignores the system font scale (FR-014)
 - [ ] T046 [P] Update `CLAUDE.md` («Where things are»: `src/mushaf/`, `app.taha.quran.mushaf`, `data/quran-*`, the new licenses; drop "The Quran text, mushaf font, page data also arrive with their features") and set `fonts.mushaf` in `docs/design/tokens.json` from «KFGQPC Uthmanic Hafs v2» to «KFGQPC Hafs V3 (Complex Hafs 3.0)»
-- [ ] T047 `npm run typecheck`, `npm run lint`, `npm test` (locally with `.cache/quran/v30.zip` present, so T009's full byte comparison runs; report its result to the owner); push; CI green; give the owner the full quickstart steps 1–20 for the phone test
+- [ ] T047 Before the merge, on the owner's phone: quickstart §0 with the hidden timing screen (pass marks of T018; if it fails, report and propose the research R5 fallbacks), then remove `src/mushaf/TimingDebugScreen.tsx`, the `MushafTiming` route and its long press, and `debugTiming` (TS spec, Kotlin, mock); close T018. Then `npm run typecheck`, `npm run lint`, `npm test` (locally with `.cache/quran/v30.zip` present, so T009's full byte comparison runs; report its result to the owner); push; CI green; give the owner the full quickstart steps 1–20 for the phone test
 
 ## Dependencies & order
 
-- Phase 1 → 2A → 2B → **owner §0 pass (T018)** → 2C → US1 → US2 → US3 → US4 → US5 → Polish.
+- Phase 1 → 2A → 2B → 2C (the owner's §0 pass, T018, moved to T047 before the merge) → US1 → US2 → US3 → US4 → US5 → Polish.
 - T007 needs T006; T008 needs T002, T007; T009/T010 need T008; T012–T017 need T008 (asset and font).
 - US2–US5 build on the US1 reader and index; US3's index card needs the T029 index; US5's list
   needs T038's tabs. Stories are tested one by one in this order on the phone.

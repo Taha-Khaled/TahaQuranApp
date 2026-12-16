@@ -4,7 +4,7 @@ Validation on a phone with the CI APK (`taha-005-mushaf-<sha7>`), after `npm run
 `npm run lint`, `npm test` and `./gradlew :app:testDebugUnitTest` pass. Use the owner's phone (a
 mid-range phone is the performance reference, SC-002/SC-004).
 
-## 0. Pagination timing check (before the UI work)
+## 0. Pagination timing check (before the merge; hidden screen: long press 3 s on «القرآن الكريم»)
 
 A temporary debug screen lays out the whole mushaf at sizes 18, 26 and 44 and shows the time of
 each, the page totals, and the time to find the page of ayah 6236.
