@@ -6,7 +6,7 @@
 
 ## Summary
 
-A build script turns the King Fahd Complex's Hafs 2.2 package (font + official .docx text) and
+A build script turns the King Fahd Complex's Hafs 3.0 package (font + official .docx text) and
 Tanzil's juz/hizb metadata into two bundled files: the exact text for native code and a small
 metadata file for JS. Kotlin lays the text out with `StaticLayout` and the Complex font: the 114
 surah bodies are line-broken in parallel in the background, then packed into pages that fit the
@@ -64,7 +64,7 @@ with S40 tab, S03) and a Home card; ~6 Kotlin files; ~10 TS modules; 1 build scr
 | Principle | Check | Result |
 |---|---|---|
 | I. Offline-first, private | All data bundled; no network at runtime (downloads only in the hand-run build script); bookmarks, position and size stay on the phone; `allowBackup` stays false; the privacy policy already names «علامات المصحف، وآخر موضع قراءة». | Pass |
-| II. Sacred text integrity | Ayah strings copied byte for byte from the Complex .docx at build time and checked by a test (SC-001); native code draws substrings and never edits them; no normalisation. Surah display names are derived at build time for UI labels only and reviewed by the owner. Sources and licenses (Complex font EULA, Complex text, Tanzil CC BY 3.0) added to `licenses/`; the About list comes with feature 8. | Pass (one item for the owner: the text has no separate license) |
+| II. Sacred text integrity | Ayah strings copied byte for byte from the Complex .docx at build time and checked by a test (SC-001); native code draws substrings and never edits them; no normalisation. Surah display names are derived at build time for UI labels only and reviewed by the owner. Sources and licenses (Complex font EULA, Complex text, Tanzil CC BY 3.0) added to `licenses/`; the About list comes with feature 8. | Pass (text license recorded as approved by the owner) |
 | III. Adhan reliability | Not touched. | Pass |
 | IV. Arabic-first, faithful to designs | S02, S03, S40 in light and dark; removals and new copy approved (spec Clarifications); RTL paging; Arabic-Indic digits; 48dp; Arabic labels; mushaf ignores font scale as the spec says. | Pass |
 | V. Phased scope, simplicity | No audio, downloads, sharing, search or tafsir; Release 2 controls not rendered. One Gradle dependency (ViewPager2); native code only for text layout that JS cannot do exactly or fast. | Pass |
@@ -101,8 +101,8 @@ licenses/
 ├── fonts/KFGQPC-Hafs-EULA.txt     # new
 └── data/KFGQPC-Hafs-text.md, Tanzil.md   # new
 android/app/src/main/
-├── assets/mushaf/hafs-v22.json    # new (generated)
-├── res/font/kfgqpc_hafs_uthmanic_v22.ttf  # new
+├── assets/mushaf/hafs-v30.json    # new (generated)
+├── res/font/kfgqpc_hafs_v30.ttf   # new
 └── java/app/taha/quran/mushaf/
     ├── MushafText.kt              # loads the asset once
     ├── Paginator.kt               # parallel line breaking + packing (pure packing part testable)
@@ -141,14 +141,13 @@ tests/
    Stop if it fails.
 3. Reader (US1), size (US2), position and card (US3), index (US4), bookmarks (US5), polish.
 
-## Items for the owner
+## Owner decisions (2026-12-16)
 
-- The Complex .docx has no separate text license; the font EULA is the only license in the
-  package. The plan records the text as "published by KFGQPC with the font".
-- Makki/Madani: Tanzil differs from the Madinah mushaf for a few surahs (for example Ar-Ra'd and
-  Ar-Rahman); the plan uses Tanzil plus a hand-written override list that you review in the
-  report.
-- Version: 2.2 is the newest version 2 on the Complex site; 3.0 also exists (same text layout).
+- Text license: recorded as "published by KFGQPC with the font, used unmodified".
+- Makki/Madani: Tanzil plus hand-written overrides following the Madinah mushaf; the owner reviews
+  them, and the surah names from the Complex titles, in `data/quran-report.md`.
+- Version 3.0: same font license as 2.2, same structure and counts, nothing missing; text changes
+  are standard Unicode tanween, the U+06DD ayah-end mark and five spelling fixes (research R1).
 
 ## Complexity Tracking
 

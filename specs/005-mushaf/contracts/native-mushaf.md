@@ -41,7 +41,7 @@ left/right with TalkBack turns pages.
 
 ## Rules
 
-- Text comes only from `assets/mushaf/hafs-v22.json`; native code never edits a string.
+- Text comes only from `assets/mushaf/hafs-v30.json`; native code never edits a string.
 - Page N's first ayah = the ayah that holds the first character of the page's first body line, or
   the next ayah if the page starts with a title/basmala block.
 - A title or basmala block is never the last thing on a page.

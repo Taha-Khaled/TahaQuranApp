@@ -2,7 +2,7 @@
 
 ## Bundled data (read-only, built by `scripts/build-quran.js`)
 
-### Mushaf text asset — `android/app/src/main/assets/mushaf/hafs-v22.json` (native only)
+### Mushaf text asset — `android/app/src/main/assets/mushaf/hafs-v30.json` (native only)
 
 | Field | Type | Rule |
 |---|---|---|
@@ -11,7 +11,7 @@
 | `surahs[]` | 114 items | in order 1–114 |
 | `surahs[].title` | string | the Complex title paragraph exactly («سُورَةُ البَقَرَةِ») |
 | `surahs[].basmala` | string \| null | the basmala paragraph exactly; `null` for 1 (Al-Fatiha, its basmala is ayah 1) and 9 (At-Tawbah) |
-| `surahs[].ayahs[]` | string[] | each ayah exactly as in the .docx, **including** its trailing number («… ٱلرَّحِيمِ ١»); joined with one space they rebuild the surah's text paragraphs |
+| `surahs[].ayahs[]` | string[] | each ayah exactly as in the .docx, **including** its ending (no-break space, U+06DD, number: «… ٱلرَّحِيمِ ۝١»); joined with one space they rebuild the surah's text paragraphs |
 
 Validation (build and test): 114 surahs, 6236 ayahs; numbers inside each surah run 1…N; every
 string is byte-identical to the .docx (SC-001). Code never changes these strings (constitution II).

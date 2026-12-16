@@ -208,7 +208,8 @@ row, then remove one with «×».
 - **FR-001**: The mushaf MUST show the full Quran (114 surahs, 6236 ayahs) from the official Hafs
   text data the King Fahd Complex publishes for its Uthmanic Hafs font, pinned to one version, and
   MUST show it exactly as in that data, with every mark (constitution II).
-- **FR-002**: The mushaf MUST use the King Fahd Complex font «KFGQPC Uthmanic Hafs» version 2,
+- **FR-002**: The mushaf MUST use the King Fahd Complex font «KFGQPC Uthmanic Hafs» version 3.0
+  (owner, 2026-12-16, after comparing it with 2.2), with the text published in the same package,
   unchanged, downloaded from the Complex's official site with its checksum pinned; the font's
   license file MUST ship with the app.
 - **FR-003**: Juz and hizb boundaries MUST come from the Complex's data if it has them, otherwise

@@ -3,31 +3,51 @@
 Decisions for [plan.md](./plan.md). Facts marked "checked" were verified on 2026-12-16 by
 downloading the files.
 
-## R1. Text source: the Complex's Hafs package, version 2.2
+## R1. Text source: the Complex's Hafs package, version 3.0
 
-**Decision**: Use `https://qurancomplex.gov.sa/files/fonts/hafs-2.2.zip` (the latest 2.x on the
-Complex's fonts page, `/fonts`), pinned by SHA-256
-`b5cf0666441aabd5ff2be4993934e6f2a57d00b6b89afcdf708cd70288671b23`. It holds
-`UthmanicHafs_V22.ttf` and `UthmanicHafs v22.docx`. The .docx is the Complex's own Hafs text for
-this font (checked): 342 paragraphs, 114 surah titles («سُورَةُ البَقَرَةِ»), a basmala paragraph
-before each surah except Al-Fatiha (its basmala is ayah ١) and At-Tawbah, and exactly 6236 ayah
-numbers (Arabic-Indic digits after each ayah, which the font draws as the ayah-end ornament). It
-also has 199 «۞» (hizb-quarter) and 15 «۩» (sajda) marks.
+**Decision**: Use `https://qurancomplex.gov.sa/files/fonts/hafs-3.0.zip` (Complex fonts page,
+`/fonts`), pinned by SHA-256 `db6329e457b912e012160ec1eaa5cf15bd2116f47ea0f466a6c8951ea5f95c29`.
+It holds `hafs-3.0/KFGQPC Hafs V30.ttf` and `hafs-3.0/KFGQPC Hafs V30.docx` (SHA-256
+`6e54d8811c82d586fadc1558fede6170954508ec2456db52fe545646d6515676`). The .docx is the Complex's own
+Hafs text for this font (checked): 342 paragraphs, 114 surah titles («سُورَةُ البَقَرَةِ»), a
+basmala paragraph before each surah except Al-Fatiha (its basmala is ayah ١) and At-Tawbah (112
+basmala paragraphs), and exactly 6236 ayahs, each ending with a no-break space, U+06DD (end of
+ayah) and its Arabic-Indic number, which the font draws as the ayah-end ornament. It also has 199
+«۞» (hizb-quarter) and 15 «۩» (sajda) marks. Every character of the text has a glyph in the font
+(checked).
 
 **Rationale**: The owner chose the Complex's official text published with the font (the font is
-built for that encoding). The package has no JSON, so the .docx is the official file.
+built for that encoding), and chose 3.0 after the comparison below. The package has no JSON, so the
+.docx is the official file.
 
-**Alternatives considered**: `hafs-3.0.zip` (Version 3.0, same text layout, checked): the owner
-asked for version 2. Third-party JSON (quran-json, quranenc): replaced by the owner. A Complex JSON
+**Comparison with 2.2** (`hafs-2.2.zip`, SHA-256 `b5cf0666…71b23`; checked 2026-12-16, owner's
+rule: switch to 3.0 if the license is the same and nothing is missing or broken):
+
+- License: the EULA (name ID 13) and copyright (name ID 0) in both fonts are identical.
+- Structure: identical: 114 titles (same text), 112 basmala paragraphs (none for 1 and 9), 6236
+  ayahs with the same count per surah, 199 «۞», 15 «۩», 342 paragraphs.
+- Ayah end: 2.2 has no-break space + number; 3.0 adds U+06DD before the number in all 6236.
+- Ayah text: 2715 ayahs identical, 3521 differ, in 7 kinds of change only:
+  - open tanween moved to the standard Unicode code points: U+0657 → U+08F0 (2901), U+0656 →
+    U+08F2 (1935), U+065E → U+08F1 (1807); same marks, standard encoding;
+  - 11:41 «مَجۡر۪ىٰهَا»: the imala mark U+06EA → U+065C;
+  - 27:20 and 36:22 «مَالِيَ» → «مَا لِيَ» (a space between the two words);
+  - 35:43 «ٱلسَّيِّئُ» (second one): U+0626 → U+064A U+0654 (yeh + hamza above);
+  - 52:37 «ٱلۡمُصَۣيۡطِرُونَ»: small seen above U+06DC → small seen below U+06E3.
+- Fonts: 2.2 `UthmanicHafs_V22.ttf` («KFGQPC HAFS Uthmanic Script», Version 2.2); 3.0
+  «KFGQPC Hafs V3», Version 3.0. Each covers every character of its own text.
+
+**Alternatives considered**: 2.2 (above; the owner first asked for version 2, then for 3.0 if the
+check passed). Third-party JSON (quran-json, quranenc): replaced by the owner. A Complex JSON
 (`hafsData`) is not offered on the current site.
 
-**Open point for the owner**: the .docx carries no separate text license. The font's EULA (R3) is
-the only license in the package; the plan records the text as "published by KFGQPC with the
-font" in `licenses/` and the About sources.
+**Text license (owner approved)**: the .docx carries no separate text license; the font's EULA
+(R3) is the only license in the package. `licenses/data/KFGQPC-Hafs-text.md` records the text as
+"published by KFGQPC with the font, used unmodified", with the zip URL and checksums.
 
 ## R2. Juz, hizb, surah names and types
 
-**Decision**: Juz and hizb starts from Tanzil `quran-data.js` (Quran Metadata ver 1.0, © 2008-2009
+**Decision**: Juz and hizb starts from Tanzil `https://tanzil.net/res/text/metadata/quran-data.js` (Quran Metadata ver 1.0, © 2008-2009
 Tanzil, Creative Commons Attribution 3.0), pinned by SHA-256
 `9e9930c592aaa34b5c7a79ff4e99ffdc782263a266090bfe2c49e4ed4bac4ca4` (checked): `Juz` (30 starts) and
 `HizbQaurter` (240 starts; hizb N starts at quarter 4N−3). The build cross-checks: Tanzil's ayah
@@ -39,9 +59,9 @@ Surah display names come from the Complex titles with the word «سُورَةُ�
 removed (build time only, for UI labels such as «سورة إبراهيم»; never for mushaf text). Tanzil's
 names are not used (it writes «ابراهيم»).
 
-Makki/Madani: Tanzil's `type` with a small hand-written override file
-(`data/quran-overrides.json`) for surahs where the Madinah mushaf differs; the owner reviews the
-generated report before merge.
+Makki/Madani (owner approved): Tanzil's `type` with a small hand-written override file
+(`data/quran-overrides.json`) that follows the Madinah mushaf where Tanzil differs; the owner
+reviews the generated report (names and types) before merge.
 
 **Rationale**: The Complex .docx has no juz, hizb or type data (checked); the owner allowed Tanzil
 for juz/hizb only. Names from the Complex titles keep the Complex as the reference.
@@ -51,9 +71,9 @@ carry no mark in the text, so the count (199) cannot give 60 hizbs reliably.
 
 ## R3. Font and its license
 
-**Decision**: Bundle `UthmanicHafs_V22.ttf` (family «KFGQPC HAFS Uthmanic Script», Version 2.2,
-SHA-256 `aa68bffce289b4c0ebac68e90502eb69e42356abcd1603cb2b8e99c2c723f145`, checked) unchanged, as
-`android/app/src/main/res/font/kfgqpc_hafs_uthmanic_v22.ttf`, fetched by `scripts/fetch-fonts.sh`
+**Decision**: Bundle `KFGQPC Hafs V30.ttf` (family «KFGQPC Hafs V3», Version 3.0, SHA-256
+`c9dd7e71a454565b13d89e5e6f2663a918acb0a20a23eea31eccb32a3aeec47a`, checked) unchanged, as
+`android/app/src/main/res/font/kfgqpc_hafs_v30.ttf`, fetched by `scripts/fetch-fonts.sh`
 from the pinned zip and committed like the other fonts. The license is the EULA embedded in the
 font (name ID 13, checked): free use, copy and distribution; no selling, modifying, reverse
 engineering. It is written verbatim to `licenses/fonts/KFGQPC-Hafs-EULA.txt` by the script (read
@@ -61,8 +81,7 @@ from the font, so it cannot drift).
 
 **Rationale**: The app is free and the font is used unchanged, which the EULA allows.
 
-**Alternatives considered**: `uthmanic_hafs_v22.ttf` from the same zip (lower-case family name,
-different file): the capitalised file is the one named «KFGQPC HAFS Uthmanic Script».
+**Alternatives considered**: the 2.2 font (R1 comparison).
 
 ## R4. Where text is laid out and drawn: native
 
@@ -86,7 +105,7 @@ time (screen width and font size vary per phone).
 
 1. The text is laid out as blocks in order: for each surah, a title block, a basmala block (not for
    Al-Fatiha and At-Tawbah), and one body paragraph (its ayahs joined by a space, each ayah ending
-   with its number). Block text is taken from the data exactly.
+   with its no-break space, U+06DD and number). Block text is taken from the data exactly.
 2. Line breaking per surah body uses `StaticLayout` with `BREAK_STRATEGY_SIMPLE`, no hyphenation,
    `JUSTIFICATION_MODE_INTER_WORD` (API 26+), `includeFontPadding=false`, fixed line height from the
    font size. The 114 bodies are independent, so they are broken **in parallel** on a fixed thread
@@ -155,7 +174,7 @@ used.
 zip and Tanzil file into `.cache/`, checks their SHA-256, reads the .docx (`word/document.xml`) and
 writes:
 
-- `android/app/src/main/assets/mushaf/hafs-v22.json`: the text for native code (blocks: titles,
+- `android/app/src/main/assets/mushaf/hafs-v30.json`: the text for native code (blocks: titles,
   basmalas, ayah strings exactly as in the .docx).
 - `src/mushaf/data/meta.json`: what JS needs (surahs: number, name, type, ayah count, first global
   ayah; juz and hizb first ayahs). No ayah text in JS.
