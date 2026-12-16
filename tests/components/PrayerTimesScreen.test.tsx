@@ -191,7 +191,7 @@ describe('PrayerTimesScreen (S04, US1)', () => {
     setNow(shift(day(WED).asr, -60e3));
     await renderScreen();
     expect(
-      screen.getByText('الهيئة المصرية العامة للمساحة · العصر: الجمهور'),
+      screen.getByText('تنبيه قبل كل أذان بـ ١٠ دقايق · الهيئة المصرية العامة للمساحة · العصر: الجمهور'),
     ).toBeTruthy();
 
     await fireEvent.press(screen.getByLabelText('اليوم التالي'));
@@ -205,7 +205,7 @@ describe('PrayerTimesScreen (S04, US1)', () => {
     });
     expect(hanafi.asr.getTime()).not.toBe(day(thursday).asr.getTime());
     expect(row('asr').getByText(formatTime(hanafi.asr, true))).toBeTruthy();
-    expect(screen.getByText('أم القرى · العصر: الحنفي')).toBeTruthy();
+    expect(screen.getByText('تنبيه قبل كل أذان بـ ١٠ دقايق · أم القرى · العصر: الحنفي')).toBeTruthy();
   });
 
   it('has a bell on every prayer row but sunrise (feature 4)', async () => {

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { preAdhanFooter } from '../adhan/copy';
 import { useSetupState } from '../adhan/useSetupState';
 import { useSavedLocation } from '../location/store';
 import {
@@ -46,7 +47,7 @@ export function PrayerTimesScreen({
   const now = useNow(1000);
   const [offset, setOffset] = useState(0);
   const location = useSavedLocation();
-  const { prayerMethod, asrMadhab, adhanBells } = useSettings();
+  const { prayerMethod, asrMadhab, adhanBells, preAdhan } = useSettings();
   const { notifications } = useSetupState();
 
   const todayDate = localDateOf(now);
@@ -204,9 +205,13 @@ export function PrayerTimesScreen({
         </View>
 
         <AppText size={12} color={colors.muted} style={styles.footer}>
-          {`${methodInfo(prayerMethod).name} · العصر: ${
-            madhabInfo(asrMadhab).name
-          }`}
+          {[
+            preAdhanFooter(preAdhan),
+            methodInfo(prayerMethod).name,
+            `العصر: ${madhabInfo(asrMadhab).name}`,
+          ]
+            .filter(Boolean)
+            .join(' · ')}
         </AppText>
 
         {onOpenQibla ? (

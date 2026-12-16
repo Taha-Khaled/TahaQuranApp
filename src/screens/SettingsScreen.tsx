@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
+import { preAdhanValue } from '../adhan/copy';
+import { PreAdhanSheet } from '../adhan/PreAdhanSheet';
 import { voiceInfo } from '../adhan/voices';
 import { TEST_CRASH_ENABLED } from '../config/buildFlags';
 import { testCrash } from '../crash/crashReporting';
@@ -41,7 +43,7 @@ export function locationValue(location: SavedLocation | null): string {
     : location.placeName;
 }
 
-type Sheet = 'method' | 'madhab' | null;
+type Sheet = 'method' | 'madhab' | 'preAdhan' | null;
 
 /** Settings (S11Settings): «المظهر», «التلاوة والأذان» and «المواقيت»; later features add more. */
 export function SettingsScreen({
@@ -50,7 +52,8 @@ export function SettingsScreen({
   onOpenAdhanVoice,
 }: Props) {
   const { colors } = useTheme();
-  const { appearance, prayerMethod, asrMadhab, adhanVoice } = useSettings();
+  const { appearance, prayerMethod, asrMadhab, adhanVoice, preAdhan } =
+    useSettings();
   const location = useSavedLocation();
   const [sheet, setSheet] = useState<Sheet>(null);
   const close = () => setSheet(null);
@@ -99,6 +102,12 @@ export function SettingsScreen({
           label="صوت الأذان"
           value={voiceInfo(adhanVoice).title}
           onPress={() => onOpenAdhanVoice?.()}
+        />
+        <SettingsRow
+          icon="bell"
+          label="التنبيه قبل الأذان"
+          value={preAdhanValue(preAdhan)}
+          onPress={() => setSheet('preAdhan')}
           last
         />
       </SettingsGroup>
@@ -135,6 +144,7 @@ export function SettingsScreen({
       </SettingsGroup>
       <CalcMethodSheet visible={sheet === 'method'} onClose={close} />
       <AsrMadhabSheet visible={sheet === 'madhab'} onClose={close} />
+      <PreAdhanSheet visible={sheet === 'preAdhan'} onClose={close} />
     </ScrollView>
   );
 }

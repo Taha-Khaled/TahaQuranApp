@@ -122,10 +122,10 @@ dependency on an unfinished task). Kotlin paths are under
 
 **Independent test**: quickstart step 14.
 
-- [ ] T049 [P] [US5] Component tests `tests/components/preAdhanSheet.test.tsx`: chips «مقفول»…«٣٠ دقيقة» with the current one dark; switch on → five rows (name + duration), tapping a row opens its chips under it, one open at a time; draft until «تم» saves `AppSettings.preAdhan` (data-model.md); «قفل»/backdrop discard; switch off returns to the single value; Settings row value «١٠ دقايق» / «مقفول» / «لكل صلاة»; S04 footer starts with `preAdhanFooter`
-- [ ] T050 [US5] `src/adhan/PreAdhanSheet.tsx` per S28 and Clarification Q2 (FR-023), on the `Modal` sheet pattern of `src/ui/BottomSheetList.tsx`
-- [ ] T051 [US5] Settings row «التنبيه قبل الأذان» (bell icon) opening the sheet in `src/screens/SettingsScreen.tsx` (FR-031); S04 footer prefix in `src/screens/PrayerTimesScreen.tsx` (FR-025)
-- [ ] T052 [US5] Reminder notifications in `adhan/AdhanAlarmReceiver.kt` + `adhan/AdhanNotifications.kt`: `pre_adhan` channel, title/body from the entry, tap → `MainActivity` with `open=prayer`; JS handles `takeOpenRequest`/`onOpenRequest` in `src/App.tsx` → `Tabs › Prayer › PrayerTimes` (FR-024, FR-024a; contracts/navigation.md); test in `tests/components/openRequest.test.tsx`
+- [X] T049 [P] [US5] Component tests `tests/components/preAdhanSheet.test.tsx`: chips «مقفول»…«٣٠ دقيقة» with the current one dark; switch on → five rows (name + duration), tapping a row opens its chips under it, one open at a time; draft until «تم» saves `AppSettings.preAdhan` (data-model.md); «قفل»/backdrop discard; switch off returns to the single value; Settings row value «١٠ دقايق» / «مقفول» / «لكل صلاة»; S04 footer starts with `preAdhanFooter`
+- [X] T050 [US5] `src/adhan/PreAdhanSheet.tsx` per S28 and Clarification Q2 (FR-023), on the `Modal` sheet pattern of `src/ui/BottomSheetList.tsx`
+- [X] T051 [US5] Settings row «التنبيه قبل الأذان» (bell icon) opening the sheet in `src/screens/SettingsScreen.tsx` (FR-031); S04 footer prefix in `src/screens/PrayerTimesScreen.tsx` (FR-025)
+- [X] T052 [US5] Reminder notifications in `adhan/AdhanAlarmReceiver.kt` + `adhan/AdhanNotifications.kt`: `pre_adhan` channel, title/body from the entry, tap → `MainActivity` with `open=prayer`; JS handles `takeOpenRequest`/`onOpenRequest` in `src/App.tsx` → `Tabs › Prayer › PrayerTimes` (FR-024, FR-024a; contracts/navigation.md); test in `tests/components/openRequest.test.tsx`
 
 ## Phase 9: User Story 7 — know when something blocks the adhan (P2)
 
