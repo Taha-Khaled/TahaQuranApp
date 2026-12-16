@@ -52,8 +52,8 @@ The app ships in 3 releases (section «خطة الإصدارات» in the claude
 Release 1 (no server):
 
 1. App shell — done, merged
-2. First run — implemented on `002-first-run`; US1 approved on the phone, picker (US2/US3) waiting for the owner's phone check before merge
-3. Prayer times & qibla
+2. First run — done, merged (plus `fix/location-timeout`, merged)
+3. Prayer times & qibla — spec and plan written on `003-prayer-times`; next step is `/speckit-tasks`
 4. Adhan
 5. Mushaf & bookmarks
 6. Adhkar, Hisn al-Muslim & sebha
