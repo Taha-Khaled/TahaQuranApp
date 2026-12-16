@@ -110,9 +110,9 @@ The owner had no Android phone (2026-12-16): T018 stays open and the §0 timing 
 
 **Independent test**: quickstart steps 13–14.
 
-- [ ] T037 [P] [US4] Extend `tests/components/quranIndex.test.tsx`: header «القرآن الكريم» and «١١٤ سورة · ٣٠ جزء», gear opens Settings, no «قراءة | استماع»; «الأجزاء» shows 30 rows with «الكهف · آية ٧٥» style lines and «الحزب ١»…«الحزب ٦٠»; hizb 2 opens Al-Baqarah 75; `tab` param selects the tab
-- [ ] T038 [US4] `src/mushaf/QuranIndexScreen.tsx`: S02 header and gear, tabs «السور» | «الأجزاء» | «العلامات» (`Segmented` or the S02 tab style), «السور» selected by default or from `route.params.tab`
-- [ ] T039 [US4] Juz list in `src/mushaf/QuranIndexScreen.tsx`: 30 rows like surah rows (number, «الجزء N», first surah and ayah), two small hizb buttons under each, all `navigate('Mushaf', { ayah })` (FR-019, FR-020)
+- [X] T037 [P] [US4] Extend `tests/components/quranIndex.test.tsx`: header «القرآن الكريم» and «١١٤ سورة · ٣٠ جزء», gear opens Settings, no «قراءة | استماع»; «الأجزاء» shows 30 rows with «الكهف · آية ٧٥» style lines and «الحزب ١»…«الحزب ٦٠»; hizb 2 opens Al-Baqarah 75; `tab` param selects the tab
+- [X] T038 [US4] `src/mushaf/QuranIndexScreen.tsx`: S02 header and gear, tabs «السور» | «الأجزاء» | «العلامات» (`Segmented` or the S02 tab style), «السور» selected by default or from `route.params.tab`
+- [X] T039 [US4] Juz list in `src/mushaf/QuranIndexScreen.tsx`: 30 rows like surah rows (number, «الجزء N», first surah and ayah), two small hizb buttons under each, all `navigate('Mushaf', { ayah })` (FR-019, FR-020)
 
 **Checkpoint**: quickstart 13–14.
 

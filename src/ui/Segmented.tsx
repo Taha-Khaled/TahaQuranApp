@@ -11,12 +11,19 @@ type Props<T extends string> = {
   options: readonly SegmentedOption<T>[];
   value: T;
   onChange: (value: T) => void;
+  /** `tab`: read as tabs (S02 «السور | الأجزاء | العلامات»); default radio buttons. */
+  role?: 'radio' | 'tab';
 };
 
 /** Options are drawn 44dp tall; the 4dp container padding gives each a hit area of 48dp. */
 const OPTION_HEIGHT = 44;
 const PADDING = 4;
-const HIT_SLOP = { top: PADDING / 2, bottom: PADDING / 2, left: PADDING / 2, right: PADDING / 2 };
+const HIT_SLOP = {
+  top: PADDING / 2,
+  bottom: PADDING / 2,
+  left: PADDING / 2,
+  right: PADDING / 2,
+};
 
 /** Segmented control from S11Settings «المظهر» (FR-009). One radio per option. */
 export function Segmented<T extends string>({
@@ -24,33 +31,41 @@ export function Segmented<T extends string>({
   options,
   value,
   onChange,
+  role = 'radio',
 }: Props<T>) {
   const { colors } = useTheme();
+  const tabs = role === 'tab';
   return (
     <View
-      accessibilityRole="radiogroup"
+      accessibilityRole={tabs ? 'tablist' : 'radiogroup'}
       accessibilityLabel={accessibilityLabel}
-      style={[styles.group, { backgroundColor: colors.strip }]}>
+      style={[styles.group, { backgroundColor: colors.strip }]}
+    >
       {options.map(option => {
         const selected = option.value === value;
         return (
           <Pressable
             key={option.value}
             accessible
-            accessibilityRole="radio"
+            accessibilityRole={tabs ? 'tab' : 'radio'}
             accessibilityLabel={option.label}
-            accessibilityState={{ checked: selected }}
+            accessibilityState={tabs ? { selected } : { checked: selected }}
             hitSlop={HIT_SLOP}
             onPress={() => {
               if (!selected) {
                 onChange(option.value);
               }
             }}
-            style={[styles.option, selected && { backgroundColor: colors.card }]}>
+            style={[
+              styles.option,
+              selected && { backgroundColor: colors.card },
+            ]}
+          >
             <AppText
               size={14}
               weight={selected ? 600 : 400}
-              color={selected ? colors.primary : colors.muted}>
+              color={selected ? colors.primary : colors.muted}
+            >
               {option.label}
             </AppText>
           </Pressable>
