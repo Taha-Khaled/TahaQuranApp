@@ -130,7 +130,7 @@ Decisions for [plan.md](./plan.md). Each item: decision, why, what else was cons
 - **Time left in words** (Home): hours and minutes, joined with « و»:
   ساعة / ساعتين / N ساعات (3–10) / N ساعة (11+); دقيقة / دقيقتين / N دقايق (3–10) / N دقيقة (11+);
   under one minute «بعد أقل من دقيقة». Minutes are rounded down. (S01: «بعد ساعة و٢٤ دقيقة».)
-  The 3–10 forms («٣ ساعات», «٥ دقايق») follow Egyptian colloquial and need the owner's OK.
+  The 3–10 forms («٣ ساعات», «٥ دقايق») follow Egyptian colloquial and were approved by the owner.
 - **Gregorian date**: own weekday and month tables («الأربعاء ٩ ديسمبر ٢٠٢٦»), not `Intl`, so it
   is the same on every phone.
 - **Hijri date**: «٢٩ جمادى الآخرة ١٤٤٨», month names: محرم، صفر، ربيع الأول، ربيع الآخر، جمادى
