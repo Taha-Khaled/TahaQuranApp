@@ -25,7 +25,7 @@ The view ignores the system font scale (sizes are dp, not sp).
 | Event | Payload | When |
 |---|---|---|
 | `onLayoutState` | `{ state: 'laying-out' \| 'ready', pageCount: Int32 }` | start and end of a pagination |
-| `onPageChange` | `{ page: Int32 (1-based), pageCount: Int32, firstAyah: Int32 }` | after a swipe settles, after a jump, after re-pagination |
+| `onPageChange` | `{ page: Int32 (1-based), pageCount: Int32, firstAyah: Int32, nextFirstAyah: Int32 }` | after a swipe settles, after a jump, after re-pagination. `firstAyah`: global index of the page's first ayah; `nextFirstAyah`: the next page's first ayah (6236 on the last page; equal to `firstAyah` when the next page still continues the same ayah). The page's ayahs are `[firstAyah, nextFirstAyah)`, plus `firstAyah` itself when the two are equal |
 
 ### Accessibility
 
@@ -36,8 +36,10 @@ left/right with TalkBack turns pages.
 
 | Method | Returns | Meaning |
 |---|---|---|
-| `getPages(fontSize: number, width: number, height: number)` | `Promise<{ pageCount: number, pageFirstAyah: number[] }>` | pagination for a reading box (dp); from cache or computed in the background. JS keeps `pageFirstAyah` for page lookups (bookmark button state) |
 | `warm(fontSize: number, width: number, height: number)` | `void` | compute in the background and cache, no result (neighbour sizes) |
+| `debugTiming(width: number, height: number)` | `Promise<{ size, coldMs, cachedMs, pageCount, lookupUs }[]>` | **temporary** (quickstart §0 only; removed before the UI work): clears the cache, paginates sizes 18, 26, 44 cold and again from cache, and times 1000 `pageOfAyah(6235)` lookups, all inside native |
+
+JS never receives page arrays and never computes a page from an ayah: jumps go through the view's `target` prop, and the bookmark button uses `onPageChange`'s `firstAyah` and `nextFirstAyah`.
 
 ## Rules
 

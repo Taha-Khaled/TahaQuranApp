@@ -40,8 +40,8 @@ Derived in code: global index ↔ `{surah, ayah}`; juz of an ayah (binary search
 ### Bookmark toggle on a page (FR-021)
 
 - Page holds no bookmarked ayah → add `{ firstAyahOfPage, now }`.
-- Page holds one or more bookmarked ayahs (ayah in `[firstAyah(page), firstAyah(page+1))`, or the
-  page's first ayah when it continues) → remove all of them.
+- Page holds one or more bookmarked ayahs (ayah in `[firstAyah, nextFirstAyah)` from the last
+  `onPageChange`, or `firstAyah` itself when the two are equal) → remove all of them.
 
 ## Native pagination cache (not user data)
 

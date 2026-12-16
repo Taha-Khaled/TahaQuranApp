@@ -53,7 +53,7 @@ with S40 tab, S03) and a Home card; ~6 Kotlin files; ~10 TS modules; 1 build scr
 | Packing into pages | One sequential pass over line heights, O(lines); titles never orphaned | R5 |
 | Not doing it twice | Cache by (size, width, height, line height, font SHA, text SHA), last 4 kept; neighbours ±2 warmed after a size change | R5 |
 | Smooth turns | Native ViewPager2, RTL, one page pre-drawn each side; a page lays out only its own few hundred characters; nothing crosses to JS during a swipe except the settle event | R6 |
-| Page of a given ayah | `pageFirstAyah[]` + binary search (native for jumps, JS copy for the bookmark button) | R5, data-model |
+| Page of a given ayah | `pageFirstAyah[]` + binary search, native only; JS gets `firstAyah` and `nextFirstAyah` in `onPageChange` for the bookmark button | R5, data-model, contracts |
 | Size change | Old page stays visible while re-paginating; then jump to the page of the same first ayah | R7 |
 | Proof | Timing check on the owner's phone **before** the UI work (quickstart §0), with fallbacks if slow | R5 |
 
@@ -67,6 +67,7 @@ with S40 tab, S03) and a Home card; ~6 Kotlin files; ~10 TS modules; 1 build scr
 | II. Sacred text integrity | Ayah strings copied byte for byte from the Complex .docx at build time and checked by a test (SC-001); native code draws substrings and never edits them; no normalisation. Surah display names are derived at build time for UI labels only and reviewed by the owner. Sources and licenses (Complex font EULA, Complex text, Tanzil CC BY 3.0) added to `licenses/`; the About list comes with feature 8. | Pass (text license recorded as approved by the owner) |
 | III. Adhan reliability | Not touched. | Pass |
 | IV. Arabic-first, faithful to designs | S02, S03, S40 in light and dark; removals and new copy approved (spec Clarifications); RTL paging; Arabic-Indic digits; 48dp; Arabic labels; mushaf ignores font scale as the spec says. | Pass |
+| Technical constraints: Kotlin only where JS cannot do the job | Kotlin is used for text layout, pagination, page drawing and the pager only, because they must use the same engine that draws (exact fit) and be fast enough (see Complexity Tracking); everything else (store, index, header, maths) is TypeScript with unit tests | Pass (justified below) |
 | V. Phased scope, simplicity | No audio, downloads, sharing, search or tafsir; Release 2 controls not rendered. One Gradle dependency (ViewPager2); native code only for text layout that JS cannot do exactly or fast. | Pass |
 
 Post-design re-check: same results; the data model and contracts add no network, no new storage
@@ -93,6 +94,7 @@ specs/005-mushaf/
 ```text
 scripts/
 ├── build-quran.js                 # new: zip + Tanzil → asset, meta.json, report (run by hand)
+├── render-quran-changes.js        # new: the five 2.2 → 3.0 word changes as images for the report
 └── fetch-fonts.sh                 # + Complex font from the pinned zip, EULA from the font
 data/
 ├── quran-overrides.json           # new: Makki/Madani overrides (hand-written)
@@ -109,14 +111,16 @@ android/app/src/main/
     ├── PageCache.kt               # key, file read/write, LRU 4
     ├── MushafPageView.kt          # draws one page
     ├── TahaMushafView(Manager).kt # ViewPager2 pager, props/events
-    └── TahaMushafModule.kt        # getPages, warm
+    ├── TahaMushafModule.kt        # warm (+ temporary debugTiming for quickstart §0)
+    └── TahaMushafPackage.kt       # registers the module and the view
 android/app/src/test/java/app/taha/quran/mushaf/PaginatorTest.kt
 src/
 ├── mushaf/
 │   ├── data/meta.json             # generated
 │   ├── meta.ts                    # surahs, juz, hizb, index maths, juzOf
 │   ├── store.ts                   # MMKV `mushaf`
-│   ├── pages.ts                   # pageOfAyah (binary search), bookmark-on-page
+│   ├── pages.ts                   # bookmarksOnPage(firstAyah, nextFirstAyah)
+│   ├── TimingDebugScreen.tsx      # temporary, quickstart §0; removed before the UI work
 │   ├── age.ts                     # «النهارده» … «من N شهور»
 │   ├── NativeTahaMushaf.ts        # TurboModule spec
 │   ├── TahaMushafViewNativeComponent.ts  # Fabric view spec
@@ -127,7 +131,7 @@ src/
 └── screens/HomeScreen.tsx         # + ContinueCard
 tests/
 ├── unit/mushafMeta.test.ts, mushafText.test.ts (SC-001), mushafStore.test.ts, mushafPages.test.ts, bookmarkAge.test.ts
-└── components/quranIndex.test.tsx, mushafScreen.test.tsx, continueCard.test.tsx
+└── components/quranIndex.test.tsx, mushafScreen.test.tsx, quranNavigation.test.tsx, continueCard.test.tsx
 ```
 
 **Structure Decision**: Same single React Native project. Mushaf code lives in `src/mushaf/`

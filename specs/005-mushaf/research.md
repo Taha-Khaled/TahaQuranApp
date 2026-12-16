@@ -117,7 +117,9 @@ time (screen width and font size vary per phone).
 4. The result is two int arrays: `pageStartLine[]` and `pageFirstAyah[]` (global ayah index 0–6235
    of the first ayah on each page, counting an ayah that continues from the previous page).
 5. Finding the page of an ayah is a binary search on `pageFirstAyah` (the last page whose first
-   ayah ≤ the ayah): O(log pages), done in JS on a copy of the array.
+   ayah ≤ the ayah): O(log pages), done in native code only. JS never holds the arrays: jumps go
+   through the view's `target`, and `onPageChange` carries `firstAyah` and `nextFirstAyah` for the
+   bookmark button (so JS never needs the reading box size to match native).
 6. Cache: the arrays are stored in a file keyed by (font size px, reading width px, reading height
    px, line height, font SHA, text SHA); the last 4 keys are kept. Opening the reader at a known
    key is instant. After a size change, the neighbouring sizes (±2) are computed in the background.
