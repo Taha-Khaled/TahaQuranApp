@@ -54,7 +54,7 @@ Release 1 (no server):
 1. App shell — done, merged
 2. First run — done, merged (plus `fix/location-timeout`, merged)
 3. Prayer times & qibla — done, merged
-4. Adhan — built on `004-adhan`, waiting for the owner's phone test
+4. Adhan — done, merged
 5. Mushaf & bookmarks
 6. Adhkar, Hisn al-Muslim & sebha
 7. Adhkar notifications
