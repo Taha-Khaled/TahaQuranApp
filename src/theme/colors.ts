@@ -15,6 +15,8 @@ export type Colors = {
   tint: string;
   strip: string;
   deep: string;
+  /** Border of the main button: none in light (same as its fill), #6B5528 in dark (S20, S21). */
+  goldline: string;
 };
 
 export const colors: Record<Scheme, Colors> = {
@@ -32,6 +34,7 @@ export const colors: Record<Scheme, Colors> = {
     tint: '#F5EBD2',
     strip: '#F2E6C8',
     deep: '#4A3818',
+    goldline: '#C9A04A',
   },
   dark: {
     bg: '#121316',
@@ -47,5 +50,6 @@ export const colors: Record<Scheme, Colors> = {
     tint: '#26241F',
     strip: '#24211A',
     deep: '#D8C08A',
+    goldline: '#6B5528',
   },
 };

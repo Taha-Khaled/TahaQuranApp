@@ -2,6 +2,9 @@
 
     <!-- Only used by crash reporting (Crashlytics), the single network destination of release 1. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- First run (feature 2): one position while the app is open; no background location. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
     <application
       android:name=".MainApplication"

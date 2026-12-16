@@ -49,5 +49,13 @@
   },
   "engines": {
     "node": ">= 22.11.0"
+  },
+  "codegenConfig": {
+    "name": "TahaLocationSpec",
+    "type": "modules",
+    "jsSrcsDir": "src/location",
+    "android": {
+      "javaPackageName": "app.taha.quran.location"
+    }
   }
 }

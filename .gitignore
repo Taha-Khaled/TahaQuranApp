@@ -83,3 +83,6 @@ src/config/buildFlags.ts
 *.log
 .env*
 Thumbs.db
+
+# GeoNames downloads for scripts/build-places.js
+.cache/

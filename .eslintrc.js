@@ -36,7 +36,11 @@ module.exports = {
   },
   overrides: [
     {
-      files: ['src/ui/AppText.tsx', 'src/crash/crashReporting.ts'],
+      files: [
+        'src/ui/AppText.tsx',
+        'src/ui/AppTextInput.tsx',
+        'src/crash/crashReporting.ts',
+      ],
       rules: { 'no-restricted-imports': 'off' },
     },
   ],

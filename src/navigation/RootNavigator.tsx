@@ -4,6 +4,11 @@ import {
   createNativeStackNavigator,
   type NativeStackScreenProps,
 } from '@react-navigation/native-stack';
+import { LocationPermissionScreen } from '../firstRun/LocationPermissionScreen';
+import { PickCountryScreen } from '../firstRun/PickCountryScreen';
+import { PickPlaceScreen } from '../firstRun/PickPlaceScreen';
+import { WelcomeScreen } from '../firstRun/WelcomeScreen';
+import { getSavedLocation } from '../location/store';
 import { HomeScreen } from '../screens/HomeScreen';
 import { PlaceholderScreen } from '../screens/PlaceholderScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
@@ -60,14 +65,77 @@ function Settings({ navigation }: SettingsProps) {
   return <SettingsScreen onBack={() => navigation.goBack()} />;
 }
 
+type WelcomeProps = NativeStackScreenProps<RootStackParamList, 'Welcome'>;
+
+function Welcome({ navigation }: WelcomeProps) {
+  return <WelcomeScreen onStart={() => navigation.navigate('LocationPermission')} />;
+}
+
+type LocationPermissionProps = NativeStackScreenProps<
+  RootStackParamList,
+  'LocationPermission'
+>;
+
+type FirstRunNavigation = { reset: LocationPermissionProps['navigation']['reset'] };
+
+/** Finishing first run replaces the whole stack, so back can never return to it. */
+const finishFirstRun = (navigation: FirstRunNavigation) =>
+  navigation.reset({ index: 0, routes: [{ name: 'Tabs' }] });
+
+function LocationPermission({ navigation }: LocationPermissionProps) {
+  return (
+    <LocationPermissionScreen
+      onLocated={() => finishFirstRun(navigation)}
+      onPickManually={reason =>
+        navigation.navigate('PickCountry', reason ? { reason } : undefined)
+      }
+    />
+  );
+}
+
+type PickCountryProps = NativeStackScreenProps<RootStackParamList, 'PickCountry'>;
+
+/** Step 1 stays mounted under step 2, so back from step 2 keeps its selection (FR-013). */
+function PickCountry({ navigation, route }: PickCountryProps) {
+  return (
+    <PickCountryScreen
+      reason={route.params?.reason}
+      onBack={() => navigation.goBack()}
+      onPickCountry={countryCode => navigation.navigate('PickPlace', { countryCode })}
+      onLocated={() => finishFirstRun(navigation)}
+    />
+  );
+}
+
+type PickPlaceProps = NativeStackScreenProps<RootStackParamList, 'PickPlace'>;
+
+function PickPlace({ navigation, route }: PickPlaceProps) {
+  return (
+    <PickPlaceScreen
+      countryCode={route.params.countryCode}
+      onBack={() => navigation.goBack()}
+      onDone={() => finishFirstRun(navigation)}
+    />
+  );
+}
+
 export function RootNavigator() {
   const { colors } = useTheme();
+  // Read once at start: a saved location skips first run (FR-001).
+  const [initialRoute] = React.useState<keyof RootStackParamList>(() =>
+    getSavedLocation() === null ? 'Welcome' : 'Tabs',
+  );
   return (
     <Stack.Navigator
+      initialRouteName={initialRoute}
       screenOptions={{
         headerShown: false,
         contentStyle: { backgroundColor: colors.bg },
       }}>
+      <Stack.Screen name="Welcome" component={Welcome} />
+      <Stack.Screen name="LocationPermission" component={LocationPermission} />
+      <Stack.Screen name="PickCountry" component={PickCountry} />
+      <Stack.Screen name="PickPlace" component={PickPlace} />
       <Stack.Screen name="Tabs" component={Tabs} />
       <Stack.Screen name="Settings" component={Settings} />
     </Stack.Navigator>

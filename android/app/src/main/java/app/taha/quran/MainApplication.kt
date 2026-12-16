@@ -8,13 +8,15 @@ import com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative
 import com.facebook.react.common.assets.ReactFontManager
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 import com.facebook.react.modules.i18nmanager.I18nUtil
+import app.taha.quran.location.TahaLocationPackage
 
 class MainApplication : Application(), ReactApplication {
 
   override val reactHost: ReactHost by lazy {
     getDefaultReactHost(
       context = applicationContext,
-      packageList = PackageList(this).packages,
+      // App's own native modules are not autolinked, so they are added here.
+      packageList = PackageList(this).packages.apply { add(TahaLocationPackage()) },
     )
   }
 

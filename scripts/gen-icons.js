@@ -10,6 +10,7 @@
  * - Launch screen name «طه» over «قرآن وأذان»: drawable-<density>/bootsplash_brand.png (light) and
  *   drawable-night-<density>/bootsplash_brand.png (dark), drawn with the bundled IBM Plex Sans Arabic.
  * - Launch screen background: values/bootsplash_colors.xml and values-night/bootsplash_colors.xml.
+ * - Welcome screen icon (S20, 128dp): src/assets/taha-icon.png, @2x and @3x.
  *
  * The launch screen always follows the phone's light/dark mode (FR-001), so light and dark
  * resources use Android's -night qualifier.
@@ -164,3 +165,25 @@ const colorsXml = bg => `<?xml version="1.0" encoding="utf-8"?>
 `;
 write('values/bootsplash_colors.xml', colorsXml(LIGHT.bg));
 write('values-night/bootsplash_colors.xml', colorsXml(DARK.bg));
+
+// ---- Welcome screen icon (S20: 128dp, rounded square) ----
+// The source SVG is written for HTML, so it may lack the namespace resvg needs.
+const STANDALONE_SVG = SVG.includes('xmlns=')
+  ? SVG
+  : SVG.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+const ASSETS = path.join(ROOT, 'src/assets');
+fs.mkdirSync(ASSETS, { recursive: true });
+for (const [suffix, scale] of [
+  ['', 1],
+  ['@2x', 2],
+  ['@3x', 3],
+]) {
+  const png = new Resvg(STANDALONE_SVG, {
+    fitTo: { mode: 'width', value: 128 * scale },
+  })
+    .render()
+    .asPng();
+  const file = path.join(ASSETS, `taha-icon${suffix}.png`);
+  fs.writeFileSync(file, png);
+  console.log('wrote', path.relative(ROOT, file));
+}

@@ -36,6 +36,18 @@ export const iconPaths = {
     },
   ],
   back: [{ type: 'path', d: 'M9 6l6 6-6 6' }],
+  pin: [
+    { type: 'path', d: 'M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z' },
+    { type: 'circle', cx: 12, cy: 9, r: 2.5 },
+  ],
+  search: [
+    { type: 'circle', cx: 11, cy: 11, r: 7 },
+    { type: 'path', d: 'M20 20l-4-4' },
+  ],
+  check: [
+    { type: 'circle', cx: 12, cy: 12, r: 9 },
+    { type: 'path', d: 'M8 12.5l2.5 2.5L16 9.5' },
+  ],
 } satisfies Record<string, IconElement[]>;
 
 export type IconName = keyof typeof iconPaths;
