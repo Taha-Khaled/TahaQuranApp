@@ -54,6 +54,24 @@ jest.mock('./src/location/NativeTahaLocation', () => ({
   },
 }));
 
+// Feature 5: the native mushaf module (contracts/native-mushaf.md). Pagination is native only.
+jest.mock('./src/mushaf/NativeTahaMushaf', () => ({
+  __esModule: true,
+  default: {
+    warm: jest.fn(),
+    debugTiming: jest.fn(async () =>
+      [18, 26, 44].map(size => ({
+        size,
+        coldMs: 400,
+        cachedMs: 5,
+        pageCount: 1000,
+        lookupUs: 0.2,
+        textMs: 150,
+      })),
+    ),
+  },
+}));
+
 // Feature 3: the Kotlin Umm al-Qura calendar (contracts/native-calendar.md), played here by
 // Node's full ICU, which has the same islamic-umalqura calendar.
 jest.mock('./src/prayer/NativeTahaCalendar', () => {

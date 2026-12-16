@@ -107,8 +107,10 @@ android/app/src/main/
 ├── res/font/kfgqpc_hafs_v30.ttf   # new
 └── java/app/taha/quran/mushaf/
     ├── MushafText.kt              # loads the asset once
-    ├── Paginator.kt               # parallel line breaking + packing (pure packing part testable)
-    ├── PageCache.kt               # key, file read/write, LRU 4
+    ├── Paginator.kt               # parallel line breaking (StaticLayout), S03 metrics
+    ├── PagePacking.kt             # pure: packing, pageOfAyahStart, nextFirstAyah, cache key (JUnit)
+    ├── PageCache.kt               # file read/write, LRU 4
+    ├── MushafEngine.kt            # one per process: text + paginator + cache, work thread
     ├── MushafPageView.kt          # draws one page
     ├── TahaMushafView(Manager).kt # ViewPager2 pager, props/events
     ├── TahaMushafModule.kt        # warm (+ temporary debugTiming for quickstart §0)

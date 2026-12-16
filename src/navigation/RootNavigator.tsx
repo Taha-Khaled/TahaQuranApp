@@ -14,6 +14,7 @@ import { PickCountryScreen } from '../firstRun/PickCountryScreen';
 import { PickPlaceScreen } from '../firstRun/PickPlaceScreen';
 import { WelcomeScreen } from '../firstRun/WelcomeScreen';
 import { getSavedLocation } from '../location/store';
+import { TimingDebugScreen } from '../mushaf/TimingDebugScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { PlaceholderScreen } from '../screens/PlaceholderScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
@@ -69,6 +70,9 @@ function Tabs({ navigation }: TabsProps) {
               />
             )}
           </Tab.Screen>
+        ) : tab.route === 'Quran' ? (
+          // TEMPORARY (feature 5 task T017): the timing screen for quickstart §0, until the mushaf UI.
+          <Tab.Screen key={tab.route} name="Quran" component={TimingDebugScreen} />
         ) : tab.route === 'Prayer' ? (
           <Tab.Screen key={tab.route} name="Prayer">
             {({ navigation: tabNavigation }) => (

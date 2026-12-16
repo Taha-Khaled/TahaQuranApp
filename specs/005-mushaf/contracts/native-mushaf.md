@@ -37,7 +37,7 @@ left/right with TalkBack turns pages.
 | Method | Returns | Meaning |
 |---|---|---|
 | `warm(fontSize: number, width: number, height: number)` | `void` | compute in the background and cache, no result (neighbour sizes) |
-| `debugTiming(width: number, height: number)` | `Promise<{ size, coldMs, cachedMs, pageCount, lookupUs }[]>` | **temporary** (quickstart §0 only; removed before the UI work): clears the cache, paginates sizes 18, 26, 44 cold and again from cache, and times 1000 `pageOfAyahStart(6235)` lookups, all inside native |
+| `debugTiming(width: number, height: number)` | `Promise<{ size, coldMs, cachedMs, pageCount, lookupUs, textMs }[]>` | **temporary** (quickstart §0 only; removed before the UI work): clears the cache, paginates sizes 18, 26, 44 cold and again from cache, and times 1000 `pageOfAyahStart(6235)` lookups, all inside native; `textMs` is the one-time text load, before the rows |
 
 JS never receives page arrays and never computes a page from an ayah: jumps go through the view's `target` prop, and the bookmark button uses `onPageChange`'s `firstAyah` and `nextFirstAyah`.
 
