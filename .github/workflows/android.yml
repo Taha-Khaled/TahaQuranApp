@@ -43,7 +43,9 @@ jobs:
       # Kotlin unit tests (feature 4: the adhan decision, research R13).
       - name: Kotlin unit tests
         working-directory: android
-        run: ./gradlew testReleaseUnitTest --no-daemon
+        run: |
+          set -o pipefail
+          ./gradlew testReleaseUnitTest --no-daemon 2>&1 | tee ../gradle-test.log
 
       # Crash reporting is on only when this secret exists (research R10).
       - name: Firebase config (optional)
@@ -56,7 +58,19 @@ jobs:
         working-directory: android
         # Release build type (bundles the JS) signed with the committed debug key, so every test
         # APK installs over the previous one. ARM only: every supported phone is ARM.
-        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a --no-daemon
+        run: |
+          set -o pipefail
+          ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a --no-daemon 2>&1 | tee ../gradle-build.log
+
+      # Job logs need a GitHub login; annotations don't. Puts Gradle's errors where they can be read.
+      - name: Report Gradle errors
+        if: failure()
+        run: |
+          for f in gradle-*.log; do
+            [ -f "$f" ] || continue
+            msg=$(grep -E "^e: |error:|What went wrong|^> |^\* |FAILURE|Unresolved|Exception" "$f" | head -60 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=$f::$msg"
+          done
 
       - name: Name APK
         id: name
