@@ -5,7 +5,7 @@
 | Route | Screen | Params |
 |---|---|---|
 | `Adhkar` | S09 / S38 / S25 (tabs «الصباح», «المساء», «بعد الصلاة», «النوم», «عامة») | `{ tab?: ListKey }`; without `tab` the default of research R4 |
-| `Sebha` | S10 free sebha, or S37 order mode | `{ sequence?: SequencePlace }` |
+| `Sebha` | S10 free sebha, or S37 order mode | `{ sequence?: SequencePlace; from?: 'Home' }`; `from: 'Home'` makes back (arrow and system) return to Home, as the qibla does |
 | `Hisn` | S34 | none |
 | `HisnChapter` | S35 | `{ chapter: number; dhikr?: number }`; `dhikr` scrolls to it and highlights it |
 
@@ -18,7 +18,7 @@
 - «السبحة» button (S09) and «افتح السبحة» (S25): `navigate('Sebha')`. «عدّ في السبحة»:
   `navigate('Sebha', { sequence })`.
 - S09 gear: `navigate('Settings')` (existing route). The bell is not rendered (FR-025).
-- Home «السبحة»: `navigate('Tabs', { screen: 'Adhkar', params: { screen: 'Sebha', initial: false } })`.
+- Home «السبحة»: `navigate('Tabs', { screen: 'Adhkar', params: { screen: 'Sebha', params: { from: 'Home' }, initial: false } })`.
   Home «أذكار الصباح/المساء»: `navigate('Tabs', { screen: 'Adhkar', params: { screen: 'Adhkar',
   params: { tab } } })`. Back from both returns to Home.
 
