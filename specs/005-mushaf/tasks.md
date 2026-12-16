@@ -122,10 +122,10 @@ The owner had no Android phone (2026-12-16): T018 stays open and the §0 timing 
 
 **Independent test**: quickstart steps 15–18.
 
-- [ ] T040 [P] [US5] Unit tests `tests/unit/bookmarkAge.test.ts`: every step of FR-022 («النهارده», «امبارح», «من ٢ أيام»…«من ٦ أيام», «من أسبوع», «من أسبوعين», «من ٣ أسابيع», «من شهر», «من ٢ شهور»…) by calendar day on the phone's date, Arabic-Indic digits
-- [ ] T041 [P] [US5] `src/mushaf/age.ts` (`bookmarkAge(addedAt, now)`)
-- [ ] T042 [US5] Header bookmark button in `src/mushaf/MushafScreen.tsx`: filled when `bookmarksOnPage(bookmarks, firstAyah, nextFirstAyah)` from the last `onPageChange` is not empty, tap → `toggleBookmarkOnPage(firstAyah, nextFirstAyah)`; label «علامة على الصفحة، مضافة» / «مش مضافة»; extend `tests/components/mushafScreen.test.tsx`
-- [ ] T043 [US5] «العلامات» tab in `src/mushaf/QuranIndexScreen.tsx` (S40): rows newest first (bookmark icon, surah name, «آية N · الجزء N · <age>», «×» → `removeBookmark` at once), tap → `navigate('Mushaf', { ayah })`, «لسه مفيش علامات» when empty, the hint line always under the list (FR-022–FR-024); extend `tests/components/quranIndex.test.tsx`
+- [X] T040 [P] [US5] Unit tests `tests/unit/bookmarkAge.test.ts`: every step of FR-022 («النهارده», «امبارح», «من ٢ أيام»…«من ٦ أيام», «من أسبوع», «من أسبوعين», «من ٣ أسابيع», «من شهر», «من ٢ شهور»…) by calendar day on the phone's date, Arabic-Indic digits
+- [X] T041 [P] [US5] `src/mushaf/age.ts` (`bookmarkAge(addedAt, now)`)
+- [X] T042 [US5] Header bookmark button in `src/mushaf/MushafScreen.tsx`: filled when `bookmarksOnPage(bookmarks, firstAyah, nextFirstAyah)` from the last `onPageChange` is not empty, tap → `toggleBookmarkOnPage(firstAyah, nextFirstAyah)`; label «علامة على الصفحة، مضافة» / «مش مضافة»; extend `tests/components/mushafScreen.test.tsx`
+- [X] T043 [US5] «العلامات» tab in `src/mushaf/QuranIndexScreen.tsx` (S40): rows newest first (bookmark icon, surah name, «آية N · الجزء N · <age>», «×» → `removeBookmark` at once), tap → `navigate('Mushaf', { ayah })`, «لسه مفيش علامات» when empty, the hint line always under the list (FR-022–FR-024); extend `tests/components/quranIndex.test.tsx`
 
 **Checkpoint**: quickstart 15–18.
 

@@ -13,6 +13,7 @@ import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from '../ui/AppText';
 import { RoundButton, ScreenHeader } from '../ui/ScreenHeader';
 import { Segmented } from '../ui/Segmented';
+import { BookmarkList } from './BookmarkList';
 import { ContinueCard } from './ContinueCard';
 import { IndexRow } from './IndexRows';
 import {
@@ -138,32 +139,38 @@ export function QuranIndexScreen({ navigation, route, onOpenSettings }: Props) {
         onChange={setTab}
       />
       <ContinueCard variant="index" onOpen={open} />
-      <View
-        style={[
-          styles.list,
-          !position && styles.listAfterTabs,
-          { backgroundColor: colors.card, borderColor: colors.border },
-        ]}
-      >
-        {tab === 'surahs' ? (
-          <FlatList
-            testID="surah-list"
-            data={SURAHS}
-            keyExtractor={s => String(s.n)}
-            renderItem={renderSurah}
-            initialNumToRender={14}
-          />
-        ) : tab === 'juz' ? (
-          <FlatList
-            testID="juz-list"
-            data={JUZ}
-            keyExtractor={j => String(j.n)}
-            renderItem={renderJuz}
-            initialNumToRender={10}
-          />
-        ) : null}
-      </View>
-      <View style={styles.bottomGap} />
+      {tab === 'bookmarks' ? (
+        <View style={[styles.bookmarks, !position && styles.listAfterTabs]}>
+          <BookmarkList onOpen={open} />
+        </View>
+      ) : (
+        <View
+          style={[
+            styles.list,
+            !position && styles.listAfterTabs,
+            { backgroundColor: colors.card, borderColor: colors.border },
+          ]}
+        >
+          {tab === 'surahs' ? (
+            <FlatList
+              testID="surah-list"
+              data={SURAHS}
+              keyExtractor={s => String(s.n)}
+              renderItem={renderSurah}
+              initialNumToRender={14}
+            />
+          ) : (
+            <FlatList
+              testID="juz-list"
+              data={JUZ}
+              keyExtractor={j => String(j.n)}
+              renderItem={renderJuz}
+              initialNumToRender={10}
+            />
+          )}
+        </View>
+      )}
+      {tab === 'bookmarks' ? null : <View style={styles.bottomGap} />}
     </View>
   );
 }
@@ -210,6 +217,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   listAfterTabs: { marginTop: 14 },
+  bookmarks: { flex: 1 },
   // Under the row's texts: 16 padding + 36 diamond + 12 gap.
   hizbs: {
     flexDirection: 'row',

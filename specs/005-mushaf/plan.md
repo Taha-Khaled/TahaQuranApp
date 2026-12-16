@@ -129,6 +129,7 @@ src/
 │   ├── TahaMushafViewNativeComponent.ts  # Fabric view spec
 │   ├── QuranIndexScreen.tsx       # S02 tabs: SurahList, JuzList, BookmarkList (S40)
 │   ├── IndexRows.tsx              # S02 row and number diamond
+│   ├── BookmarkList.tsx           # S40 «العلامات» tab
 │   ├── MushafScreen.tsx           # S03 header, size controls, native view
 │   └── ContinueCard.tsx           # S02 + Home
 ├── navigation/QuranStack.tsx      # new; types.ts, RootNavigator

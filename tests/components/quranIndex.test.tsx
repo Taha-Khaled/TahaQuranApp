@@ -1,5 +1,32 @@
 import { act, fireEvent, screen, within } from '@testing-library/react-native';
+import { createMMKV } from 'react-native-mmkv';
+import { toGlobal } from '../../src/mushaf/meta';
+import {
+  getMushaf,
+  reloadForTests,
+  toggleBookmarkOnPage,
+} from '../../src/mushaf/store';
 import { quranRef, renderQuran } from './mushafHarness';
+
+const storage = createMMKV();
+const DAY = 24 * 60 * 60 * 1000;
+const HINT =
+  'ضيف علامة من زرار العلامة فوق صفحة المصحف. العلامات بتتحفظ على موبايلك.';
+
+beforeEach(() => {
+  storage.remove('mushaf');
+  reloadForTests();
+});
+
+function bookmark(surah: number, ayah: number, addedAt: number) {
+  const g = toGlobal({ surah, ayah });
+  toggleBookmarkOnPage(g, g + 1, addedAt);
+}
+
+async function openBookmarksTab() {
+  await renderQuran();
+  await fireEvent.press(await screen.findByRole('tab', { name: 'العلامات' }));
+}
 
 // T029 (FR-018, FR-020): the «السور» list; T037 (FR-017, FR-019): header, tabs, «الأجزاء».
 describe('QuranIndexScreen (S02)', () => {
@@ -90,5 +117,50 @@ describe('QuranIndexScreen (S02)', () => {
     await act(async () => quranRef.navigate('QuranIndex', { tab: 'juz' }));
     expect(screen.getByRole('tab', { name: 'الأجزاء' })).toBeSelected();
     expect(screen.getByTestId('juz-list')).toBeOnTheScreen();
+  });
+
+  describe('«العلامات» (S40, US5)', () => {
+    it('empty: «لسه مفيش علامات» and the hint', async () => {
+      await openBookmarksTab();
+      expect(screen.getByText('لسه مفيش علامات')).toBeOnTheScreen();
+      expect(screen.getByText(HINT)).toBeOnTheScreen();
+    });
+
+    it('lists bookmarks newest first with ayah, juz and age; the hint stays', async () => {
+      const now = Date.now();
+      bookmark(2, 255, now - 14 * DAY);
+      bookmark(18, 75, now);
+      bookmark(36, 1, now - 3 * DAY);
+      await openBookmarksTab();
+      const list = within(screen.getByTestId('bookmark-list'));
+      const names = list
+        .getAllByText(/^سورة /)
+        .map(el => el.props.children as string);
+      expect(names).toEqual(['سورة الكهف', 'سورة يس', 'سورة البقرة']);
+      expect(list.getByText('آية ٧٥ · الجزء ١٦ · النهارده')).toBeOnTheScreen();
+      expect(list.getByText('آية ١ · الجزء ٢٢ · من ٣ أيام')).toBeOnTheScreen();
+      expect(
+        list.getByText('آية ٢٥٥ · الجزء ٣ · من أسبوعين'),
+      ).toBeOnTheScreen();
+      expect(screen.queryByText('لسه مفيش علامات')).toBeNull();
+      expect(screen.getByText(HINT)).toBeOnTheScreen();
+    });
+
+    it('«×» removes at once; a row opens the reader at its ayah', async () => {
+      const now = Date.now();
+      bookmark(18, 75, now);
+      bookmark(36, 1, now - DAY);
+      await openBookmarksTab();
+      await fireEvent.press(screen.getByLabelText('امسح علامة سورة يس'));
+      expect(getMushaf().bookmarks).toHaveLength(1);
+      expect(screen.queryByText('سورة يس')).toBeNull();
+
+      await fireEvent.press(
+        screen.getByLabelText('سورة الكهف، آية ٧٥ · الجزء ١٦ · النهارده'),
+      );
+      expect(quranRef.getCurrentRoute()?.params).toEqual({
+        ayah: { surah: 18, ayah: 75 },
+      });
+    });
   });
 });

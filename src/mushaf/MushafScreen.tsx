@@ -11,7 +11,13 @@ import { PressableTarget } from '../ui/PressableTarget';
 import { RoundButton } from '../ui/ScreenHeader';
 import { fromGlobal, juzOf, surahName, toGlobal } from './meta';
 import { MAX_SIZE, MIN_SIZE, SIZE_STEP } from './record';
-import { savePosition, setSize, useMushaf } from './store';
+import { bookmarksOnPage } from './pages';
+import {
+  savePosition,
+  setSize,
+  toggleBookmarkOnPage,
+  useMushaf,
+} from './store';
 import TahaMushafView, {
   type LayoutStateEvent,
   type PageChangeEvent,
@@ -44,7 +50,7 @@ export function headerLine(firstAyah: number, page: PageState | null): string {
 export function MushafScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const { size } = useMushaf();
+  const { size, bookmarks } = useMushaf();
   const routeAyah = toGlobal(route.params.ayah);
 
   // A new request jumps; the same screen gets new params when an index row is tapped again.
@@ -74,6 +80,14 @@ export function MushafScreen({ navigation, route }: Props) {
   };
   const onLayoutState = (e: { nativeEvent: LayoutStateEvent }) => {
     setLayingOut(e.nativeEvent.state !== 'ready');
+  };
+
+  // FR-021: one button per page; filled while any bookmarked ayah is on the page.
+  const marked =
+    page !== null &&
+    bookmarksOnPage(bookmarks, page.firstAyah, page.nextFirstAyah).length > 0;
+  const toggleBookmark = () => {
+    if (page) toggleBookmarkOnPage(page.firstAyah, page.nextFirstAyah);
   };
 
   // Research R7: the reader stays on the ayah it showed before the size changed.
@@ -107,6 +121,13 @@ export function MushafScreen({ navigation, route }: Props) {
             {headerLine(firstAyah, page)}
           </AppText>
         </View>
+        <RoundButton
+          icon={marked ? 'bookmarkFilled' : 'bookmark'}
+          accessibilityLabel={
+            marked ? 'علامة على الصفحة، مضافة' : 'علامة على الصفحة، مش مضافة'
+          }
+          onPress={toggleBookmark}
+        />
       </View>
       <SizeBar
         size={size}

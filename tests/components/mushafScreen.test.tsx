@@ -1,7 +1,12 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { createMMKV } from 'react-native-mmkv';
 import { toGlobal } from '../../src/mushaf/meta';
-import { getMushaf, reloadForTests, setSize } from '../../src/mushaf/store';
+import {
+  getMushaf,
+  reloadForTests,
+  setSize,
+  toggleBookmarkOnPage,
+} from '../../src/mushaf/store';
 import {
   fireReady,
   firePageChange,
@@ -10,7 +15,7 @@ import {
   renderQuran,
 } from './mushafHarness';
 
-// T024 (FR-007–FR-011, FR-026, FR-027), T030 (FR-012): S03 with the native pager mocked.
+// T024 (FR-007–FR-011, FR-026, FR-027), T030 (FR-012), T042 (FR-021): S03 with the native pager mocked.
 const storage = createMMKV();
 
 beforeEach(() => {
@@ -142,6 +147,49 @@ describe('MushafScreen (S03)', () => {
       await fireEvent.press(smaller);
       expect(getMushaf().size).toBe(18);
       expect(screen.getByText('١٨')).toBeOnTheScreen();
+    });
+  });
+
+  describe('bookmark button (US5)', () => {
+    const ADDED = 'علامة على الصفحة، مضافة';
+    const NOT_ADDED = 'علامة على الصفحة، مش مضافة';
+    const kahf75 = toGlobal({ surah: 18, ayah: 75 });
+    const onKahfPage = () =>
+      firePageChange({
+        page: 300,
+        pageCount: 840,
+        firstAyah: kahf75,
+        nextFirstAyah: kahf75 + 4,
+      });
+
+    it("adds a bookmark at the page's first ayah, then removes it", async () => {
+      await openReader(18, 1);
+      await onKahfPage();
+      await fireEvent.press(screen.getByLabelText(NOT_ADDED));
+      expect(getMushaf().bookmarks).toEqual([
+        expect.objectContaining({ surah: 18, ayah: 75 }),
+      ]);
+      expect(screen.getByLabelText(ADDED)).toBeOnTheScreen();
+
+      await fireEvent.press(screen.getByLabelText(ADDED));
+      expect(getMushaf().bookmarks).toEqual([]);
+      expect(screen.getByLabelText(NOT_ADDED)).toBeOnTheScreen();
+    });
+
+    it('is filled for a bookmark anywhere on the page and removes all of them', async () => {
+      toggleBookmarkOnPage(kahf75 + 2, kahf75 + 3, 1);
+      toggleBookmarkOnPage(kahf75 + 3, kahf75 + 4, 2);
+      await openReader(18, 1);
+      await onKahfPage();
+      await fireEvent.press(screen.getByLabelText(ADDED));
+      expect(getMushaf().bookmarks).toEqual([]);
+    });
+
+    it('a bookmark on the next page does not fill it', async () => {
+      toggleBookmarkOnPage(kahf75 + 4, kahf75 + 5, 1);
+      await openReader(18, 1);
+      await onKahfPage();
+      expect(screen.getByLabelText(NOT_ADDED)).toBeOnTheScreen();
     });
   });
 });
