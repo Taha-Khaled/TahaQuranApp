@@ -1,0 +1,897 @@
+{
+  "surahs": [
+    {
+      "n": 1,
+      "name": "الفاتحة",
+      "type": "makki",
+      "ayahs": 7,
+      "start": 0
+    },
+    {
+      "n": 2,
+      "name": "البقرة",
+      "type": "madani",
+      "ayahs": 286,
+      "start": 7
+    },
+    {
+      "n": 3,
+      "name": "آل عمران",
+      "type": "madani",
+      "ayahs": 200,
+      "start": 293
+    },
+    {
+      "n": 4,
+      "name": "النساء",
+      "type": "madani",
+      "ayahs": 176,
+      "start": 493
+    },
+    {
+      "n": 5,
+      "name": "المائدة",
+      "type": "madani",
+      "ayahs": 120,
+      "start": 669
+    },
+    {
+      "n": 6,
+      "name": "الأنعام",
+      "type": "makki",
+      "ayahs": 165,
+      "start": 789
+    },
+    {
+      "n": 7,
+      "name": "الأعراف",
+      "type": "makki",
+      "ayahs": 206,
+      "start": 954
+    },
+    {
+      "n": 8,
+      "name": "الأنفال",
+      "type": "madani",
+      "ayahs": 75,
+      "start": 1160
+    },
+    {
+      "n": 9,
+      "name": "التوبة",
+      "type": "madani",
+      "ayahs": 129,
+      "start": 1235
+    },
+    {
+      "n": 10,
+      "name": "يونس",
+      "type": "makki",
+      "ayahs": 109,
+      "start": 1364
+    },
+    {
+      "n": 11,
+      "name": "هود",
+      "type": "makki",
+      "ayahs": 123,
+      "start": 1473
+    },
+    {
+      "n": 12,
+      "name": "يوسف",
+      "type": "makki",
+      "ayahs": 111,
+      "start": 1596
+    },
+    {
+      "n": 13,
+      "name": "الرعد",
+      "type": "madani",
+      "ayahs": 43,
+      "start": 1707
+    },
+    {
+      "n": 14,
+      "name": "إبراهيم",
+      "type": "makki",
+      "ayahs": 52,
+      "start": 1750
+    },
+    {
+      "n": 15,
+      "name": "الحجر",
+      "type": "makki",
+      "ayahs": 99,
+      "start": 1802
+    },
+    {
+      "n": 16,
+      "name": "النحل",
+      "type": "makki",
+      "ayahs": 128,
+      "start": 1901
+    },
+    {
+      "n": 17,
+      "name": "الإسراء",
+      "type": "makki",
+      "ayahs": 111,
+      "start": 2029
+    },
+    {
+      "n": 18,
+      "name": "الكهف",
+      "type": "makki",
+      "ayahs": 110,
+      "start": 2140
+    },
+    {
+      "n": 19,
+      "name": "مريم",
+      "type": "makki",
+      "ayahs": 98,
+      "start": 2250
+    },
+    {
+      "n": 20,
+      "name": "طه",
+      "type": "makki",
+      "ayahs": 135,
+      "start": 2348
+    },
+    {
+      "n": 21,
+      "name": "الأنبياء",
+      "type": "makki",
+      "ayahs": 112,
+      "start": 2483
+    },
+    {
+      "n": 22,
+      "name": "الحج",
+      "type": "madani",
+      "ayahs": 78,
+      "start": 2595
+    },
+    {
+      "n": 23,
+      "name": "المؤمنون",
+      "type": "makki",
+      "ayahs": 118,
+      "start": 2673
+    },
+    {
+      "n": 24,
+      "name": "النور",
+      "type": "madani",
+      "ayahs": 64,
+      "start": 2791
+    },
+    {
+      "n": 25,
+      "name": "الفرقان",
+      "type": "makki",
+      "ayahs": 77,
+      "start": 2855
+    },
+    {
+      "n": 26,
+      "name": "الشعراء",
+      "type": "makki",
+      "ayahs": 227,
+      "start": 2932
+    },
+    {
+      "n": 27,
+      "name": "النمل",
+      "type": "makki",
+      "ayahs": 93,
+      "start": 3159
+    },
+    {
+      "n": 28,
+      "name": "القصص",
+      "type": "makki",
+      "ayahs": 88,
+      "start": 3252
+    },
+    {
+      "n": 29,
+      "name": "العنكبوت",
+      "type": "makki",
+      "ayahs": 69,
+      "start": 3340
+    },
+    {
+      "n": 30,
+      "name": "الروم",
+      "type": "makki",
+      "ayahs": 60,
+      "start": 3409
+    },
+    {
+      "n": 31,
+      "name": "لقمان",
+      "type": "makki",
+      "ayahs": 34,
+      "start": 3469
+    },
+    {
+      "n": 32,
+      "name": "السجدة",
+      "type": "makki",
+      "ayahs": 30,
+      "start": 3503
+    },
+    {
+      "n": 33,
+      "name": "الأحزاب",
+      "type": "madani",
+      "ayahs": 73,
+      "start": 3533
+    },
+    {
+      "n": 34,
+      "name": "سبإ",
+      "type": "makki",
+      "ayahs": 54,
+      "start": 3606
+    },
+    {
+      "n": 35,
+      "name": "فاطر",
+      "type": "makki",
+      "ayahs": 45,
+      "start": 3660
+    },
+    {
+      "n": 36,
+      "name": "يس",
+      "type": "makki",
+      "ayahs": 83,
+      "start": 3705
+    },
+    {
+      "n": 37,
+      "name": "الصافات",
+      "type": "makki",
+      "ayahs": 182,
+      "start": 3788
+    },
+    {
+      "n": 38,
+      "name": "ص",
+      "type": "makki",
+      "ayahs": 88,
+      "start": 3970
+    },
+    {
+      "n": 39,
+      "name": "الزمر",
+      "type": "makki",
+      "ayahs": 75,
+      "start": 4058
+    },
+    {
+      "n": 40,
+      "name": "غافر",
+      "type": "makki",
+      "ayahs": 85,
+      "start": 4133
+    },
+    {
+      "n": 41,
+      "name": "فصلت",
+      "type": "makki",
+      "ayahs": 54,
+      "start": 4218
+    },
+    {
+      "n": 42,
+      "name": "الشورى",
+      "type": "makki",
+      "ayahs": 53,
+      "start": 4272
+    },
+    {
+      "n": 43,
+      "name": "الزخرف",
+      "type": "makki",
+      "ayahs": 89,
+      "start": 4325
+    },
+    {
+      "n": 44,
+      "name": "الدخان",
+      "type": "makki",
+      "ayahs": 59,
+      "start": 4414
+    },
+    {
+      "n": 45,
+      "name": "الجاثية",
+      "type": "makki",
+      "ayahs": 37,
+      "start": 4473
+    },
+    {
+      "n": 46,
+      "name": "الأحقاف",
+      "type": "makki",
+      "ayahs": 35,
+      "start": 4510
+    },
+    {
+      "n": 47,
+      "name": "محمد",
+      "type": "madani",
+      "ayahs": 38,
+      "start": 4545
+    },
+    {
+      "n": 48,
+      "name": "الفتح",
+      "type": "madani",
+      "ayahs": 29,
+      "start": 4583
+    },
+    {
+      "n": 49,
+      "name": "الحجرات",
+      "type": "madani",
+      "ayahs": 18,
+      "start": 4612
+    },
+    {
+      "n": 50,
+      "name": "ق",
+      "type": "makki",
+      "ayahs": 45,
+      "start": 4630
+    },
+    {
+      "n": 51,
+      "name": "الذاريات",
+      "type": "makki",
+      "ayahs": 60,
+      "start": 4675
+    },
+    {
+      "n": 52,
+      "name": "الطور",
+      "type": "makki",
+      "ayahs": 49,
+      "start": 4735
+    },
+    {
+      "n": 53,
+      "name": "النجم",
+      "type": "makki",
+      "ayahs": 62,
+      "start": 4784
+    },
+    {
+      "n": 54,
+      "name": "القمر",
+      "type": "makki",
+      "ayahs": 55,
+      "start": 4846
+    },
+    {
+      "n": 55,
+      "name": "الرحمن",
+      "type": "madani",
+      "ayahs": 78,
+      "start": 4901
+    },
+    {
+      "n": 56,
+      "name": "الواقعة",
+      "type": "makki",
+      "ayahs": 96,
+      "start": 4979
+    },
+    {
+      "n": 57,
+      "name": "الحديد",
+      "type": "madani",
+      "ayahs": 29,
+      "start": 5075
+    },
+    {
+      "n": 58,
+      "name": "المجادلة",
+      "type": "madani",
+      "ayahs": 22,
+      "start": 5104
+    },
+    {
+      "n": 59,
+      "name": "الحشر",
+      "type": "madani",
+      "ayahs": 24,
+      "start": 5126
+    },
+    {
+      "n": 60,
+      "name": "الممتحنة",
+      "type": "madani",
+      "ayahs": 13,
+      "start": 5150
+    },
+    {
+      "n": 61,
+      "name": "الصف",
+      "type": "madani",
+      "ayahs": 14,
+      "start": 5163
+    },
+    {
+      "n": 62,
+      "name": "الجمعة",
+      "type": "madani",
+      "ayahs": 11,
+      "start": 5177
+    },
+    {
+      "n": 63,
+      "name": "المنافقون",
+      "type": "madani",
+      "ayahs": 11,
+      "start": 5188
+    },
+    {
+      "n": 64,
+      "name": "التغابن",
+      "type": "madani",
+      "ayahs": 18,
+      "start": 5199
+    },
+    {
+      "n": 65,
+      "name": "الطلاق",
+      "type": "madani",
+      "ayahs": 12,
+      "start": 5217
+    },
+    {
+      "n": 66,
+      "name": "التحريم",
+      "type": "madani",
+      "ayahs": 12,
+      "start": 5229
+    },
+    {
+      "n": 67,
+      "name": "الملك",
+      "type": "makki",
+      "ayahs": 30,
+      "start": 5241
+    },
+    {
+      "n": 68,
+      "name": "القلم",
+      "type": "makki",
+      "ayahs": 52,
+      "start": 5271
+    },
+    {
+      "n": 69,
+      "name": "الحاقة",
+      "type": "makki",
+      "ayahs": 52,
+      "start": 5323
+    },
+    {
+      "n": 70,
+      "name": "المعارج",
+      "type": "makki",
+      "ayahs": 44,
+      "start": 5375
+    },
+    {
+      "n": 71,
+      "name": "نوح",
+      "type": "makki",
+      "ayahs": 28,
+      "start": 5419
+    },
+    {
+      "n": 72,
+      "name": "الجن",
+      "type": "makki",
+      "ayahs": 28,
+      "start": 5447
+    },
+    {
+      "n": 73,
+      "name": "المزمل",
+      "type": "makki",
+      "ayahs": 20,
+      "start": 5475
+    },
+    {
+      "n": 74,
+      "name": "المدثر",
+      "type": "makki",
+      "ayahs": 56,
+      "start": 5495
+    },
+    {
+      "n": 75,
+      "name": "القيامة",
+      "type": "makki",
+      "ayahs": 40,
+      "start": 5551
+    },
+    {
+      "n": 76,
+      "name": "الإنسان",
+      "type": "madani",
+      "ayahs": 31,
+      "start": 5591
+    },
+    {
+      "n": 77,
+      "name": "المرسلات",
+      "type": "makki",
+      "ayahs": 50,
+      "start": 5622
+    },
+    {
+      "n": 78,
+      "name": "النبإ",
+      "type": "makki",
+      "ayahs": 40,
+      "start": 5672
+    },
+    {
+      "n": 79,
+      "name": "النازعات",
+      "type": "makki",
+      "ayahs": 46,
+      "start": 5712
+    },
+    {
+      "n": 80,
+      "name": "عبس",
+      "type": "makki",
+      "ayahs": 42,
+      "start": 5758
+    },
+    {
+      "n": 81,
+      "name": "التكوير",
+      "type": "makki",
+      "ayahs": 29,
+      "start": 5800
+    },
+    {
+      "n": 82,
+      "name": "الانفطار",
+      "type": "makki",
+      "ayahs": 19,
+      "start": 5829
+    },
+    {
+      "n": 83,
+      "name": "المطففين",
+      "type": "makki",
+      "ayahs": 36,
+      "start": 5848
+    },
+    {
+      "n": 84,
+      "name": "الانشقاق",
+      "type": "makki",
+      "ayahs": 25,
+      "start": 5884
+    },
+    {
+      "n": 85,
+      "name": "البروج",
+      "type": "makki",
+      "ayahs": 22,
+      "start": 5909
+    },
+    {
+      "n": 86,
+      "name": "الطارق",
+      "type": "makki",
+      "ayahs": 17,
+      "start": 5931
+    },
+    {
+      "n": 87,
+      "name": "الأعلى",
+      "type": "makki",
+      "ayahs": 19,
+      "start": 5948
+    },
+    {
+      "n": 88,
+      "name": "الغاشية",
+      "type": "makki",
+      "ayahs": 26,
+      "start": 5967
+    },
+    {
+      "n": 89,
+      "name": "الفجر",
+      "type": "makki",
+      "ayahs": 30,
+      "start": 5993
+    },
+    {
+      "n": 90,
+      "name": "البلد",
+      "type": "makki",
+      "ayahs": 20,
+      "start": 6023
+    },
+    {
+      "n": 91,
+      "name": "الشمس",
+      "type": "makki",
+      "ayahs": 15,
+      "start": 6043
+    },
+    {
+      "n": 92,
+      "name": "الليل",
+      "type": "makki",
+      "ayahs": 21,
+      "start": 6058
+    },
+    {
+      "n": 93,
+      "name": "الضحى",
+      "type": "makki",
+      "ayahs": 11,
+      "start": 6079
+    },
+    {
+      "n": 94,
+      "name": "الشرح",
+      "type": "makki",
+      "ayahs": 8,
+      "start": 6090
+    },
+    {
+      "n": 95,
+      "name": "التين",
+      "type": "makki",
+      "ayahs": 8,
+      "start": 6098
+    },
+    {
+      "n": 96,
+      "name": "العلق",
+      "type": "makki",
+      "ayahs": 19,
+      "start": 6106
+    },
+    {
+      "n": 97,
+      "name": "القدر",
+      "type": "makki",
+      "ayahs": 5,
+      "start": 6125
+    },
+    {
+      "n": 98,
+      "name": "البينة",
+      "type": "madani",
+      "ayahs": 8,
+      "start": 6130
+    },
+    {
+      "n": 99,
+      "name": "الزلزلة",
+      "type": "madani",
+      "ayahs": 8,
+      "start": 6138
+    },
+    {
+      "n": 100,
+      "name": "العاديات",
+      "type": "makki",
+      "ayahs": 11,
+      "start": 6146
+    },
+    {
+      "n": 101,
+      "name": "القارعة",
+      "type": "makki",
+      "ayahs": 11,
+      "start": 6157
+    },
+    {
+      "n": 102,
+      "name": "التكاثر",
+      "type": "makki",
+      "ayahs": 8,
+      "start": 6168
+    },
+    {
+      "n": 103,
+      "name": "العصر",
+      "type": "makki",
+      "ayahs": 3,
+      "start": 6176
+    },
+    {
+      "n": 104,
+      "name": "الهمزة",
+      "type": "makki",
+      "ayahs": 9,
+      "start": 6179
+    },
+    {
+      "n": 105,
+      "name": "الفيل",
+      "type": "makki",
+      "ayahs": 5,
+      "start": 6188
+    },
+    {
+      "n": 106,
+      "name": "قريش",
+      "type": "makki",
+      "ayahs": 4,
+      "start": 6193
+    },
+    {
+      "n": 107,
+      "name": "الماعون",
+      "type": "makki",
+      "ayahs": 7,
+      "start": 6197
+    },
+    {
+      "n": 108,
+      "name": "الكوثر",
+      "type": "makki",
+      "ayahs": 3,
+      "start": 6204
+    },
+    {
+      "n": 109,
+      "name": "الكافرون",
+      "type": "makki",
+      "ayahs": 6,
+      "start": 6207
+    },
+    {
+      "n": 110,
+      "name": "النصر",
+      "type": "madani",
+      "ayahs": 3,
+      "start": 6213
+    },
+    {
+      "n": 111,
+      "name": "المسد",
+      "type": "makki",
+      "ayahs": 5,
+      "start": 6216
+    },
+    {
+      "n": 112,
+      "name": "الإخلاص",
+      "type": "makki",
+      "ayahs": 4,
+      "start": 6221
+    },
+    {
+      "n": 113,
+      "name": "الفلق",
+      "type": "makki",
+      "ayahs": 5,
+      "start": 6225
+    },
+    {
+      "n": 114,
+      "name": "الناس",
+      "type": "makki",
+      "ayahs": 6,
+      "start": 6230
+    }
+  ],
+  "juz": [
+    0,
+    148,
+    259,
+    385,
+    516,
+    640,
+    750,
+    899,
+    1041,
+    1200,
+    1327,
+    1478,
+    1648,
+    1802,
+    2029,
+    2214,
+    2483,
+    2673,
+    2875,
+    3214,
+    3385,
+    3563,
+    3732,
+    4089,
+    4264,
+    4510,
+    4705,
+    5104,
+    5241,
+    5672
+  ],
+  "hizb": [
+    0,
+    81,
+    148,
+    209,
+    259,
+    307,
+    385,
+    463,
+    516,
+    580,
+    640,
+    695,
+    750,
+    824,
+    899,
+    954,
+    1041,
+    1124,
+    1200,
+    1268,
+    1327,
+    1389,
+    1478,
+    1556,
+    1648,
+    1725,
+    1802,
+    1951,
+    2029,
+    2127,
+    2214,
+    2348,
+    2483,
+    2595,
+    2673,
+    2811,
+    2875,
+    3042,
+    3214,
+    3302,
+    3385,
+    3490,
+    3563,
+    3629,
+    3732,
+    3932,
+    4089,
+    4173,
+    4264,
+    4348,
+    4510,
+    4600,
+    4705,
+    4901,
+    5104,
+    5177,
+    5241,
+    5447,
+    5672,
+    5948
+  ],
+  "totalAyahs": 6236
+}

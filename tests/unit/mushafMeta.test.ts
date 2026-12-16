@@ -1,0 +1,72 @@
+/// <reference types="node" />
+import fs from 'fs';
+import path from 'path';
+
+// Feature 5: surahs, juz and hizb starts for the index (data-model.md «Mushaf metadata»).
+interface MetaSurah {
+  n: number;
+  name: string;
+  type: 'makki' | 'madani';
+  ayahs: number;
+  start: number;
+}
+interface Meta {
+  surahs: MetaSurah[];
+  juz: number[];
+  hizb: number[];
+  totalAyahs: number;
+}
+
+const meta: Meta = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '../../src/mushaf/data/meta.json'), 'utf8'),
+);
+const surah = (n: number): MetaSurah => meta.surahs[n - 1]!;
+const at = (n: number, ayah: number) => surah(n).start + ayah - 1;
+const increasing = (list: number[]) => list.every((v, i) => i === 0 || v > list[i - 1]!);
+
+describe('src/mushaf/data/meta.json', () => {
+  test('has 114 surahs in order, each starting where the one before ends', () => {
+    expect(meta.surahs).toHaveLength(114);
+    let start = 0;
+    meta.surahs.forEach((s, i) => {
+      expect(s.n).toBe(i + 1);
+      expect(s.start).toBe(start);
+      start += s.ayahs;
+    });
+    expect(start).toBe(6236);
+    expect(meta.totalAyahs).toBe(6236);
+  });
+
+  test('has 30 juz and 60 hizb, strictly increasing, each juz starting with its first hizb', () => {
+    expect(meta.juz).toHaveLength(30);
+    expect(meta.hizb).toHaveLength(60);
+    expect(increasing(meta.juz)).toBe(true);
+    expect(increasing(meta.hizb)).toBe(true);
+    meta.juz.forEach((g, k) => expect(meta.hizb[2 * k]).toBe(g));
+    expect(meta.juz[0]).toBe(0);
+  });
+
+  test('spot checks against the Madinah mushaf', () => {
+    expect(meta.hizb[1]).toBe(at(2, 75)); // الحزب ٢: البقرة ٧٥
+    expect(meta.juz[14]).toBe(at(17, 1)); // الجزء ١٥: الإسراء ١
+    expect(meta.juz[29]).toBe(at(78, 1)); // الجزء ٣٠: النبأ ١
+  });
+
+  test('has 28 madani and 86 makki surahs', () => {
+    expect(meta.surahs.every(s => s.type === 'makki' || s.type === 'madani')).toBe(true);
+    expect(meta.surahs.filter(s => s.type === 'madani').map(s => s.n)).toEqual([
+      2, 3, 4, 5, 8, 9, 13, 22, 24, 33, 47, 48, 49, 55, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 76,
+      98, 99, 110,
+    ]);
+  });
+
+  test('names carry no marks or tatweel', () => {
+    for (const s of meta.surahs) {
+      expect(s.name).not.toMatch(/[\u064B-\u065F\u0670\u06D6-\u06ED\u08F0-\u08F2\u0640\u0671]/);
+      expect(s.name.length).toBeGreaterThan(0);
+    }
+    expect(surah(1).name).toBe('الفاتحة');
+    expect(surah(2).name).toBe('البقرة');
+    expect(surah(3).name).toBe('آل عمران');
+  });
+});

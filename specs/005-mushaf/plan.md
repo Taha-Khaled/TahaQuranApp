@@ -149,7 +149,8 @@ tests/
 
 - Text license: recorded as "published by KFGQPC with the font, used unmodified".
 - Makki/Madani: Tanzil plus hand-written overrides following the Madinah mushaf; the owner reviews
-  them, and the surah names from the Complex titles, in `data/quran-report.md`.
+  them, and the surah names from the Complex titles, in `data/quran-report.md`. Tanzil already
+  matches the Madinah mushaf's 28 Madani surahs, so the override list is empty (research R2).
 - Version 3.0: same font license as 2.2, same structure and counts, nothing missing; text changes
   are standard Unicode tanween, the U+06DD ayah-end mark and five spelling fixes (research R1).
 

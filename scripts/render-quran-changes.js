@@ -13,16 +13,15 @@
  * .docx; nothing is changed.
  */
 /* eslint-env node */
-const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { fetchPinned, readDocumentXml, parseSurahs } = require('./lib/hafs-docx');
 
 const ROOT = path.resolve(__dirname, '..');
 const CACHE = path.join(ROOT, '.cache', 'quran');
 const WORK = path.join(CACHE, 'render');
 const OUT = path.join(ROOT, 'data', 'quran-report');
-const MAX_BUFFER = 64 * 1024 * 1024;
 
 const PACKAGES = {
   v22: {
@@ -56,52 +55,7 @@ const BROWSERS = [
   '/usr/bin/chromium',
 ].filter(Boolean);
 
-const sha256 = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const arabicDigits = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-
-async function fetchZip(name, pkg) {
-  const file = path.join(CACHE, `${name}.zip`);
-  if (!fs.existsSync(file)) {
-    console.log(`downloading ${pkg.url}…`);
-    const res = await fetch(pkg.url);
-    if (!res.ok) throw new Error(`${pkg.url}: HTTP ${res.status}`);
-    fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
-  }
-  const actual = sha256(file);
-  if (actual !== pkg.sha256) throw new Error(`${file}: SHA-256 ${actual}, expected ${pkg.sha256}`);
-  return file;
-}
-
-/** Ayah strings per surah, exactly as in the .docx (each ends with its number). */
-function readAyahs(zip, docx) {
-  const docxFile = path.join(WORK, path.basename(docx));
-  fs.writeFileSync(docxFile, execFileSync('unzip', ['-p', zip, docx], { maxBuffer: MAX_BUFFER }));
-  const xml = execFileSync('unzip', ['-p', docxFile, 'word/document.xml'], {
-    maxBuffer: MAX_BUFFER,
-  }).toString('utf8');
-  const decode = s =>
-    s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
-  const paragraphs = xml
-    .split('</w:p>')
-    .map(p => {
-      let text = '';
-      p.replace(/<w:t[^>]*>([^<]*)<\/w:t>/g, (_, t) => {
-        text += decode(t);
-      });
-      return text;
-    })
-    .filter(t => t.trim());
-  const bodies = [];
-  for (const p of paragraphs) {
-    if (p.startsWith('سُورَةُ')) bodies.push('');
-    else if (/[\u0660-\u0669]/.test(p)) {
-      const i = bodies.length - 1;
-      bodies[i] += (bodies[i] ? ' ' : '') + p;
-    }
-  }
-  if (bodies.length !== 114) throw new Error(`${docx}: ${bodies.length} surahs, expected 114`);
-  return bodies.map(b => b.match(/.*?\u00a0\u06dd?[\u0660-\u0669]+/g).map(a => a.trim()));
-}
 
 /** The changed word(s), compared after the two encoding-only changes (tanween, U+06DD). */
 function changedWords(old, next) {
@@ -142,9 +96,10 @@ async function main() {
 
   const texts = {};
   for (const [name, pkg] of Object.entries(PACKAGES)) {
-    const zip = await fetchZip(name, pkg);
+    const zip = await fetchPinned(pkg.url, pkg.sha256, path.join(CACHE, `${name}.zip`));
     fs.writeFileSync(path.join(WORK, `${name}.ttf`), execFileSync('unzip', ['-p', zip, pkg.font]));
-    texts[name] = readAyahs(zip, pkg.docx);
+    const xml = readDocumentXml(zip, pkg.docx, path.join(WORK, `${name}.docx`));
+    texts[name] = parseSurahs(xml).map(s => s.ayahs);
   }
 
   for (const [surah, ayah, name] of CHANGES) {

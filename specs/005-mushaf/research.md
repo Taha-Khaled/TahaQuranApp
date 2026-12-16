@@ -61,7 +61,9 @@ names are not used (it writes «ابراهيم»).
 
 Makki/Madani (owner approved): Tanzil's `type` with a small hand-written override file
 (`data/quran-overrides.json`) that follows the Madinah mushaf where Tanzil differs; the owner
-reviews the generated report (names and types) before merge.
+reviews the generated report (names and types) before merge. Checked at build time (T006): Tanzil's
+28 Madani surahs (2, 3, 4, 5, 8, 9, 13, 22, 24, 33, 47, 48, 49, 55, 57–66, 76, 98, 99, 110) are
+the Madinah mushaf's list, so the file holds no overrides; it stays as the place for one if needed.
 
 **Rationale**: The Complex .docx has no juz, hizb or type data (checked); the owner allowed Tanzil
 for juz/hizb only. Names from the Complex titles keep the Complex as the reference.
