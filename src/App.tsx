@@ -8,6 +8,7 @@ import {
 } from '@react-navigation/native';
 import BootSplash from 'react-native-bootsplash';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { runHeadlessCheck, setUiMounted } from './adhan/headlessCheck';
 import { enableCrashReporting } from './crash/crashReporting';
 import { refreshGpsLocation } from './location/refresh';
 import { RootNavigator } from './navigation/RootNavigator';
@@ -57,6 +58,13 @@ export function App() {
 
   useEffect(() => {
     enableCrashReporting();
+  }, []);
+
+  // Temporary on-phone check of the background re-plan (tasks T007; removed in T020).
+  useEffect(() => {
+    setUiMounted(true);
+    runHeadlessCheck();
+    return () => setUiMounted(false);
   }, []);
 
   // Quiet GPS refresh on start and on every return to the foreground (FR-021, research R9).

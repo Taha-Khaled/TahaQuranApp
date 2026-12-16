@@ -8,6 +8,7 @@ import com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative
 import com.facebook.react.common.assets.ReactFontManager
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 import com.facebook.react.modules.i18nmanager.I18nUtil
+import app.taha.quran.adhan.TahaAdhanPackage
 import app.taha.quran.calendar.TahaCalendarPackage
 import app.taha.quran.compass.TahaCompassPackage
 import app.taha.quran.location.TahaLocationPackage
@@ -23,6 +24,7 @@ class MainApplication : Application(), ReactApplication {
           add(TahaLocationPackage())
           add(TahaCalendarPackage())
           add(TahaCompassPackage())
+          add(TahaAdhanPackage())
         },
     )
   }
