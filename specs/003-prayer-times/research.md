@@ -13,6 +13,11 @@ Decisions for [plan.md](./plan.md). Each item: decision, why, what else was cons
     (middle of the night up to 48°, seventh of the night above), so every time exists (FR-006).
   - Polar days and nights (no sunrise at all, e.g. Svalbard): `PolarCircleResolution.AqrabYaum`
     (the nearest day that has a sunrise), so no time is ever invalid.
+  - Umm al-Qura in Ramadan (FR-024, owner decision): adhan's `UmmAlQura()` always puts Isha 90 min
+    after Maghrib. When the method is `ummAlQura` and `hijriDate(date).month === 9`, `computeDay`
+    sets `params.ishaInterval = 120`, as the official calendar does. It is the only rule that
+    needs the Hijri month, so `computeDay` calls `hijriDate` (synchronous, deterministic) only
+    for that method.
   - Day: `new PrayerTimes(coordinates, dateComponents, params)` for the phone's local date. The
     library returns `Date` instants; they are shown with the phone's local clock (FR-005, owner
     decision A), so no time-zone table is needed.
@@ -152,7 +157,8 @@ Decisions for [plan.md](./plan.md). Each item: decision, why, what else was cons
   high-precision ephemeris (astronomy-engine), because AlAdhan's Asr is up to 1.4 min off it while
   adhan-js stays within 0.5 min in Egypt and Makkah. Every time is within 1 min, except London's
   Asr, allowed 1.5 min (adhan-js is up to 0.8 min off at 51°N, plus rounding to the minute).
-  Makkah's Isha in Ramadan is skipped until the owner decides on the Umm al-Qura +30 min.
+  Makkah's Isha in Ramadan (15 Feb and 1 Mar 2027) is checked against the reference's 120 min
+  (FR-024).
 - Unit: `computeDay` against reference tables (Cairo, Alexandria, Aswan, Makkah, London; ±1 min,
   SC-001) for the five methods and both madhabs; high-latitude day (Oslo, June) gives every time;
   DST day (London, last Sunday of March); `nextPrayer` incl. after Isha; Friday label; format

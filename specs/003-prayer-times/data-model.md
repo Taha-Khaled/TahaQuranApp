@@ -21,7 +21,7 @@ older record reads as "defaults" for them (research R6).
 | id | Name (S26 / footer) | Short name (Settings row) | Region line (S26) | adhan |
 |---|---|---|---|---|
 | `egyptian` | الهيئة المصرية العامة للمساحة | الهيئة المصرية | مصر · الافتراضي | `Egyptian()` |
-| `ummAlQura` | أم القرى | أم القرى | السعودية | `UmmAlQura()` |
+| `ummAlQura` | أم القرى | أم القرى | السعودية | `UmmAlQura()`; Isha 120 min after Maghrib in Ramadan (FR-024) |
 | `mwl` | رابطة العالم الإسلامي | رابطة العالم الإسلامي | أوروبا وأغلب الدول | `MuslimWorldLeague()` |
 | `karachi` | جامعة العلوم الإسلامية بكراتشي | جامعة كراتشي | باكستان والهند وبنجلاديش | `Karachi()` |
 | `isna` | الجمعية الإسلامية لأمريكا الشمالية | أمريكا الشمالية | أمريكا وكندا | `NorthAmerica()` |
@@ -36,7 +36,7 @@ Madhabs: `jumhur` «الجمهور» (line «الشافعي والمالكي و�
 | `date` | `{ year, month, day }` | phone's local date |
 | `fajr`, `sunrise`, `dhuhr`, `asr`, `maghrib`, `isha` | `Date` | instants; shown in the phone's clock (FR-005) |
 | `isFriday` | boolean | from `date`; Dhuhr label «الجمعة» (FR-004) |
-| `hijri` | `{ year, month, day }` | Umm al-Qura from the phone (R3); added by `usePrayerDay`, not by `computeDay`, so the pure function needs no native module |
+| `hijri` | `{ year, month, day }` | Umm al-Qura from the phone (R3); added by `usePrayerDay`; `computeDay` reads only the month, and only for Umm al-Qura (FR-024) |
 
 Prayer keys: `PrayerKey = 'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha'`; `sunrise` is a row,
 not a prayer. Label of `dhuhr`: «الجمعة» when `isFriday`, else «الظهر».

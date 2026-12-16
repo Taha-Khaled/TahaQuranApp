@@ -59,6 +59,9 @@ dependency on an unfinished task).
 - [X] T024 [US1] Register `PrayerTimesScreen` in `src/navigation/PrayerStack.tsx`; gear → root `Settings`
 - [X] T025 [US1] Make the selected day follow the phone's date: «today» recomputes from `useNow` on a date change and on return to the foreground, in `src/screens/PrayerTimesScreen.tsx` (US1 scenario 7, edge cases)
 
+- [ ] T050 [P] [US1] Tests for FR-024 in `tests/unit/times.test.ts`: Umm al-Qura Isha − Maghrib is 120 min on a Ramadan day (e.g. 15 Feb 2027) and 90 min the day before Ramadan and the day after (7 Feb, 9 Mar 2027); the other four methods are unchanged in Ramadan; Makkah's Ramadan reference days are no longer skipped
+- [ ] T051 [US1] Umm al-Qura Ramadan Isha in `src/prayer/times.ts` (`ishaInterval = 120` when `hijriDate(date).month === 9`; research R1, contracts/prayer-module.md); the S04 screen and Home need no change
+
 **Checkpoint**: US1 works on its own; feature 4 can build on `computeDay`.
 
 ## Phase 4: User Story 2 — next prayer on Home (P1)
@@ -125,7 +128,8 @@ dependency on an unfinished task).
 
 ## Dependencies
 
-- Setup → Foundational → stories. US1 needs only Foundational.
+- Setup → Foundational → stories. US1 needs only Foundational. T050–T051 (FR-024, added after
+  US1 was built) come before US2.
 - US2's «القبلة» shortcut navigates to the route added in T034 (US3); the card itself needs only Foundational.
 - US3 wires its link into S04 (US1). US4 and US5 extend Settings and S04. US6 is independent.
 - Order: US1 → US2 → US3 → US4 → US5 → US6 → Polish.

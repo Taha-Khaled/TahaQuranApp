@@ -25,6 +25,8 @@ this one."
   phone's clock or the place's clock? → A: the phone's clock (FR-005).
 - New copy approved by the owner: «موبايلك مفيهوش بوصلة، استخدم الرقم ده مع أي بوصلة.» (FR-014) and
   «بعد أقل من دقيقة» (FR-010).
+- Q: With the Umm al-Qura method, is Isha in Ramadan 90 or 120 minutes after Maghrib? → A: 120,
+  as in the official Umm al-Qura calendar (FR-024).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -212,6 +214,8 @@ app: the place name and times change.
 
 - No saved location (should not happen after first run): the screens never open without one,
   because first run always ends with a saved location.
+- Umm al-Qura in Ramadan: Isha is 120 minutes after Maghrib on every day whose Hijri date is in
+  Ramadan, and 90 minutes on the other days (FR-024).
 - High latitudes (e.g. north of Europe in summer, where Isha or Fajr may not happen): times still
   show for every prayer, using the high-latitude rule recommended for the place, never an empty or
   invalid time.
@@ -246,6 +250,9 @@ app: the place name and times change.
   phone's clock reads it. "Today" and «الجمعة» follow the phone's date.
 - **FR-006**: For places where the sun does not go low enough for Fajr or Isha, the app MUST still
   give every time, using the high-latitude rule recommended for the place's latitude.
+- **FR-024**: When the method is Umm al-Qura and the Hijri month is Ramadan, Isha is 120 minutes after Maghrib instead of 90, as in the official Umm al-Qura calendar.
+  Ramadan is decided by the Hijri date of that day as the app shows it (FR-009); the other methods
+  are unchanged in Ramadan.
 
 **«المواقيت» screen (S04)**
 

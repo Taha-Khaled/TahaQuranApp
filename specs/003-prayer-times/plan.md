@@ -8,7 +8,8 @@
 
 Prayer times are computed on the phone with the `adhan` library from the saved location, the
 chosen method (default Egyptian) and Asr madhab (default الجمهور), and shown in the phone's clock.
-«المواقيت» (S04) gets the day's six times, a live countdown, day arrows and «الجمعة» on Fridays;
+With Umm al-Qura, Isha in Ramadan is 120 minutes after Maghrib, as in the official calendar
+(FR-024). «المواقيت» (S04) gets the day's six times, a live countdown, day arrows and «الجمعة» on Fridays;
 Home (S01) gets the next-prayer card and the «القبلة» shortcut; the qibla screen (S05) shows the
 angle from true north and a compass driven by a small Kotlin sensor module. Settings gains an
 «المواقيت» section with the location, method (S26) and madhab (S27) bottom lists. The feature 2

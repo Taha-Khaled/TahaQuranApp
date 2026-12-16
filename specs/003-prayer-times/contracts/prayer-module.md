@@ -1,6 +1,7 @@
 # Contract: Prayer and qibla logic (`src/prayer/`, `src/qibla/`)
 
-Pure TypeScript except `hijri.ts` (calls the native calendar). Feature 4 schedules the adhan from
+Pure TypeScript except `hijri.ts` (calls the native calendar), which `computeDay` uses only for
+the Umm al-Qura Ramadan rule (FR-024); the call is synchronous and deterministic. Feature 4 schedules the adhan from
 `computeDay`, so its output is the single source of prayer times.
 
 ```ts
@@ -51,5 +52,7 @@ function smoothHeading(previous: number | null, reading: number, alpha?: number)
 ## Rules
 
 - `computeDay` never returns an invalid `Date` (high-latitude rule, R1).
+- With `ummAlQura`, `computeDay` reads the day's Hijri month through `hijriDate` and puts Isha
+  120 min after Maghrib in Ramadan, 90 min otherwise (FR-024). Other methods never call it.
 - Methods, madhabs and their Arabic names come only from `methods.ts`.
 - Nothing here reads the clock; callers pass `now` (testable).

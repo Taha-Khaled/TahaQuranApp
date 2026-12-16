@@ -28,7 +28,9 @@ Egyptian General Authority of Survey for Egypt, Umm al-Qura for Makkah; referenc
 10. Settings: «المواقيت» section with «الموقع», «طريقة الحساب», «مذهب العصر» and their values.
 11. «مذهب العصر» → «الحنفي»: preview time moves later; back → nothing changed; again «الحنفي» →
     «تم» → S04 shows the later Asr and the footer «العصر: الحنفي».
-12. «طريقة الحساب» → «أم القرى» → «تم»: Fajr/Isha change; footer shows «أم القرى».
+12. «طريقة الحساب» → «أم القرى» → «تم»: Fajr/Isha change; footer shows «أم القرى». With the
+    day arrows go to a day in Ramadan (e.g. 15 Feb 2027): Isha is 2 hours after Maghrib; on a day
+    outside Ramadan it is 1 hour 30 minutes (FR-024).
 13. Restart the app: method and madhab kept.
 14. S04 «تغيير المدينة» → السعودية → «كمّل بالسعودية» → مكة المكرمة → «احفظ»: back on S04 with
     مكة المكرمة; times shown in the phone's clock.
