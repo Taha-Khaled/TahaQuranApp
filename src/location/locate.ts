@@ -9,9 +9,9 @@ export const LOCATE_TIMEOUT_MS = 15000;
 /**
  * The native request with a limit enforced here too: whatever the phone does (a provider that
  * never answers, a lost callback), this settles after LOCATE_TIMEOUT_MS and cancels the native
- * request, so the screen never stays on «بندوّر على موقعك…».
+ * request, so the screen never stays on «بندوّر على موقعك…». Shared with the GPS refresh (refresh.ts).
  */
-function getPositionWithin(timeoutMs: number): Promise<Position> {
+export function getPositionWithin(timeoutMs: number): Promise<Position> {
   return new Promise<Position>((resolve, reject) => {
     let done = false;
     const timer = setTimeout(() => {

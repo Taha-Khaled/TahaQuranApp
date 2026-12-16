@@ -18,7 +18,7 @@ type Props = {
   onBack: () => void;
   /** Opens step 2 for the country. */
   onPickCountry: (countryCode: string) => void;
-  /** «استخدم موقعي الحالي» found and saved a location. */
+  /** «استخدم موقعي الحالي» found and saved a location (first run: leave it; «احفظ»: return). */
   onLocated: () => void;
 };
 

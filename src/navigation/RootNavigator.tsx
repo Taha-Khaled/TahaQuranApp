@@ -1,4 +1,5 @@
 import React from 'react';
+import { StackActions } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
   createNativeStackNavigator,
@@ -16,7 +17,7 @@ import { useTheme } from '../theme/ThemeProvider';
 import { PrayerStack } from './PrayerStack';
 import { TabBar } from './TabBar';
 import { tabs } from './tabs';
-import type { RootStackParamList, TabParamList } from './types';
+import type { PickerMode, RootStackParamList, TabParamList } from './types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<TabParamList>();
@@ -68,6 +69,7 @@ function Tabs({ navigation }: TabsProps) {
               <PrayerStack
                 onOpenSettings={() => navigation.navigate('Settings')}
                 onBackToHome={() => tabNavigation.navigate('Home')}
+                onChangeCity={() => navigation.navigate('PickCountry', { mode: 'save' })}
               />
             )}
           </Tab.Screen>
@@ -85,7 +87,12 @@ type SettingsProps = NativeStackScreenProps<RootStackParamList, 'Settings'>;
 
 /** System back and the «رجوع» arrow both return to where Settings was opened (US2 scenario 4). */
 function Settings({ navigation }: SettingsProps) {
-  return <SettingsScreen onBack={() => navigation.goBack()} />;
+  return (
+    <SettingsScreen
+      onBack={() => navigation.goBack()}
+      onOpenLocation={() => navigation.navigate('PickCountry', { mode: 'save' })}
+    />
+  );
 }
 
 type WelcomeProps = NativeStackScreenProps<RootStackParamList, 'Welcome'>;
@@ -118,14 +125,20 @@ function LocationPermission({ navigation }: LocationPermissionProps) {
 
 type PickCountryProps = NativeStackScreenProps<RootStackParamList, 'PickCountry'>;
 
-/** Step 1 stays mounted under step 2, so back from step 2 keeps its selection (FR-013). */
+/**
+ * Step 1 stays mounted under step 2, so back from step 2 keeps its selection (FR-013). In «احفظ»
+ * mode finishing pops the picker, landing exactly on its opener (research R8).
+ */
 function PickCountry({ navigation, route }: PickCountryProps) {
+  const mode: PickerMode = route.params?.mode ?? 'firstRun';
   return (
     <PickCountryScreen
       reason={route.params?.reason}
       onBack={() => navigation.goBack()}
-      onPickCountry={countryCode => navigation.navigate('PickPlace', { countryCode })}
-      onLocated={() => finishFirstRun(navigation)}
+      onPickCountry={countryCode => navigation.navigate('PickPlace', { countryCode, mode })}
+      onLocated={() =>
+        mode === 'save' ? navigation.dispatch(StackActions.pop(1)) : finishFirstRun(navigation)
+      }
     />
   );
 }
@@ -136,8 +149,13 @@ function PickPlace({ navigation, route }: PickPlaceProps) {
   return (
     <PickPlaceScreen
       countryCode={route.params.countryCode}
+      mode={route.params.mode}
       onBack={() => navigation.goBack()}
-      onDone={() => finishFirstRun(navigation)}
+      onDone={() =>
+        route.params.mode === 'save'
+          ? navigation.dispatch(StackActions.pop(2))
+          : finishFirstRun(navigation)
+      }
     />
   );
 }

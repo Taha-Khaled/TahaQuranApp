@@ -4,7 +4,8 @@
  */
 export type IconElement =
   | { type: 'path'; d: string }
-  | { type: 'circle'; cx: number; cy: number; r: number };
+  | { type: 'circle'; cx: number; cy: number; r: number }
+  | { type: 'rect'; x: number; y: number; width: number; height: number; rx: number };
 
 export const iconPaths = {
   home: [{ type: 'path', d: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z' }],
@@ -64,6 +65,13 @@ export const iconPaths = {
     { type: 'circle', cx: 12, cy: 12, r: 9 },
     { type: 'path', d: 'M8 12.5l2.5 2.5L16 9.5' },
   ],
+  /** «طريقة الحساب» row (S11). */
+  calc: [
+    { type: 'rect', x: 5, y: 3, width: 14, height: 18, rx: 2 },
+    { type: 'path', d: 'M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2' },
+  ],
+  /** «قفل» on the bottom lists (S26, S27). */
+  close: [{ type: 'path', d: 'M6 6l12 12M18 6L6 18' }],
 } satisfies Record<string, IconElement[]>;
 
 export type IconName = keyof typeof iconPaths;

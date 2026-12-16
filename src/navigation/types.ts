@@ -18,12 +18,18 @@ export type TabParamList = {
 /** Why the picker opened instead of using the phone's location (spec FR-007, FR-018). */
 export type PickReason = 'denied' | 'unavailable';
 
+/**
+ * How the picker finishes (research R8): `firstRun` (default) leaves first run; `save` saves and
+ * returns to the screen that opened it («تغيير المدينة», Settings «الموقع»; FR-019).
+ */
+export type PickerMode = 'firstRun' | 'save';
+
 /** contracts/navigation.md (features 1 and 2). First-run routes come before `Tabs`. */
 export type RootStackParamList = {
   Welcome: undefined;
   LocationPermission: undefined;
-  PickCountry: { reason?: PickReason } | undefined;
-  PickPlace: { countryCode: string };
+  PickCountry: { reason?: PickReason; mode?: PickerMode } | undefined;
+  PickPlace: { countryCode: string; mode?: PickerMode };
   Tabs: NavigatorScreenParams<TabParamList>;
   Settings: undefined;
 };

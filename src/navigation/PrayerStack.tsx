@@ -16,13 +16,15 @@ type Props = {
   onOpenSettings: () => void;
   /** Goes to the Home tab (back from a qibla screen opened from Home). */
   onBackToHome: () => void;
+  /** «تغيير المدينة»: the root picker in «احفظ» mode (FR-019). */
+  onChangeCity: () => void;
 };
 
 /**
  * The «المواقيت» tab (contracts/navigation.md): a stack inside the tab, so the tab bar stays
  * visible with «المواقيت» active on every screen of it (research R8).
  */
-export function PrayerStack({ onOpenSettings, onBackToHome }: Props) {
+export function PrayerStack({ onOpenSettings, onBackToHome, onChangeCity }: Props) {
   const { colors } = useTheme();
   return (
     <Stack.Navigator
@@ -32,6 +34,7 @@ export function PrayerStack({ onOpenSettings, onBackToHome }: Props) {
         {({ navigation }) => (
           <PrayerTimesScreen
             onOpenSettings={onOpenSettings}
+            onChangeCity={onChangeCity}
             onOpenQibla={() => navigation.navigate('Qibla')}
           />
         )}

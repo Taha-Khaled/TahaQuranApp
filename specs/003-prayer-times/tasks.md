@@ -93,10 +93,10 @@ dependency on an unfinished task).
 
 **Independent test**: «مذهب العصر» → «الحنفي» → preview later → «تم» → S04 shows the later Asr and «العصر: الحنفي».
 
-- [ ] T035 [P] [US4] Component tests in `tests/components/prayerSettings.test.tsx`: section rows and values, S26 order and lines, draft vs «تم», dismiss keeps the old value, S27 preview changes before «تم», values survive a store reload
-- [ ] T036 [P] [US4] `src/ui/BottomSheetList.tsx` on `Modal` (research R7) and `src/ui/SettingsRow.tsx`
-- [ ] T037 [US4] `src/settings/CalcMethodSheet.tsx` (S26) and `src/settings/AsrMadhabSheet.tsx` (S27, «العصر النهارده» preview) writing `AppSettings.prayerMethod` / `AppSettings.asrMadhab` through `updateSettings` (data-model.md)
-- [ ] T038 [US4] «المواقيت» section in `src/screens/SettingsScreen.tsx` (FR-016); the «الموقع» row shows its value (opening the picker is T042)
+- [X] T035 [P] [US4] Component tests in `tests/components/prayerSettings.test.tsx`: section rows and values, S26 order and lines, draft vs «تم», dismiss keeps the old value, S27 preview changes before «تم», values survive a store reload
+- [X] T036 [P] [US4] `src/ui/BottomSheetList.tsx` on `Modal` (research R7) and `src/ui/SettingsRow.tsx`
+- [X] T037 [US4] `src/settings/CalcMethodSheet.tsx` (S26) and `src/settings/AsrMadhabSheet.tsx` (S27, «العصر النهارده» preview) writing `AppSettings.prayerMethod` / `AppSettings.asrMadhab` through `updateSettings` (data-model.md)
+- [X] T038 [US4] «المواقيت» section in `src/screens/SettingsScreen.tsx` (FR-016); the «الموقع» row shows its value (opening the picker is T042)
 
 ## Phase 7: User Story 5 — change the city (P2)
 
@@ -104,10 +104,10 @@ dependency on an unfinished task).
 
 **Independent test**: S04 «تغيير المدينة» → السعودية → مكة المكرمة → «احفظ» → back on S04 with مكة المكرمة.
 
-- [ ] T039 [P] [US5] Component tests in `tests/components/pickerSave.test.tsx`: step 2 button «احفظ» (disabled until selected), save returns to the opener with the new place (source picker), «استخدم موقعي الحالي» saves with source gps and returns, failure shows the reason line and stays, back from step 1 changes nothing; first-run mode unchanged
-- [ ] T040 [US5] `mode?: 'firstRun' | 'save'` in `src/navigation/types.ts`, `src/firstRun/PickCountryScreen.tsx` and `src/firstRun/PickPlaceScreen.tsx` (button text «احفظ») (FR-019, FR-020)
-- [ ] T041 [US5] Save-mode finishing in `src/navigation/RootNavigator.tsx`: `StackActions.pop(2)` from step 2, `pop(1)` from step 1 (research R8)
-- [ ] T042 [US5] Wire «تغيير المدينة» on S04 and the Settings «الموقع» row to `PickCountry { mode: 'save' }`
+- [X] T039 [P] [US5] Component tests in `tests/components/pickerSave.test.tsx`: step 2 button «احفظ» (disabled until selected), save returns to the opener with the new place (source picker), «استخدم موقعي الحالي» saves with source gps and returns, failure shows the reason line and stays, back from step 1 changes nothing; first-run mode unchanged
+- [X] T040 [US5] `mode?: 'firstRun' | 'save'` in `src/navigation/types.ts`, `src/firstRun/PickCountryScreen.tsx` and `src/firstRun/PickPlaceScreen.tsx` (button text «احفظ») (FR-019, FR-020)
+- [X] T041 [US5] Save-mode finishing in `src/navigation/RootNavigator.tsx`: `StackActions.pop(2)` from step 2, `pop(1)` from step 1 (research R8)
+- [X] T042 [US5] Wire «تغيير المدينة» on S04 and the Settings «الموقع» row to `PickCountry { mode: 'save' }`
 
 ## Phase 8: User Story 6 — times follow me when I travel (P3)
 
@@ -115,16 +115,16 @@ dependency on an unfinished task).
 
 **Independent test**: GPS location saved, mock a position 100 km away, reopen → place and times change.
 
-- [ ] T043 [P] [US6] Unit tests in `tests/unit/refresh.test.ts`: only `SavedLocation.source` `gps`, never requests permission, not granted → nothing, timeout → nothing, moved ≤ 1 km → nothing, > 1 km → saved with nearest place, at most once per 5 minutes
-- [ ] T044 [US6] `refreshGpsLocation()` in `src/location/refresh.ts`, sharing the guarded position call with `src/location/locate.ts` (research R9)
-- [ ] T045 [US6] Call it from `src/App.tsx` on start and on `AppState` → `active`
+- [X] T043 [P] [US6] Unit tests in `tests/unit/refresh.test.ts`: only `SavedLocation.source` `gps`, never requests permission, not granted → nothing, timeout → nothing, moved ≤ 1 km → nothing, > 1 km → saved with nearest place, at most once per 5 minutes
+- [X] T044 [US6] `refreshGpsLocation()` in `src/location/refresh.ts`, sharing the guarded position call with `src/location/locate.ts` (research R9)
+- [X] T045 [US6] Call it from `src/App.tsx` on start and on `AppState` → `active`
 
 ## Phase 9: Polish
 
-- [ ] T046 [P] Check every new screen against the light and dark designs (S01, S04, S05, S26, S27) and the a11y labels (FR-023)
-- [ ] T047 [P] Confirm `docs/privacy-policy.md` still holds (no new data flow; FR-022) and no network code was added
-- [ ] T048 Update `CLAUDE.md` (feature 3 status, `src/prayer/`, `src/qibla/`, `licenses/libraries/`)
-- [ ] T049 Run `npm run typecheck`, `npm run lint`, `npm test`; CI APK built; run [quickstart.md](./quickstart.md) on a phone (owner)
+- [X] T046 [P] Check every new screen against the light and dark designs (S01, S04, S05, S26, S27) and the a11y labels (FR-023)
+- [X] T047 [P] Confirm `docs/privacy-policy.md` still holds (no new data flow; FR-022) and no network code was added
+- [X] T048 Update `CLAUDE.md` (feature 3 status, `src/prayer/`, `src/qibla/`, `licenses/libraries/`)
+- [X] T049 Run `npm run typecheck`, `npm run lint`, `npm test`; CI APK built; run [quickstart.md](./quickstart.md) on a phone (owner)
 
 ## Dependencies
 

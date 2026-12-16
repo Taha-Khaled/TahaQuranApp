@@ -129,7 +129,7 @@ until the Kaaba mark is at the top: «إنت في اتجاه القبلة» show
 
 ### User Story 4 - Choose the calculation method and Asr madhab (Priority: P2)
 
-In Settings, a «المواقيت» section has «الموقع», «طريقة الحساب» and «مذهب العصر», each with its
+In Settings, a «المواقيت» section has «طريقة الحساب», «مذهب العصر» and «الموقع», each with its
 current value. «طريقة الحساب» opens a bottom list (S26) with five methods and their regions, the
 current one selected, and «تم». «مذهب العصر» opens a bottom list (S27) with «الجمهور» and
 «الحنفي», a preview line «العصر النهارده» with today's Asr time for the selected choice, and «تم».
@@ -296,9 +296,10 @@ app: the place name and times change.
 
 **Settings (S11 «المواقيت» section, S26, S27)**
 
-- **FR-016**: Settings MUST gain a «المواقيت» section with three rows: «الموقع» (value «GPS ·
-  <place>» for a GPS location, else «<place>»), «طريقة الحساب» (short name, e.g. «الهيئة
-  المصرية»), «مذهب العصر» («الجمهور» or «الحنفي»). Each row is tappable as a whole.
+- **FR-016**: Settings MUST gain a «المواقيت» section with three rows, in the S11 order:
+  «طريقة الحساب» (short name, e.g. «الهيئة المصرية»), «مذهب العصر» («الجمهور» or «الحنفي»),
+  «الموقع» (value «GPS · <place>» for a GPS location, else «<place>»). Each row is tappable as a
+  whole.
 - **FR-017**: «طريقة الحساب» and «مذهب العصر» MUST open as bottom lists in the S26/S27 style:
   title, explanation line, options with a radio circle, and «تم». The choice is saved only on «تم».
   S27 MUST show «العصر النهارده» with today's Asr for the selected (not yet saved) option.

@@ -1,6 +1,6 @@
 import React from 'react';
-import Svg, { Circle, Path } from 'react-native-svg';
-import { iconPaths, type IconName } from './iconPaths';
+import Svg, { Circle, Path, Rect } from 'react-native-svg';
+import { iconPaths, type IconElement, type IconName } from './iconPaths';
 
 type Props = {
   name: IconName;
@@ -24,11 +24,13 @@ export function Icon({ name, size = 24, color, strokeWidth = 2 }: Props) {
       strokeLinejoin="round"
       accessible={false}
       importantForAccessibility="no-hide-descendants">
-      {iconPaths[name].map((el, i) =>
+      {(iconPaths[name] as readonly IconElement[]).map((el, i) =>
         el.type === 'path' ? (
           <Path key={i} d={el.d} />
-        ) : (
+        ) : el.type === 'circle' ? (
           <Circle key={i} cx={el.cx} cy={el.cy} r={el.r} />
+        ) : (
+          <Rect key={i} x={el.x} y={el.y} width={el.width} height={el.height} rx={el.rx} />
         ),
       )}
     </Svg>
