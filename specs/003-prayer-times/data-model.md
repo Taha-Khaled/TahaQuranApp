@@ -36,7 +36,7 @@ Madhabs: `jumhur` «الجمهور» (line «الشافعي والمالكي و�
 | `date` | `{ year, month, day }` | phone's local date |
 | `fajr`, `sunrise`, `dhuhr`, `asr`, `maghrib`, `isha` | `Date` | instants; shown in the phone's clock (FR-005) |
 | `isFriday` | boolean | from `date`; Dhuhr label «الجمعة» (FR-004) |
-| `hijri` | `{ year, month, day }` | Umm al-Qura from the phone (R3) |
+| `hijri` | `{ year, month, day }` | Umm al-Qura from the phone (R3); added by `usePrayerDay`, not by `computeDay`, so the pure function needs no native module |
 
 Prayer keys: `PrayerKey = 'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha'`; `sunrise` is a row,
 not a prayer. Label of `dhuhr`: «الجمعة» when `isFriday`, else «الظهر».

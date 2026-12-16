@@ -23,7 +23,8 @@ for the compass and Hijri date modules.
 **Primary Dependencies**: new: `adhan` 4.4.6 (MIT, pure JS, named by the constitution; R1).
 Existing: React Navigation, MMKV, react-native-svg, feature 2's location and place modules.
 Kotlin uses Android's `SensorManager`, `GeomagneticField` and `android.icu.util.IslamicCalendar`
-(all in the platform).
+(all in the platform). The app's codegen config widens from `src/location` to `src` so all three
+native specs are generated (research R3).
 
 **Storage**: two new fields in the existing MMKV `settings` record (R6); location as in feature 2.
 

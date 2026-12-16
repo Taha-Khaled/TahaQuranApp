@@ -45,6 +45,10 @@ Decisions for [plan.md](./plan.md). Each item: decision, why, what else was cons
   into Android. ~30 lines of Kotlin (constitution: Kotlin only where JS cannot do the job reliably).
 - **Tests**: Jest mocks the module with Node's full ICU (`Intl.DateTimeFormat('en-u-ca-islamic-umalqura')`),
   checked against known dates (e.g. 9 Dec 2026 = 29 Jumada al-Akhirah 1448, as in S04).
+- **Codegen**: the app has one codegen library. Its `jsSrcsDir` (now `src/location`) widens to `src`
+  so the location, calendar and compass specs are all generated, into one Java package
+  `app.taha.quran.specs` (codegen name `TahaSpec`); the location module imports its base class
+  from there (tasks T003).
 - **Considered**: `Intl` in Hermes (uncertain, see above); a bundled Umm al-Qura table or
   `hijri-converter` packages (a new dependency and table to maintain for something Android has).
 
