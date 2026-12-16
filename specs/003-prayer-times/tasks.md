@@ -115,9 +115,9 @@ dependency on an unfinished task).
 
 **Independent test**: GPS location saved, mock a position 100 km away, reopen → place and times change.
 
-- [ ] T043 [P] [US6] Unit tests in `tests/unit/refresh.test.ts`: only `SavedLocation.source` `gps`, never requests permission, not granted → nothing, timeout → nothing, moved ≤ 1 km → nothing, > 1 km → saved with nearest place, at most once per 5 minutes
-- [ ] T044 [US6] `refreshGpsLocation()` in `src/location/refresh.ts`, sharing the guarded position call with `src/location/locate.ts` (research R9)
-- [ ] T045 [US6] Call it from `src/App.tsx` on start and on `AppState` → `active`
+- [X] T043 [P] [US6] Unit tests in `tests/unit/refresh.test.ts`: only `SavedLocation.source` `gps`, never requests permission, not granted → nothing, timeout → nothing, moved ≤ 1 km → nothing, > 1 km → saved with nearest place, at most once per 5 minutes
+- [X] T044 [US6] `refreshGpsLocation()` in `src/location/refresh.ts`, sharing the guarded position call with `src/location/locate.ts` (research R9)
+- [X] T045 [US6] Call it from `src/App.tsx` on start and on `AppState` → `active`
 
 ## Phase 9: Polish
 
