@@ -20,10 +20,10 @@ owner's review of `data/hisn-groups-report.md`** before anything that reads the 
 
 ## Phase 1: Setup
 
-- [ ] T001 [P] Write `licenses/data/Hisn-al-Muslim.md`: the book (title, author, hisnmuslim.com numbering), the author's condition (free distribution with no deletion, addition or change), and the two MIT sources YousefAsalya/Islamic-Pro-azkar-API (text) and asellam/HisnElMuslim (takhrij) with their full MIT notices and copyright lines; list it in the licenses index if one exists
-- [ ] T002 [P] Add `<uses-permission android:name="android.permission.VIBRATE" />` to `android/app/src/main/AndroidManifest.xml` (research R6)
-- [ ] T003 [P] Clipboard module (research R7, contracts/navigation.md «Native module»): `src/adhkar/NativeTahaClipboard.ts` (codegen spec, `copy(text: string): void`), `android/app/src/main/java/app/taha/quran/clipboard/TahaClipboardModule.kt` (`ClipboardManager.setPrimaryClip(ClipData.newPlainText("طه", text))`) and `TahaClipboardPackage.kt`, registered in `MainApplication.kt`; add the codegen entry like `TahaCalendar`; mock `copy` in `jest.setup.ts`
-- [ ] T004 [P] Add the icons of S09, S35 and S10 from `docs/design/html/` to `src/ui/iconPaths.ts`: heart, heart filled, copy, reset (rotate arrow), check circle (if `check` differs); reuse `beads`, `book`, `gear`, `chevronDown`, `forward`, `check`
+- [X] T001 [P] Write `licenses/data/Hisn-al-Muslim.md`: the book (title, author, hisnmuslim.com numbering), the author's condition (free distribution with no deletion, addition or change), and the two MIT sources YousefAsalya/Islamic-Pro-azkar-API (text) and asellam/HisnElMuslim (takhrij) with their full MIT notices and copyright lines; list it in the licenses index if one exists
+- [X] T002 [P] Add `<uses-permission android:name="android.permission.VIBRATE" />` to `android/app/src/main/AndroidManifest.xml` (research R6)
+- [X] T003 [P] Clipboard module (research R7, contracts/navigation.md «Native module»): `src/adhkar/NativeTahaClipboard.ts` (codegen spec, `copy(text: string): void`), `android/app/src/main/java/app/taha/quran/clipboard/TahaClipboardModule.kt` (`ClipboardManager.setPrimaryClip(ClipData.newPlainText("طه", text))`) and `TahaClipboardPackage.kt`, registered in `MainApplication.kt`; add the codegen entry like `TahaCalendar`; mock `copy` in `jest.setup.ts`
+- [X] T004 [P] Add the icons of S09, S35 and S10 from `docs/design/html/` to `src/ui/iconPaths.ts`: heart, heart filled, copy, reset (rotate arrow), check circle (if `check` differs); reuse `beads`, `book`, `gear`, `chevronDown`, `forward`, `check`
 
 ## Phase 2A: Groups data and review report (STOP after this phase)
 

@@ -1,7 +1,8 @@
 /* Mocks for native modules that do not exist in the Jest environment. */
 
-jest.mock('react-native-safe-area-context', () =>
-  require('react-native-safe-area-context/jest/mock').default,
+jest.mock(
+  'react-native-safe-area-context',
+  () => require('react-native-safe-area-context/jest/mock').default,
 );
 
 jest.mock('react-native-bootsplash', () => ({
@@ -79,9 +80,19 @@ jest.mock('./src/mushaf/TahaMushafViewNativeComponent', () => {
   const React = jest.requireActual('react');
   return {
     __esModule: true,
-    default: (props: object) => React.createElement(ReactNative.View, { testID: 'mushaf-view', ...props }),
+    default: (props: object) =>
+      React.createElement(ReactNative.View, {
+        testID: 'mushaf-view',
+        ...props,
+      }),
   };
 });
+
+// Feature 6: «نسخ» (specs/006-adhkar/contracts/navigation.md «Native module»).
+jest.mock('./src/adhkar/NativeTahaClipboard', () => ({
+  __esModule: true,
+  default: { copy: jest.fn() },
+}));
 
 // Feature 3: the Kotlin Umm al-Qura calendar (contracts/native-calendar.md), played here by
 // Node's full ICU, which has the same islamic-umalqura calendar.
@@ -96,8 +107,11 @@ jest.mock('./src/prayer/NativeTahaCalendar', () => {
     __esModule: true,
     default: {
       hijriDate: jest.fn((year: number, month: number, day: number) => {
-        const parts = format.formatToParts(new Date(Date.UTC(year, month - 1, day, 12)));
-        const get = (type: string) => Number(parts.find(p => p.type === type)?.value);
+        const parts = format.formatToParts(
+          new Date(Date.UTC(year, month - 1, day, 12)),
+        );
+        const get = (type: string) =>
+          Number(parts.find(p => p.type === type)?.value);
         return { year: get('year'), month: get('month'), day: get('day') };
       }),
     },
@@ -149,7 +163,9 @@ jest.mock('./src/adhan/NativeTahaAdhan', () => {
     default: {
       setPlan: jest.fn(),
       ensureDailyRefresh: jest.fn(),
-      getPlanInfo: jest.fn().mockReturnValue({ count: 0, exact: true, nextAt: 0 }),
+      getPlanInfo: jest
+        .fn()
+        .mockReturnValue({ count: 0, exact: true, nextAt: 0 }),
       getSetupState: jest.fn().mockReturnValue({
         notifications: true,
         exactAlarms: true,

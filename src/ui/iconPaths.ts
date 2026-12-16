@@ -5,7 +5,15 @@
 export type IconElement =
   | { type: 'path'; d: string; fill?: boolean }
   | { type: 'circle'; cx: number; cy: number; r: number }
-  | { type: 'rect'; x: number; y: number; width: number; height: number; rx: number; fill?: boolean };
+  | {
+      type: 'rect';
+      x: number;
+      y: number;
+      width: number;
+      height: number;
+      rx: number;
+      fill?: boolean;
+    };
 
 export const iconPaths = {
   home: [{ type: 'path', d: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z' }],
@@ -91,7 +99,9 @@ export const iconPaths = {
   /** Voice preview (S24), filled. */
   play: [{ type: 'path', d: 'M8 5v14l11-7z', fill: true }],
   /** A playing preview, filled. */
-  stop: [{ type: 'rect', x: 7, y: 7, width: 10, height: 10, rx: 1.5, fill: true }],
+  stop: [
+    { type: 'rect', x: 7, y: 7, width: 10, height: 10, rx: 1.5, fill: true },
+  ],
   /** S03 surah name: opens the index (feature 5; from docs/design/html/S03QuranPage.html). */
   chevronDown: [{ type: 'path', d: 'M6 9l6 6 6-6' }],
   /** S03 header bookmark button while the page has no bookmark (feature 5). */
@@ -100,6 +110,35 @@ export const iconPaths = {
   bookmarkFilled: [
     { type: 'path', d: 'M6 4h12v16l-6-4-6 4z', fill: true },
     { type: 'path', d: 'M6 4h12v16l-6-4-6 4z' },
+  ],
+  // Feature 6 (S09, S35): favorite, copy and reset on a dhikr card.
+  heart: [
+    {
+      type: 'path',
+      d: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+    },
+  ],
+  heartFilled: [
+    {
+      type: 'path',
+      d: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+      fill: true,
+    },
+    {
+      type: 'path',
+      d: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+    },
+  ],
+  copy: [
+    { type: 'rect', x: 8, y: 8, width: 12, height: 12, rx: 2 },
+    {
+      type: 'path',
+      d: 'M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2',
+    },
+  ],
+  reset: [
+    { type: 'path', d: 'M4 12a8 8 0 1 0 2.5-5.8' },
+    { type: 'path', d: 'M4 4v5h5' },
   ],
 } satisfies Record<string, IconElement[]>;
 
