@@ -1,5 +1,8 @@
 import { AppState } from 'react-native';
-import { getSavedLocation, subscribe as subscribeLocation } from '../location/store';
+import {
+  getSavedLocation,
+  subscribe as subscribeLocation,
+} from '../location/store';
 import type { SavedLocation } from '../location/location';
 import type { AppSettings } from '../settings/settings';
 import { getSettings, subscribe as subscribeSettings } from '../settings/store';
@@ -19,7 +22,12 @@ export function replanNow(now: Date = new Date()): void {
 /** The settings that change the plan; appearance alone does not. */
 function planKey(location: SavedLocation | null, s: AppSettings): string {
   return JSON.stringify([
-    location && [location.latitude, location.longitude, location.placeName, location.countryCode],
+    location && [
+      location.latitude,
+      location.longitude,
+      location.placeName,
+      location.countryCode,
+    ],
     s.prayerMethod,
     s.asrMadhab,
     s.adhanBells,

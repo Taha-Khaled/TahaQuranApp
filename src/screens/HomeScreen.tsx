@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { AdhanBannerSlot } from '../adhan/AdhanBanner';
 import { useSavedLocation } from '../location/store';
 import { formatGregorian, formatHijri } from '../prayer/format';
 import { addDays, localDateOf } from '../prayer/times';
@@ -18,14 +19,21 @@ type Props = {
   onOpenPrayerTimes: () => void;
   /** The «القبلة» shortcut opens the qibla screen. */
   onOpenQibla: () => void;
+  /** The adhan setup banner opens S12 (FR-030). */
+  onOpenBattery?: () => void;
 };
 
 /**
- * Home (S01, FR-010, FR-011) in Release 1: greeting, dates, place, the prayer card and the «القبلة»
- * shortcut. The battery warning, «كمّل القراءة», hadith of the day, the other shortcuts and the
+ * Home (S01, FR-010, FR-011) in Release 1: greeting, dates, place, the adhan banner (feature 4),
+ * the prayer card and the «القبلة» shortcut. «كمّل القراءة», hadith of the day, the other shortcuts and the
  * mini player come with their own features and releases.
  */
-export function HomeScreen({ onOpenSettings, onOpenPrayerTimes, onOpenQibla }: Props) {
+export function HomeScreen({
+  onOpenSettings,
+  onOpenPrayerTimes,
+  onOpenQibla,
+  onOpenBattery,
+}: Props) {
   const { colors } = useTheme();
   // Minute precision is enough here (research R2).
   const now = useNow(15000);
@@ -41,8 +49,13 @@ export function HomeScreen({ onOpenSettings, onOpenPrayerTimes, onOpenQibla }: P
         titleSize={24}
         layout="home"
         end={
-          <RoundButton icon="gear" accessibilityLabel="الإعدادات" onPress={onOpenSettings} />
-        }>
+          <RoundButton
+            icon="gear"
+            accessibilityLabel="الإعدادات"
+            onPress={onOpenSettings}
+          />
+        }
+      >
         {today ? (
           <AppText size={13} color={colors.muted}>
             {`${formatGregorian(today.date)} · ${formatHijri(today.hijri)}`}
@@ -58,15 +71,27 @@ export function HomeScreen({ onOpenSettings, onOpenPrayerTimes, onOpenQibla }: P
         ) : null}
       </ScreenHeader>
       <ScrollView contentContainerStyle={styles.content}>
+        <AdhanBannerSlot screen="home" onOpenBattery={onOpenBattery} />
         {today && tomorrow ? (
-          <PrayerCard now={now} today={today} tomorrow={tomorrow} onPress={onOpenPrayerTimes} />
+          <PrayerCard
+            now={now}
+            today={today}
+            tomorrow={tomorrow}
+            onPress={onOpenPrayerTimes}
+          />
         ) : null}
         <View style={styles.shortcuts}>
           <Pressable
             accessibilityRole="button"
             onPress={onOpenQibla}
-            style={[styles.shortcut, { backgroundColor: colors.card, borderColor: colors.border }]}>
-            <View style={[styles.shortcutIcon, { backgroundColor: colors.tint }]}>
+            style={[
+              styles.shortcut,
+              { backgroundColor: colors.card, borderColor: colors.border },
+            ]}
+          >
+            <View
+              style={[styles.shortcutIcon, { backgroundColor: colors.tint }]}
+            >
               <Icon name="kaaba" size={20} color={colors.primary} />
             </View>
             <AppText size={13} weight={600}>
@@ -86,7 +111,12 @@ const styles = StyleSheet.create({
   content: { paddingBottom: 24 },
   place: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   // Three equal columns as in S01; only «القبلة» is in Release 1, so the other two stay empty.
-  shortcuts: { marginTop: 12, marginHorizontal: 20, flexDirection: 'row', gap: 10 },
+  shortcuts: {
+    marginTop: 12,
+    marginHorizontal: 20,
+    flexDirection: 'row',
+    gap: 10,
+  },
   shortcut: {
     flex: 1,
     minHeight: 48,

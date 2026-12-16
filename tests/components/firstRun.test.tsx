@@ -25,7 +25,7 @@ beforeEach(() => {
 const freshInstall = () => jest.spyOn(store, 'getSavedLocation').mockReturnValue(null);
 
 describe('first run', () => {
-  test('fresh install: welcome → location → allow → Home, location saved', async () => {
+  test('fresh install: welcome → location → allow → adhan setup → Home, location saved', async () => {
     freshInstall();
     const save = jest.spyOn(store, 'saveLocation');
     jest
@@ -44,6 +44,8 @@ describe('first run', () => {
     expect(await screen.findByText('محتاجين نعرف مدينتك')).toBeOnTheScreen();
 
     await fireEvent.press(screen.getByRole('button', { name: 'اسمح بالموقع' }));
+    expect(await screen.findByText('خلّي الأذان يوصلك في وقته')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'خلصت' }));
     expect(await screen.findByText('السلام عليكم')).toBeOnTheScreen();
 
     expect(save).toHaveBeenCalledTimes(1);
@@ -80,6 +82,8 @@ describe('first run', () => {
     expect(request).toHaveBeenCalledTimes(1);
 
     await act(async () => resolvePosition({ latitude: 30.05, longitude: 31.24, accuracy: 10 }));
+    expect(await screen.findByText('خلّي الأذان يوصلك في وقته')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'خلصت' }));
     expect(await screen.findByText('السلام عليكم')).toBeOnTheScreen();
   });
 

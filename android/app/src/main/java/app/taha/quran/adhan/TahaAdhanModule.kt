@@ -19,6 +19,9 @@ class TahaAdhanModule(reactContext: ReactApplicationContext) :
     OpenRequests.listener = { target ->
       emitOnOpenRequest(Arguments.createMap().apply { putString("target", target) })
     }
+    AdhanPreview.endedListener = { voice ->
+      emitOnPreviewEnded(Arguments.createMap().apply { putString("voice", voice) })
+    }
     AdhanService.endedListener = { id ->
       emitOnAdhanEnded(Arguments.createMap().apply { putString("id", id) })
     }
@@ -27,6 +30,8 @@ class TahaAdhanModule(reactContext: ReactApplicationContext) :
   override fun invalidate() {
     OpenRequests.listener = null
     AdhanService.endedListener = null
+    AdhanPreview.endedListener = null
+    AdhanPreview.stop()
     super.invalidate()
   }
 
@@ -70,9 +75,13 @@ class TahaAdhanModule(reactContext: ReactApplicationContext) :
     SetupSteps.open(reactApplicationContext, reactApplicationContext.currentActivity, step)
   }
 
-  override fun playPreview(voice: String) = Unit
+  override fun playPreview(voice: String) {
+    AdhanPreview.play(reactApplicationContext, voice)
+  }
 
-  override fun stopPreview() = Unit
+  override fun stopPreview() {
+    AdhanPreview.stop()
+  }
 
   /** «جرّب الأذان دلوقتي» (research R12): the alarm's fire path, now. */
   override fun testAdhan(entryJson: String) {

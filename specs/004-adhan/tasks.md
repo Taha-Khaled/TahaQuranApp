@@ -87,15 +87,15 @@ dependency on an unfinished task). Kotlin paths are under
 
 **Independent test**: quickstart steps 1–4.
 
-- [ ] T035 [P] [US2] Component tests `tests/components/adhanSetup.test.tsx`: S22 texts and four rows; each button calls `openSetupStep` (notifications: `PermissionsAndroid.request` first on API 33+); granted rows show «تم»; state re-read on focus; «اسمع» toggles `playPreview`/`stopPreview` with the chosen voice; «غيّر» navigates to `AdhanVoice`; «خلصت» and «بعدين، فكّرني من الرئيسية» reset to `Tabs`; three dots, third active
-- [ ] T036 [P] [US2] Component tests `tests/components/battery.test.tsx`: S12 header, intro, the three steps with «تم» or «افتح الإعدادات», step 4 only when `autostartAvailable`, «جرّب الأذان دلوقتي» calls `testAdhan` with `buildTestEntry`'s entry
-- [ ] T037 [P] [US2] Component tests in `tests/components/adhanBanners.test.tsx` (Home part): S01 banner with `setupBannerLine(missing)` opens `Battery`; hidden when complete or when a higher banner applies (FR-028, FR-030)
-- [ ] T046 [US2] `playPreview`/`stopPreview`/`onPreviewEnded` in `adhan/TahaAdhanModule.kt` (second `MediaPlayer`, `USAGE_MEDIA`; `tone` plays the default notification sound) (research R4; moved here from US4 for S22 «اسمع», analysis D1)
-- [ ] T038 [US2] `src/adhan/AdhanSetupScreen.tsx` per S22 (FR-027), using `useSetupState`, `PrimaryButton`, text button, `ProgressDots`; `FIRST_RUN_STEPS = 3` in `src/firstRun/FirstRunLayout.tsx` (S20/S21 show three dots)
-- [ ] T039 [US2] `src/adhan/BatteryScreen.tsx` per S12 (FR-029) with «جرّب الأذان دلوقتي»
-- [ ] T040 [US2] `src/adhan/AdhanBanner.tsx`: S01-style setup banner and S31-style banner component (title, line, button, icon), light and dark
-- [ ] T041 [US2] Navigation: `AdhanSetup`, `Battery`, `AdhanVoice` routes in `src/navigation/types.ts` and `src/navigation/RootNavigator.tsx`; location found / picker `firstRun` → `AdhanSetup`; S22 finish → reset `Tabs` (contracts/navigation.md); update the feature 2/3 navigation tests that expected a reset to `Tabs` after location
-- [ ] T042 [US2] Home banner in `src/screens/HomeScreen.tsx` via `adhanBanner(state, 'home')` (setup case here; the other two banners render through the same slot in US7)
+- [X] T035 [P] [US2] Component tests `tests/components/adhanSetup.test.tsx`: S22 texts and four rows; each button calls `openSetupStep` (notifications: `PermissionsAndroid.request` first on API 33+); granted rows show «تم»; state re-read on focus; «اسمع» toggles `playPreview`/`stopPreview` with the chosen voice; «غيّر» navigates to `AdhanVoice`; «خلصت» and «بعدين، فكّرني من الرئيسية» reset to `Tabs`; three dots, third active
+- [X] T036 [P] [US2] Component tests `tests/components/battery.test.tsx`: S12 header, intro, the three steps with «تم» or «افتح الإعدادات», step 4 only when `autostartAvailable`, «جرّب الأذان دلوقتي» calls `testAdhan` with `buildTestEntry`'s entry
+- [X] T037 [P] [US2] Component tests in `tests/components/adhanBanners.test.tsx` (Home part): S01 banner with `setupBannerLine(missing)` opens `Battery`; hidden when complete or when a higher banner applies (FR-028, FR-030)
+- [X] T046 [US2] `playPreview`/`stopPreview`/`onPreviewEnded` in `adhan/TahaAdhanModule.kt` (second `MediaPlayer`, `USAGE_MEDIA`; `tone` plays the default notification sound) (research R4; moved here from US4 for S22 «اسمع», analysis D1)
+- [X] T038 [US2] `src/adhan/AdhanSetupScreen.tsx` per S22 (FR-027), using `useSetupState`, `PrimaryButton`, text button, `ProgressDots`; `FIRST_RUN_STEPS = 3` in `src/firstRun/FirstRunLayout.tsx` (S20/S21 show three dots)
+- [X] T039 [US2] `src/adhan/BatteryScreen.tsx` per S12 (FR-029) with «جرّب الأذان دلوقتي»
+- [X] T040 [US2] `src/adhan/AdhanBanner.tsx`: S01-style setup banner and S31-style banner component (title, line, button, icon), light and dark
+- [X] T041 [US2] Navigation: `AdhanSetup`, `Battery`, `AdhanVoice` routes in `src/navigation/types.ts` and `src/navigation/RootNavigator.tsx`; location found / picker `firstRun` → `AdhanSetup`; S22 finish → reset `Tabs` (contracts/navigation.md); update the feature 2/3 navigation tests that expected a reset to `Tabs` after location
+- [X] T042 [US2] Home banner in `src/screens/HomeScreen.tsx` via `adhanBanner(state, 'home')` (setup case here; the other two banners render through the same slot in US7)
 
 ## Phase 6: User Story 3 — adhan or silent per prayer (P1)
 

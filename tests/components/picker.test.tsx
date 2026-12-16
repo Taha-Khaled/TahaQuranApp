@@ -40,7 +40,7 @@ describe('picker', () => {
     expect(eg).toBe(sa + 1);
   });
 
-  test('مصر → 27 governorates; back keeps مصر; الشرقية → Home, saved from the picker', async () => {
+  test('مصر → 27 governorates; back keeps مصر; الشرقية → adhan setup → Home, saved from the picker', async () => {
     setRegion('ar_EG');
     const save = jest.spyOn(store, 'saveLocation');
     await openPicker();
@@ -60,6 +60,8 @@ describe('picker', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'الشرقية' }));
     await fireEvent.press(screen.getByRole('button', { name: 'كمّل بالشرقية' }));
 
+    expect(await screen.findByText('خلّي الأذان يوصلك في وقته')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'خلصت' }));
     expect(await screen.findByText('السلام عليكم')).toBeOnTheScreen();
     expect(save).toHaveBeenCalledTimes(1);
     const saved = save.mock.results[0]?.value;
