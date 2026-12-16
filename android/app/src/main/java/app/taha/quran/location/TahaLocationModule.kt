@@ -16,12 +16,15 @@ import androidx.core.location.LocationManagerCompat
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
-import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * One position for first run (contracts/native-location.md, research R1). Uses Android's own
  * LocationManager, so no Google Play services. Never asks for permission (JS does), never keeps
  * listening after the promise settles, never runs in the background.
+ *
+ * Every request settles exactly once: with a position, UNAVAILABLE (no provider gave one) or
+ * TIMEOUT (here after timeoutMs, or when JS calls cancelCurrentPosition from its own timer).
+ * All state is touched on the main thread only.
  */
 class TahaLocationModule(reactContext: ReactApplicationContext) :
   NativeTahaLocationSpec(reactContext) {
@@ -31,62 +34,97 @@ class TahaLocationModule(reactContext: ReactApplicationContext) :
 
   private val mainHandler = Handler(Looper.getMainLooper())
 
+  /** The request in progress, if any. Main thread only. */
+  private var current: Request? = null
+
+  private inner class Request(val promise: Promise) {
+    var settled = false
+    var signal: CancellationSignal? = null
+    val timeout = Runnable { finish { promise.reject(TIMEOUT, "No position in time") } }
+
+    fun finish(action: () -> Unit) {
+      if (settled) return
+      settled = true
+      mainHandler.removeCallbacks(timeout)
+      signal?.cancel()
+      signal = null
+      if (current === this) current = null
+      action()
+    }
+  }
+
   override fun isLocationEnabled(): Boolean {
     val lm = locationManager ?: return false
     return LocationManagerCompat.isLocationEnabled(lm)
   }
 
   override fun getCurrentPosition(timeoutMs: Double, promise: Promise) {
-    val lm = locationManager
-    if (lm == null || !LocationManagerCompat.isLocationEnabled(lm)) {
-      promise.reject(UNAVAILABLE, "Location is off")
-      return
-    }
-    val providers = usableProviders(lm)
-    if (providers.isEmpty()) {
-      promise.reject(UNAVAILABLE, "No usable location provider")
-      return
-    }
+    mainHandler.post { start(timeoutMs.toLong(), promise) }
+  }
 
-    // A recent fix is good enough for prayer times and answers at once.
-    recentFix(lm, providers)?.let {
-      promise.resolve(toMap(it))
-      return
+  override fun cancelCurrentPosition() {
+    mainHandler.post {
+      current?.let { request -> request.finish { request.promise.reject(TIMEOUT, "Cancelled") } }
     }
+  }
 
-    val settled = AtomicBoolean(false)
-    val cancel = CancellationSignal()
-    val timeout = Runnable {
-      if (settled.compareAndSet(false, true)) {
-        cancel.cancel()
-        promise.reject(TIMEOUT, "No position within ${timeoutMs.toLong()} ms")
-      }
-    }
-    mainHandler.postDelayed(timeout, timeoutMs.toLong())
+  private fun start(timeoutMs: Long, promise: Promise) {
+    // A new request replaces an old one; the old one must still settle.
+    current?.let { old -> old.finish { old.promise.reject(TIMEOUT, "Replaced") } }
 
+    val request = Request(promise)
+    current = request
     try {
-      requestOnce(lm, providers.first(), cancel) { location ->
-        if (settled.compareAndSet(false, true)) {
-          mainHandler.removeCallbacks(timeout)
-          if (location != null) {
-            promise.resolve(toMap(location))
-          } else {
-            promise.reject(UNAVAILABLE, "No position from ${providers.first()}")
-          }
+      val lm = locationManager
+      if (lm == null || !LocationManagerCompat.isLocationEnabled(lm)) {
+        request.finish { promise.reject(UNAVAILABLE, "Location is off") }
+        return
+      }
+      val providers = usableProviders(lm)
+      if (providers.isEmpty()) {
+        request.finish { promise.reject(UNAVAILABLE, "No usable location provider") }
+        return
+      }
+      // A recent fix is good enough for prayer times and answers at once.
+      recentFix(lm)?.let { fix ->
+        request.finish { promise.resolve(toMap(fix)) }
+        return
+      }
+      mainHandler.postDelayed(request.timeout, timeoutMs)
+      tryProvider(lm, providers, 0, request)
+    } catch (e: Exception) {
+      request.finish { promise.reject(UNAVAILABLE, e.message ?: "Location failed", e) }
+    }
+  }
+
+  /** Asks each provider in turn; a provider that gives no fix hands over to the next one. */
+  @SuppressLint("MissingPermission") // checked in usableProviders
+  private fun tryProvider(lm: LocationManager, providers: List<String>, index: Int, request: Request) {
+    if (request.settled) return
+    if (index >= providers.size) {
+      request.finish { request.promise.reject(UNAVAILABLE, "No provider gave a position") }
+      return
+    }
+    val signal = CancellationSignal()
+    request.signal = signal
+    try {
+      LocationManagerCompat.getCurrentLocation(
+        lm,
+        providers[index],
+        signal,
+        ContextCompat.getMainExecutor(reactApplicationContext),
+      ) { location ->
+        if (request.settled) return@getCurrentLocation
+        if (location != null) {
+          request.finish { request.promise.resolve(toMap(location)) }
+        } else {
+          tryProvider(lm, providers, index + 1, request)
         }
       }
     } catch (e: SecurityException) {
-      if (settled.compareAndSet(false, true)) {
-        mainHandler.removeCallbacks(timeout)
-        cancel.cancel()
-        promise.reject(UNAVAILABLE, "No location permission", e)
-      }
+      tryProvider(lm, providers, index + 1, request)
     } catch (e: IllegalArgumentException) {
-      if (settled.compareAndSet(false, true)) {
-        mainHandler.removeCallbacks(timeout)
-        cancel.cancel()
-        promise.reject(UNAVAILABLE, "Provider not available", e)
-      }
+      tryProvider(lm, providers, index + 1, request)
     }
   }
 
@@ -94,11 +132,17 @@ class TahaLocationModule(reactContext: ReactApplicationContext) :
     ContextCompat.checkSelfPermission(reactApplicationContext, permission) ==
       PackageManager.PERMISSION_GRANTED
 
-  /** Order: fused (Android 12+), network, then gps (only with the fine permission). */
+  private fun hasAnyPermission() =
+    hasPermission(Manifest.permission.ACCESS_FINE_LOCATION) ||
+      hasPermission(Manifest.permission.ACCESS_COARSE_LOCATION)
+
+  /**
+   * Order: fused (Android 12+, works with approximate location), network, then gps. GPS needs the
+   * precise permission, so with approximate location only it is never used.
+   */
   private fun usableProviders(lm: LocationManager): List<String> {
+    if (!hasAnyPermission()) return emptyList()
     val fine = hasPermission(Manifest.permission.ACCESS_FINE_LOCATION)
-    val coarse = hasPermission(Manifest.permission.ACCESS_COARSE_LOCATION)
-    if (!fine && !coarse) return emptyList()
 
     val all = lm.allProviders
     fun enabled(p: String) = all.contains(p) && safeIsEnabled(lm, p)
@@ -123,34 +167,21 @@ class TahaLocationModule(reactContext: ReactApplicationContext) :
       false
     }
 
-  @SuppressLint("MissingPermission") // checked in usableProviders
-  private fun recentFix(lm: LocationManager, providers: List<String>): Location? {
+  /** The newest last-known fix younger than 10 minutes from any provider, passive included. */
+  @SuppressLint("MissingPermission") // checked by hasAnyPermission
+  private fun recentFix(lm: LocationManager): Location? {
+    if (!hasAnyPermission()) return null
     val now = SystemClock.elapsedRealtimeNanos()
-    return providers
+    return lm.allProviders
       .mapNotNull {
         try {
           lm.getLastKnownLocation(it)
-        } catch (e: SecurityException) {
+        } catch (e: Exception) {
           null
         }
       }
       .filter { now - it.elapsedRealtimeNanos < MAX_FIX_AGE_NANOS }
       .maxByOrNull { it.elapsedRealtimeNanos }
-  }
-
-  @SuppressLint("MissingPermission") // checked in usableProviders
-  private fun requestOnce(
-    lm: LocationManager,
-    provider: String,
-    cancel: CancellationSignal,
-    onResult: (Location?) -> Unit,
-  ) {
-    LocationManagerCompat.getCurrentLocation(
-      lm,
-      provider,
-      cancel,
-      ContextCompat.getMainExecutor(reactApplicationContext),
-    ) { location -> onResult(location) }
   }
 
   private fun toMap(location: Location) =
@@ -161,6 +192,7 @@ class TahaLocationModule(reactContext: ReactApplicationContext) :
     }
 
   override fun invalidate() {
+    current?.let { request -> request.finish { request.promise.reject(TIMEOUT, "Module closed") } }
     mainHandler.removeCallbacksAndMessages(null)
     super.invalidate()
   }

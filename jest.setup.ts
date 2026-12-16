@@ -50,5 +50,6 @@ jest.mock('./src/location/NativeTahaLocation', () => ({
   default: {
     isLocationEnabled: jest.fn().mockReturnValue(true),
     getCurrentPosition: jest.fn(),
+    cancelCurrentPosition: jest.fn(),
   },
 }));

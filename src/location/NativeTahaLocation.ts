@@ -12,6 +12,8 @@ export interface Spec extends TurboModule {
   isLocationEnabled(): boolean;
   /** Rejects with code 'UNAVAILABLE' or 'TIMEOUT'. */
   getCurrentPosition(timeoutMs: number): Promise<Position>;
+  /** Stops the request in progress (its promise rejects with 'TIMEOUT'). Safe when none. */
+  cancelCurrentPosition(): void;
 }
 
 export default TurboModuleRegistry.getEnforcing<Spec>('TahaLocation');
