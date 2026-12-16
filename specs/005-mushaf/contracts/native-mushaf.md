@@ -5,8 +5,9 @@ other native modules).
 
 ## View: `TahaMushafView` (Fabric component, `codegenNativeComponent`)
 
-A right-to-left pager of mushaf pages (research R6). Fills its box; the reading area is the view's
-size minus its own padding.
+A right-to-left pager of mushaf pages (research R6). Fills its box (the S03 page card); each page
+draws inside fixed insets (18dp top and sides, 56dp bottom holding the page number), so the reading
+area is the view's size minus those insets.
 
 ### Props
 
@@ -15,7 +16,7 @@ size minus its own padding.
 | `fontSize` | Int32 (dp) | 18–44, even. Changing it re-paginates (R5) |
 | `target` | `{ ayah: Int32, request: Int32 }` | global ayah index 0–6235. A new `request` jumps (no animation) to the page where `ayah` **starts** (not a later page where it continues), research R5 |
 | `textColor` | Color | mushaf text (light `#241A0D`, dark warm light from the theme) |
-| `titleFill`, `titleBorder`, `titleText` | Color | surah title box (S03 / S03Dark) |
+| `titleFill`, `titleBorder`, `titleText` | Color | surah title box (S03 / S03Dark); `titleText` also colors each ayah-end mark and number, as in S03 (a color span: the text is unchanged) |
 | `pageNumberColor` | Color | number at the bottom of each page |
 
 The view ignores the system font scale (sizes are dp, not sp).

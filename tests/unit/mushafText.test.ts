@@ -22,6 +22,7 @@ interface Surah {
 interface Asset {
   source: { zip: string; zipSha256: string; docxSha256: string; fontSha256: string };
   textSha256: string;
+  names: string[];
   surahs: Surah[];
 }
 
@@ -47,6 +48,13 @@ describe('android/app/src/main/assets/mushaf/hafs-v30.json', () => {
   test('has a basmala for every surah except Al-Fatiha (1) and At-Tawbah (9)', () => {
     const without = asset.surahs.map((s, i) => (s.basmala === null ? i + 1 : 0)).filter(Boolean);
     expect(without).toEqual([1, 9]);
+  });
+
+  test('carries the display names of meta.json (not part of the text)', () => {
+    const meta = JSON.parse(
+      fs.readFileSync(path.join(ROOT, 'src/mushaf/data/meta.json'), 'utf8'),
+    ) as { surahs: { name: string }[] };
+    expect(asset.names).toEqual(meta.surahs.map(s => s.name));
   });
 
   test('every title starts with «سُورَةُ»', () => {

@@ -12,6 +12,10 @@ const val BLOCK_BODY: Byte = 0
 const val BLOCK_TITLE: Byte = 1
 const val BLOCK_BASMALA: Byte = 2
 
+/** [Blocks.offset] of a title and of a basmala (a body line holds its character offset, ≥ 0). */
+const OFFSET_TITLE = -1
+const OFFSET_BASMALA = -2
+
 /** Global ayah count; [Pages.nextFirstAyah] of the last page. */
 const val TOTAL_AYAHS = 6236
 
@@ -19,18 +23,26 @@ const val TOTAL_AYAHS = 6236
  * Everything to stack, in reading order: per surah a title block, a basmala block (not for 1 and 9)
  * and the body's lines. For a body line, [ayah] is the global index of the ayah that holds its first
  * character and [inside] is true when that character is not the ayah's first. For a title or basmala,
- * [ayah] is the surah's first ayah and [inside] is false.
+ * [ayah] is the surah's first ayah and [inside] is false. [offset] is a body line's first character in
+ * its surah body, or [OFFSET_TITLE] / [OFFSET_BASMALA].
  */
 class Blocks(
   val kind: ByteArray,
   val height: IntArray,
   val ayah: IntArray,
   val inside: BooleanArray,
+  val offset: IntArray = IntArray(kind.size) {
+    when (kind[it]) {
+      BLOCK_TITLE -> OFFSET_TITLE
+      BLOCK_BASMALA -> OFFSET_BASMALA
+      else -> 0
+    }
+  },
 ) {
   val size: Int get() = kind.size
 
   init {
-    require(height.size == size && ayah.size == size && inside.size == size)
+    require(height.size == size && ayah.size == size && inside.size == size && offset.size == size)
   }
 }
 
@@ -42,12 +54,20 @@ class Pages(
   val firstAyah: IntArray,
   /** True when the page's first line continues [firstAyah] from the page before. */
   val startsInsideAyah: BooleanArray,
+  /**
+   * [Blocks.offset] of every block (title, basmala or a body line's first character), so a page is
+   * drawn from its own text only (research R6).
+   */
+  val blockOffset: IntArray,
 ) {
   val count: Int get() = startLine.size
 
   init {
     require(firstAyah.size == count && startsInsideAyah.size == count)
   }
+
+  /** One past the last block of page [p]. */
+  fun endLine(p: Int): Int = if (p + 1 < count) startLine[p + 1] else blockOffset.size
 
   /**
    * The page (0-based) where ayah [x] starts, never a later page where it continues (FR-013,
@@ -110,14 +130,14 @@ fun packPages(blocks: Blocks, pageHeight: Int): Pages {
   val inside = BooleanArray(pages) {
     blocks.kind[startLine[it]] == BLOCK_BODY && blocks.inside[startLine[it]]
   }
-  return Pages(startLine, firstAyah, inside)
+  return Pages(startLine, firstAyah, inside, blocks.offset.copyOf())
 }
 
 /**
  * Bump when anything that changes the pages changes (metrics, breaking, packing), so old cache files
  * are not reused.
  */
-const val PAGINATION_VERSION = 1
+const val PAGINATION_VERSION = 2
 
 /** Cache key (data-model.md «Native pagination cache»): every input that changes the pages. */
 fun pageCacheKey(

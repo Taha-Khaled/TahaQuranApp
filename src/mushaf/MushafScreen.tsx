@@ -1,11 +1,160 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { toArabicDigits } from '../lib/digits';
 import type { QuranStackParamList } from '../navigation/types';
-import { PlaceholderScreen } from '../screens/PlaceholderScreen';
+import { useTheme } from '../theme/ThemeProvider';
+import { AppText } from '../ui/AppText';
+import { Icon } from '../ui/Icon';
+import { RoundButton } from '../ui/ScreenHeader';
+import { fromGlobal, juzOf, surahName, toGlobal } from './meta';
+import { useMushaf } from './store';
+import TahaMushafView, {
+  type LayoutStateEvent,
+  type PageChangeEvent,
+} from './TahaMushafViewNativeComponent';
 
 type Props = NativeStackScreenProps<QuranStackParamList, 'Mushaf'>;
 
-/** S03 reader (built in US1). */
-export function MushafScreen(_props: Props) {
-  return <PlaceholderScreen title="المصحف" />;
+type PageState = {
+  page: number;
+  pageCount: number;
+  firstAyah: number;
+  nextFirstAyah: number;
+};
+
+/** «الجزء ١٥ · صفحة ١٢ من ٨٤٠ · اضغط على الاسم للتنقل» (FR-009); no page part before the first page. */
+export function headerLine(firstAyah: number, page: PageState | null): string {
+  const juz = `الجزء ${toArabicDigits(juzOf(firstAyah))}`;
+  const pages = page
+    ? ` · صفحة ${toArabicDigits(page.page)} من ${toArabicDigits(
+        page.pageCount,
+      )}`
+    : '';
+  return `${juz}${pages} · اضغط على الاسم للتنقل`;
 }
+
+/**
+ * S03 (FR-007–FR-011): the native pager fills the page card; the header follows the page's first
+ * ayah. Release 1 has no speaker button, no «قراءة | استماع» and no mini player (FR-026).
+ */
+export function MushafScreen({ navigation, route }: Props) {
+  const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
+  const { size } = useMushaf();
+  const routeAyah = toGlobal(route.params.ayah);
+
+  // A new request jumps; the same screen gets new params when an index row is tapped again.
+  const request = useRef(0);
+  const [target, setTarget] = useState(() => ({
+    ayah: routeAyah,
+    request: ++request.current,
+  }));
+  useEffect(() => {
+    setTarget(old =>
+      old.ayah === routeAyah
+        ? old
+        : { ayah: routeAyah, request: ++request.current },
+    );
+  }, [routeAyah]);
+
+  const [page, setPage] = useState<PageState | null>(null);
+  const [layingOut, setLayingOut] = useState(true);
+  const firstAyah = page?.firstAyah ?? target.ayah;
+  const surah = fromGlobal(firstAyah).surah;
+
+  const onPageChange = (e: { nativeEvent: PageChangeEvent }) => {
+    const { page: p, pageCount, firstAyah: f, nextFirstAyah } = e.nativeEvent;
+    setPage({ page: p, pageCount, firstAyah: f, nextFirstAyah });
+  };
+  const onLayoutState = (e: { nativeEvent: LayoutStateEvent }) => {
+    setLayingOut(e.nativeEvent.state !== 'ready');
+  };
+
+  return (
+    <View style={[styles.screen, { backgroundColor: colors.bg }]}>
+      <View style={[styles.header, { paddingTop: insets.top + 24 }]}>
+        <RoundButton
+          icon="back"
+          accessibilityLabel="رجوع"
+          onPress={() => navigation.goBack()}
+        />
+        <View style={styles.titleBlock}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${surahName(surah)}، افتح الفهرس`}
+            // push, not navigate: back from the index returns to this same reader (FR-010).
+            onPress={() => navigation.push('QuranIndex')}
+            style={styles.name}
+          >
+            <AppText size={22} weight={700}>
+              {surahName(surah)}
+            </AppText>
+            <Icon name="chevronDown" size={18} color={colors.primary} />
+          </Pressable>
+          <AppText size={13} color={colors.muted}>
+            {headerLine(firstAyah, page)}
+          </AppText>
+        </View>
+      </View>
+      <View
+        style={[
+          styles.card,
+          { backgroundColor: colors.card, borderColor: colors.border },
+        ]}
+      >
+        <TahaMushafView
+          style={styles.pages}
+          fontSize={size}
+          target={target}
+          textColor={colors.ink}
+          titleFill={colors.tint}
+          titleBorder={colors.gold}
+          titleText={colors.primary}
+          pageNumberColor={colors.muted}
+          onPageChange={onPageChange}
+          onLayoutState={onLayoutState}
+        />
+        {layingOut ? (
+          <View
+            testID="mushaf-laying-out"
+            accessibilityLabel="بيجهّز الصفحات"
+            style={[styles.progress, { backgroundColor: colors.gold }]}
+          />
+        ) : null}
+      </View>
+      <View style={styles.bottomGap} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1 },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: 20,
+    paddingBottom: 12,
+  },
+  titleBlock: { flex: 1, minWidth: 0 },
+  name: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    minHeight: 44,
+    alignSelf: 'flex-start',
+  },
+  card: {
+    flex: 1,
+    marginTop: 12,
+    marginHorizontal: 20,
+    borderWidth: 1,
+    borderRadius: 18,
+    overflow: 'hidden',
+  },
+  pages: { flex: 1 },
+  progress: { position: 'absolute', top: 0, left: 0, right: 0, height: 2 },
+  bottomGap: { height: 12 },
+});

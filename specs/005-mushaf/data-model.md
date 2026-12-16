@@ -47,8 +47,9 @@ Derived in code: global index ↔ `{surah, ayah}`; juz of an ayah (binary search
 
 ## Native pagination cache (not user data)
 
-File `files/mushaf/pages-<key>.bin` with `pageStartLine[]`, `pageFirstAyah[]` (int arrays) and
-`pageStartsInsideAyah[]` (one flag per page, research R5). Key =
+File `files/mushaf/pages-<key>.bin` with `pageStartLine[]`, `pageFirstAyah[]` (int arrays),
+`pageStartsInsideAyah[]` (one flag per page, research R5) and `blockOffset[]` (per title, basmala
+or body line: the line's first character in its surah, so a page lays out only its own text, R6). Key =
 hash of (size px, width px, height px, line height px, font SHA, `textSha256`). Last 4 kept. Safe to
 delete; rebuilt on demand.
 

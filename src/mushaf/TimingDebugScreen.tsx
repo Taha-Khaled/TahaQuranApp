@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
-import { type LayoutChangeEvent, ScrollView, StyleSheet, View } from 'react-native';
+import {
+  type LayoutChangeEvent,
+  ScrollView,
+  StyleSheet,
+  View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { toArabicDigits } from '../lib/digits';
 import { useTheme } from '../theme/ThemeProvider';
@@ -59,10 +64,17 @@ export function TimingDebugScreen() {
   };
 
   const pass = (r: TimingRow) =>
-    r.coldMs <= (r.size === 44 ? 1000 : 700) && r.cachedMs <= 50 && r.lookupUs <= 1000;
+    r.coldMs <= (r.size === 44 ? 1000 : 700) &&
+    r.cachedMs <= 50 &&
+    r.lookupUs <= 1000;
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.bg, paddingTop: insets.top }]}>
+    <View
+      style={[
+        styles.screen,
+        { backgroundColor: colors.bg, paddingTop: insets.top },
+      ]}
+    >
       <View style={[styles.header, { height: S03.header }]}>
         <AppText size={22} weight={700}>
           قياس سرعة تقسيم الصفحات
@@ -90,7 +102,9 @@ export function TimingDebugScreen() {
           <ScrollView>
             <AppText size={13} color={colors.muted}>
               {box
-                ? `مساحة القراءة: ${toArabicDigits(box.width)} × ${toArabicDigits(box.height)}`
+                ? `مساحة القراءة: ${toArabicDigits(
+                    box.width,
+                  )} × ${toArabicDigits(box.height)}`
                 : 'بيقيس المساحة…'}
             </AppText>
             {error ? (
@@ -99,14 +113,25 @@ export function TimingDebugScreen() {
               </AppText>
             ) : null}
             {rows?.map(r => (
-              <View key={r.size} style={[styles.row, { borderColor: colors.border }]}>
+              <View
+                key={r.size}
+                style={[styles.row, { borderColor: colors.border }]}
+              >
                 <AppText size={16} weight={700}>
                   {`حجم ${toArabicDigits(r.size)} ${pass(r) ? '✓' : '✗'}`}
                 </AppText>
                 <AppText size={14}>{`أول مرة: ${fmt(r.coldMs)} م.ث`}</AppText>
-                <AppText size={14}>{`من الكاش: ${fmt(r.cachedMs, 1)} م.ث`}</AppText>
-                <AppText size={14}>{`عدد الصفحات: ${toArabicDigits(r.pageCount)}`}</AppText>
-                <AppText size={14}>{`البحث عن صفحة آية: ${fmt(r.lookupUs, 2)} ميكروثانية`}</AppText>
+                <AppText size={14}>{`من الكاش: ${fmt(
+                  r.cachedMs,
+                  1,
+                )} م.ث`}</AppText>
+                <AppText size={14}>{`عدد الصفحات: ${toArabicDigits(
+                  r.pageCount,
+                )}`}</AppText>
+                <AppText size={14}>{`البحث عن صفحة آية: ${fmt(
+                  r.lookupUs,
+                  2,
+                )} ميكروثانية`}</AppText>
               </View>
             ))}
             {rows?.[0] ? (
@@ -125,7 +150,12 @@ export function TimingDebugScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  header: { paddingHorizontal: 20, paddingTop: 24, paddingBottom: 12, justifyContent: 'center' },
+  header: {
+    paddingHorizontal: 20,
+    paddingTop: 24,
+    paddingBottom: 12,
+    justifyContent: 'center',
+  },
   sizeBar: { marginHorizontal: 20, justifyContent: 'center' },
   card: {
     flex: 1,

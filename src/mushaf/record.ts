@@ -15,7 +15,11 @@ export const MIN_SIZE = 18;
 export const MAX_SIZE = 44;
 export const SIZE_STEP = 2;
 
-export const DEFAULT_RECORD: MushafRecord = { size: DEFAULT_SIZE, position: null, bookmarks: [] };
+export const DEFAULT_RECORD: MushafRecord = {
+  size: DEFAULT_SIZE,
+  position: null,
+  bookmarks: [],
+};
 
 /** A stored size, or 26 when it is not an even number from 18 to 44 (FR-012). */
 export function validSize(value: unknown): number {
@@ -35,7 +39,10 @@ export function clampSize(value: number): number {
   return Math.min(MAX_SIZE, Math.max(MIN_SIZE, even));
 }
 
-const pickRef = (ref: AyahRef): AyahRef => ({ surah: ref.surah, ayah: ref.ayah });
+const pickRef = (ref: AyahRef): AyahRef => ({
+  surah: ref.surah,
+  ayah: ref.ayah,
+});
 
 /** Reads the stored JSON; anything unreadable falls back to the defaults, bad refs are dropped. */
 export function parseRecord(raw: string | undefined): MushafRecord {

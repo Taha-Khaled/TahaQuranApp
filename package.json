@@ -53,7 +53,7 @@
   },
   "codegenConfig": {
     "name": "TahaSpec",
-    "type": "modules",
+    "type": "all",
     "jsSrcsDir": "src",
     "android": {
       "javaPackageName": "app.taha.quran.specs"

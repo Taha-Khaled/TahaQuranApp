@@ -111,7 +111,7 @@ android/app/src/main/
     ├── PagePacking.kt             # pure: packing, pageOfAyahStart, nextFirstAyah, cache key (JUnit)
     ├── PageCache.kt               # file read/write, LRU 4
     ├── MushafEngine.kt            # one per process: text + paginator + cache, work thread
-    ├── MushafPageView.kt          # draws one page
+    ├── MushafPageView.kt          # PageRenderer (draws one page from its own text) + the page view
     ├── TahaMushafView(Manager).kt # ViewPager2 pager, props/events
     ├── TahaMushafModule.kt        # warm (+ temporary debugTiming for quickstart §0)
     └── TahaMushafPackage.kt       # registers the module and the view
@@ -120,13 +120,15 @@ src/
 ├── mushaf/
 │   ├── data/meta.json             # generated
 │   ├── meta.ts                    # surahs, juz, hizb, index maths, juzOf
+│   ├── record.ts                  # the stored record: parse, size rules
 │   ├── store.ts                   # MMKV `mushaf`
 │   ├── pages.ts                   # bookmarksOnPage(firstAyah, nextFirstAyah)
-│   ├── TimingDebugScreen.tsx      # temporary, quickstart §0; removed before the UI work
+│   ├── TimingDebugScreen.tsx      # temporary, quickstart §0 (hidden route); removed in T047
 │   ├── age.ts                     # «النهارده» … «من N شهور»
 │   ├── NativeTahaMushaf.ts        # TurboModule spec
 │   ├── TahaMushafViewNativeComponent.ts  # Fabric view spec
 │   ├── QuranIndexScreen.tsx       # S02 tabs: SurahList, JuzList, BookmarkList (S40)
+│   ├── IndexRows.tsx              # S02 row and number diamond
 │   ├── MushafScreen.tsx           # S03 header, size controls, native view
 │   └── ContinueCard.tsx           # S02 + Home
 ├── navigation/QuranStack.tsx      # new; types.ts, RootNavigator

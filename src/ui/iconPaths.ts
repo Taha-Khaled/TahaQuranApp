@@ -92,6 +92,8 @@ export const iconPaths = {
   play: [{ type: 'path', d: 'M8 5v14l11-7z', fill: true }],
   /** A playing preview, filled. */
   stop: [{ type: 'rect', x: 7, y: 7, width: 10, height: 10, rx: 1.5, fill: true }],
+  /** S03 surah name: opens the index (feature 5; from docs/design/html/S03QuranPage.html). */
+  chevronDown: [{ type: 'path', d: 'M6 9l6 6 6-6' }],
   /** S03 header bookmark button while the page has no bookmark (feature 5). */
   bookmark: [{ type: 'path', d: 'M6 4h12v16l-6-4-6 4z' }],
   /** S03 header button while the page has a bookmark, and the S40 rows; filled. */

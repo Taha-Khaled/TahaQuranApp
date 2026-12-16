@@ -208,6 +208,9 @@ async function main() {
       fontSha256: HAFS.fontSha256,
     },
     textSha256,
+    // Display names (with the owner's overrides) for the pages' screen-reader text; not part of
+    // the text and not in textSha256.
+    names: surahs.map((s, i) => nameOf(i)),
     surahs: assetSurahs,
   };
   fs.mkdirSync(path.dirname(OUT_ASSET), { recursive: true });

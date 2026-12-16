@@ -87,11 +87,17 @@ export function toggleBookmarkOnPage(
 ): 'added' | 'removed' {
   const onPage = bookmarksOnPage(current.bookmarks, firstAyah, nextFirstAyah);
   if (onPage.length > 0) {
-    write({ ...current, bookmarks: current.bookmarks.filter(b => !onPage.includes(b)) });
+    write({
+      ...current,
+      bookmarks: current.bookmarks.filter(b => !onPage.includes(b)),
+    });
     return 'removed';
   }
   const ref = fromGlobal(firstAyah);
-  write({ ...current, bookmarks: [{ ...ref, addedAt: now }, ...current.bookmarks] });
+  write({
+    ...current,
+    bookmarks: [{ ...ref, addedAt: now }, ...current.bookmarks],
+  });
   return 'added';
 }
 
@@ -99,7 +105,8 @@ export function toggleBookmarkOnPage(
 export function removeBookmark(ref: AyahRef): void {
   const g = toGlobal(ref);
   const bookmarks = current.bookmarks.filter(b => toGlobal(b) !== g);
-  if (bookmarks.length !== current.bookmarks.length) write({ ...current, bookmarks });
+  if (bookmarks.length !== current.bookmarks.length)
+    write({ ...current, bookmarks });
 }
 
 /** Tests: read the stored record again, as a new launch would. */

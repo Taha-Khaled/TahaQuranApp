@@ -73,13 +73,15 @@ class Paginator(private val text: MushafText) {
       .sortedBy { it.first }
       .map { it.second.get() }
     val total = perSurah.sumOf { it.size }
-    val blocks = Blocks(ByteArray(total), IntArray(total), IntArray(total), BooleanArray(total))
+    val blocks =
+      Blocks(ByteArray(total), IntArray(total), IntArray(total), BooleanArray(total), IntArray(total))
     var at = 0
     for (part in perSurah) {
       System.arraycopy(part.kind, 0, blocks.kind, at, part.size)
       System.arraycopy(part.height, 0, blocks.height, at, part.size)
       System.arraycopy(part.ayah, 0, blocks.ayah, at, part.size)
       System.arraycopy(part.inside, 0, blocks.inside, at, part.size)
+      System.arraycopy(part.offset, 0, blocks.offset, at, part.size)
       at += part.size
     }
     return packPages(blocks, spec.heightPx)
@@ -91,15 +93,18 @@ class Paginator(private val text: MushafText) {
     val body = bodyLayout(surah.body, paint, spec)
     val lines = body.lineCount
     val head = if (surah.basmala == null) 1 else 2
-    val out = Blocks(ByteArray(head + lines), IntArray(head + lines), IntArray(head + lines), BooleanArray(head + lines))
+    val n = head + lines
+    val out = Blocks(ByteArray(n), IntArray(n), IntArray(n), BooleanArray(n), IntArray(n))
 
     out.kind[0] = BLOCK_TITLE
-    out.height[0] = titleHeight(surah.title, spec)
+    out.height[0] = titleBlock(text, surah.title, spec).blockHeight
     out.ayah[0] = surah.firstAyah
+    out.offset[0] = OFFSET_TITLE
     if (surah.basmala != null) {
       out.kind[1] = BLOCK_BASMALA
       out.height[1] = centeredLayout(surah.basmala, paint, spec).lineCount * spec.lineHeightPx
       out.ayah[1] = surah.firstAyah
+      out.offset[1] = OFFSET_BASMALA
     }
     var k = 0 // ayah within the surah that holds the current line's first character
     for (line in 0 until lines) {
@@ -110,26 +115,32 @@ class Paginator(private val text: MushafText) {
       out.height[b] = spec.lineHeightPx
       out.ayah[b] = surah.firstAyah + k
       out.inside[b] = start != surah.ayahStarts[k]
+      out.offset[b] = start
     }
     return out
   }
 
-  private fun titleHeight(title: String, spec: PageSpec): Int {
-    val inset = (MushafMetrics.TITLE_PADDING_DP + MushafMetrics.TITLE_BORDER_DP) * spec.density
-    val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-      typeface = text.typeface
-      textSize = MushafMetrics.TITLE_TEXT_DP * spec.density
-    }
-    val width = (spec.widthPx - 2 * inset).roundToInt().coerceAtLeast(1)
-    val layout = StaticLayout.Builder.obtain(title, 0, title.length, paint, width)
-      .setAlignment(Layout.Alignment.ALIGN_CENTER)
-      .setTextDirection(TextDirectionHeuristics.RTL)
-      .setIncludePad(false)
-      .build()
-    return (layout.height + 2 * inset + MushafMetrics.TITLE_GAP_DP * spec.density).roundToInt()
-  }
+  /** A surah title box: its text layout, the box height and the block height (box + gap). */
+  class TitleBlock(val layout: StaticLayout, val inset: Float, val boxHeight: Float, val blockHeight: Int)
 
   companion object {
+    /** The same title layout for pagination and drawing (MushafPageView). */
+    fun titleBlock(text: MushafText, title: String, spec: PageSpec): TitleBlock {
+      val inset = (MushafMetrics.TITLE_PADDING_DP + MushafMetrics.TITLE_BORDER_DP) * spec.density
+      val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+        typeface = text.typeface
+        textSize = MushafMetrics.TITLE_TEXT_DP * spec.density
+      }
+      val width = (spec.widthPx - 2 * inset).roundToInt().coerceAtLeast(1)
+      val layout = StaticLayout.Builder.obtain(title, 0, title.length, paint, width)
+        .setAlignment(Layout.Alignment.ALIGN_CENTER)
+        .setTextDirection(TextDirectionHeuristics.RTL)
+        .setIncludePad(false)
+        .build()
+      val box = layout.height + 2 * inset
+      return TitleBlock(layout, inset, box, (box + MushafMetrics.TITLE_GAP_DP * spec.density).roundToInt())
+    }
+
     /** Fixed pool, cores − 1 and at least 2 (research R5). */
     val pool: ExecutorService by lazy {
       val threads = maxOf(2, Runtime.getRuntime().availableProcessors() - 1)
@@ -146,7 +157,7 @@ class Paginator(private val text: MushafText) {
       }
 
     /** Extra spacing that makes every line exactly [PageSpec.lineHeightPx] tall. */
-    private fun spacingAdd(paint: TextPaint, spec: PageSpec): Float {
+    fun spacingAdd(paint: TextPaint, spec: PageSpec): Float {
       val fm = paint.fontMetricsInt
       return (spec.lineHeightPx - (fm.descent - fm.ascent)).toFloat()
     }

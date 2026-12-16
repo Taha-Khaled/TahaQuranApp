@@ -88,5 +88,7 @@ export function typeLabel(type: SurahMeta['type']): string {
 /** «سورة الكهف · آية ٧٥» and, with the juz, «… · الجزء ١٥». */
 export function placeLabel(ref: AyahRef, withJuz = false): string {
   const base = `${surahName(ref.surah)} · آية ${toArabicDigits(ref.ayah)}`;
-  return withJuz ? `${base} · الجزء ${toArabicDigits(juzOf(toGlobal(ref)))}` : base;
+  return withJuz
+    ? `${base} · الجزء ${toArabicDigits(juzOf(toGlobal(ref)))}`
+    : base;
 }

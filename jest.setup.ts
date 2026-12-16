@@ -72,6 +72,17 @@ jest.mock('./src/mushaf/NativeTahaMushaf', () => ({
   },
 }));
 
+// Feature 5: the native mushaf pager, a plain View carrying its props; tests fire onPageChange and
+// onLayoutState on it (testID 'mushaf-view').
+jest.mock('./src/mushaf/TahaMushafViewNativeComponent', () => {
+  const ReactNative = jest.requireActual('react-native');
+  const React = jest.requireActual('react');
+  return {
+    __esModule: true,
+    default: (props: object) => React.createElement(ReactNative.View, { testID: 'mushaf-view', ...props }),
+  };
+});
+
 // Feature 3: the Kotlin Umm al-Qura calendar (contracts/native-calendar.md), played here by
 // Node's full ICU, which has the same islamic-umalqura calendar.
 jest.mock('./src/prayer/NativeTahaCalendar', () => {

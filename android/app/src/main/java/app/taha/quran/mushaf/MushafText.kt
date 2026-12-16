@@ -14,6 +14,8 @@ import java.io.InputStreamReader
  */
 class MushafText private constructor(
   val surahs: List<Surah>,
+  /** Display names («الكهف»), for the pages' screen-reader text only. */
+  val names: List<String>,
   /** SHA-256 of the serialized surahs, as written by the build (part of the cache key). */
   val textSha256: String,
   val typeface: Typeface,
@@ -32,6 +34,17 @@ class MushafText private constructor(
     val ayahCount: Int get() = ayahStarts.size
   }
 
+  /** Index (0–113) of the surah that holds a global ayah index. */
+  fun surahOf(ayah: Int): Int {
+    var lo = 0
+    var hi = surahs.size - 1
+    while (lo < hi) {
+      val mid = (lo + hi + 1) ushr 1
+      if (surahs[mid].firstAyah <= ayah) lo = mid else hi = mid - 1
+    }
+    return lo
+  }
+
   companion object {
     const val ASSET = "mushaf/hafs-v30.json"
 
@@ -47,6 +60,7 @@ class MushafText private constructor(
       val typeface = ResourcesCompat.getFont(context, R.font.kfgqpc_hafs_v30)
         ?: error("KFGQPC Hafs font missing")
       var textSha = ""
+      val names = ArrayList<String>(114)
       val surahs = ArrayList<Surah>(114)
       JsonReader(InputStreamReader(context.assets.open(ASSET), Charsets.UTF_8).buffered(1 shl 16))
         .use { r ->
@@ -54,6 +68,11 @@ class MushafText private constructor(
           while (r.hasNext()) {
             when (r.nextName()) {
               "textSha256" -> textSha = r.nextString()
+              "names" -> {
+                r.beginArray()
+                while (r.hasNext()) names += r.nextString()
+                r.endArray()
+              }
               "surahs" -> {
                 r.beginArray()
                 var global = 0
@@ -69,10 +88,10 @@ class MushafText private constructor(
           }
           r.endObject()
         }
-      check(surahs.size == 114 && surahs.sumOf { it.ayahCount } == TOTAL_AYAHS) {
+      check(names.size == 114 && surahs.size == 114 && surahs.sumOf { it.ayahCount } == TOTAL_AYAHS) {
         "Unexpected mushaf text"
       }
-      return MushafText(surahs, textSha, typeface)
+      return MushafText(surahs, names, textSha, typeface)
     }
 
     private fun readSurah(r: JsonReader, firstAyah: Int): Surah {
