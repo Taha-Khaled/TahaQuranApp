@@ -7,6 +7,7 @@
 | `groups[]` | array of 16 | S34 order |
 | `groups[].name` | string | the design's name, e.g. «الأولاد والمرض» |
 | `groups[].chapters` | number[] | chapter numbers in book order; length = the design's count |
+| `uncertain` | number[] | chapters whose group is a best guess; marked ⚠️ in the report, not shipped |
 | `chips[]` | array of 6 | `{ label, chapter }`: «الصباح والمساء» 27, «النوم» 28, «بعد الصلاة» 25, «الاستخارة» 26, «الكرب» 35, «السفر» 96 |
 
 Build checks: every chapter 1–132 in exactly one group; counts 11, 4, 13, 5, 9, 4, 7, 7, 7, 9, 9,
