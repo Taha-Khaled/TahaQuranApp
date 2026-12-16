@@ -140,9 +140,9 @@ describe('adhkar.json against its sources', () => {
     expect(app.general[0]!.count).toBe(100); // 91 «سُبْحَانَ اللَّهِ وَبِحَمْدِهِ»
   });
 
-  test('groups: 16 in the design order and counts, every chapter once', () => {
+  test('groups: 16 in the design order, counts from the placement, every chapter once', () => {
     expect(app.groups.map(g => g.chapters.length)).toEqual([
-      11, 4, 13, 5, 9, 4, 7, 7, 7, 9, 9, 16, 11, 7, 9, 4,
+      11, 4, 13, 5, 9, 7, 7, 7, 7, 9, 9, 11, 11, 7, 10, 5,
     ]);
     const all = app.groups.flatMap(g => g.chapters).sort((a, b) => a - b);
     expect(all).toEqual(range(1, 132));

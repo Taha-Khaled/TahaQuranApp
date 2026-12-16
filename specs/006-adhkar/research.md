@@ -15,9 +15,10 @@
 ## R2. The 16 groups
 
 - **Decision**: `data/hisn-groups.json` lists the 16 groups in the S34 order with the design's names
-  and the chapter numbers of each (counts 11, 4, 13, 5, 9, 4, 7, 7, 7, 9, 9, 16, 11, 7, 9, 4), and the
+  and the chapter numbers of each, placed by subject (counts follow the placement: 11, 4, 13, 5, 9, 7, 7, 7,
+  7, 9, 9, 11, 11, 7, 10, 5 after the owner's review), and the
   six chips (27, 28, 25, 26, 35, 96). The build fails unless every chapter 1–132 is in exactly one
-  group and each group's count matches the design. The report shows each group with its chapters'
+  group and no group is empty. The report shows each group with its chapters'
   numbers, names and dhikr counts. **Stop** after this for the owner's review; no screen reads the
   groups before then.
 - **Rationale**: the data has no groups; the design gives names and counts only, and the groups are

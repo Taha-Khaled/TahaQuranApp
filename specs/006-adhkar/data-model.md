@@ -6,20 +6,20 @@
 |---|---|---|
 | `groups[]` | array of 16 | S34 order |
 | `groups[].name` | string | the design's name, e.g. «الأولاد والمرض» |
-| `groups[].chapters` | number[] | chapter numbers in book order; length = the design's count |
-| `uncertain` | number[] | chapters whose group is a best guess; marked ⚠️ in the report, not shipped |
+| `groups[].chapters` | number[] | chapter numbers in book order, placed by subject; the shown count is the length |
 | `chips[]` | array of 6 | `{ label, chapter }`: «الصباح والمساء» 27, «النوم» 28, «بعد الصلاة» 25, «الاستخارة» 26, «الكرب» 35, «السفر» 96 |
 
-Build checks: every chapter 1–132 in exactly one group; counts 11, 4, 13, 5, 9, 4, 7, 7, 7, 9, 9,
-16, 11, 7, 9, 4.
+Build checks: every chapter 1–132 in exactly one group; no empty group; the 16 names in the S34
+order. Counts follow the placement (after the owner's review: 11, 4, 13, 5, 9, 7, 7, 7, 7, 9, 9, 11,
+11, 7, 10, 5), not the design.
 
 ## Hand-written input: `data/sebha.json`
 
 | Field | Type | Rules |
 |---|---|---|
-| `free[]` | array of 4 | `{ text, from: 69 }`: «سُبْحَانَ اللَّهِ», «وَالْحَمْدُ لِلَّهِ», «وَاللَّهُ أَكْبَرُ», «لاَ إِلَهَ إِلاَّ اللَّهُ» |
-| `sequences["69"]` | object | `title` «تسبيح بعد الصلاة», `line` «٣٣ × ٣ وبعدها مرة», `steps[]` `{ text, target }`: «سُبْحَانَ اللَّهِ» 33, «وَالْحَمْدُ لِلَّهِ» 33, «وَاللَّهُ أَكْبَرُ» 33, «لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ» 1 |
-| `sequences["106"]` | object | `title` «تسبيح قبل النوم», `line` «٣٣ و٣٣ و٣٤», steps «سُبْحَانَ اللَّهِ» 33, «وَالْحَمْدُ لِلَّهِ» 33, «وَاللَّهُ أَكْبَرُ» 34 |
+| `free[]` | array of 4 | `{ text, from: 69 }`: «سُبْحَانَ اللَّهِ», «الْحَمْدُ لِلَّهِ», «اللَّهُ أَكْبَرُ», «لاَ إِلَهَ إِلاَّ اللَّهُ» |
+| `sequences["69"]` | object | `title` «تسبيح بعد الصلاة», `line` «٣٣ × ٣ وبعدها مرة», `steps[]` `{ text, target }`: «سُبْحَانَ اللَّهِ» 33, «الْحَمْدُ لِلَّهِ» 33, «اللَّهُ أَكْبَرُ» 33, «لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ» 1 |
+| `sequences["106"]` | object | `title` «تسبيح قبل النوم», `line` «٣٣ و٣٣ و٣٤», steps «سُبْحَانَ اللَّهِ» 33, «الْحَمْدُ لِلَّهِ» 33, «اللَّهُ أَكْبَرُ» 34 |
 
 Build check: every `text` is an exact substring of `adhkar[from-1].text` (`from` = 69 for `free[]`, the
 sequence's own number for its steps); any mismatch fails the build.

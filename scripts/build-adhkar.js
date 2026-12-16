@@ -27,23 +27,25 @@ const reminders = JSON.parse(read('data/azkar_notifications.json'));
 const groupsFile = JSON.parse(read('data/hisn-groups.json'));
 const sebhaFile = JSON.parse(read('data/sebha.json'));
 
+// The design's names in the S34 order. Counts follow the placement in data/hisn-groups.json
+// (the owner's review of 2A), not the design.
 const DESIGN_GROUPS = [
-  ['الاستيقاظ واللباس والبيت', 11],
-  ['المسجد والأذان', 4],
-  ['الصلاة والوتر', 13],
-  ['الصباح والمساء والنوم', 5],
-  ['الهم والكرب والخوف', 9],
-  ['الوسوسة والشيطان والذنب', 4],
-  ['الأولاد والمرض', 7],
-  ['الجنازة والقبور', 7],
-  ['المطر والريح والهلال', 7],
-  ['الطعام والصيام', 9],
-  ['الزواج والعطاس والمجالس', 9],
-  ['الدعاء للناس', 16],
-  ['السفر', 11],
-  ['الحج والعمرة', 7],
-  ['أحوال متفرقة', 9],
-  ['الذكر والاستغفار', 4],
+  'الاستيقاظ واللباس والبيت',
+  'المسجد والأذان',
+  'الصلاة والوتر',
+  'الصباح والمساء والنوم',
+  'الهم والكرب والخوف',
+  'الوسوسة والشيطان والذنب',
+  'الأولاد والمرض',
+  'الجنازة والقبور',
+  'المطر والريح والهلال',
+  'الطعام والصيام',
+  'الزواج والعطاس والمجالس',
+  'الدعاء للناس',
+  'السفر',
+  'الحج والعمرة',
+  'أحوال متفرقة',
+  'الذكر والاستغفار',
 ];
 const DESIGN_CHIPS = [
   ['الصباح والمساء', 27],
@@ -99,20 +101,11 @@ const dhikr = n => adhkar[n - 1];
 const groups = groupsFile.groups;
 check(
   '١٦ مجموعة بأسماء التصميم وترتيبه',
-  groups.length === 16 &&
-    groups.every((g, i) => g.name === DESIGN_GROUPS[i][0]),
+  groups.length === 16 && groups.every((g, i) => g.name === DESIGN_GROUPS[i]),
 );
 check(
-  'عدد أبواب كل مجموعة زي التصميم',
-  groups.every((g, i) => g.chapters.length === DESIGN_GROUPS[i][1]),
-  groups
-    .map(
-      (g, i) =>
-        `${g.name} ${g.chapters.length}/${
-          DESIGN_GROUPS[i] && DESIGN_GROUPS[i][1]
-        }`,
-    )
-    .join(', '),
+  'مفيش مجموعة فاضية (عدد الأبواب بييجي من التوزيع، مش من التصميم)',
+  groups.every(g => g.chapters.length > 0),
 );
 const seen = new Map();
 for (const g of groups)
@@ -140,7 +133,6 @@ check(
         c.label === DESIGN_CHIPS[i][0] && c.chapter === DESIGN_CHIPS[i][1],
     ),
 );
-const uncertain = groupsFile.uncertain || [];
 
 // ---- Lists (research R3, data-model.md) ----
 const chapterList = n => byChapter.get(n).slice();
@@ -263,13 +255,9 @@ L.push(
 L.push('');
 L.push(`- المصدر: \`${HISN_PATH}\`، SHA-256 \`${sourceSha256}\``);
 L.push(`- ${ar(132)} باب و${ar(267)} ذكر، و${ar(16)} مجموعة.`);
-if (uncertain.length) {
-  L.push(
-    `- الأبواب اللي مكانها مش أكيد (عليها ⚠️): ${uncertain
-      .map(ar)
-      .join('، ')}. اتحطت في المجموعة الأقرب عشان العدد يطابق التصميم.`,
-  );
-}
+L.push(
+  '- كل باب في المجموعة اللي بتناسب موضوعه، وعدد أبواب كل مجموعة بييجي من التوزيع ده (مش من التصميم).',
+);
 L.push('');
 L.push('## المجموعات');
 groups.forEach((g, i) => {
@@ -280,9 +268,7 @@ groups.forEach((g, i) => {
   L.push('|---|---|---|');
   for (const c of g.chapters) {
     L.push(
-      `| ${ar(c)}${uncertain.includes(c) ? ' ⚠️' : ''} | ${name(
-        c,
-      )} | ${adhkarWords(byChapter.get(c).length)} |`,
+      `| ${ar(c)} | ${name(c)} | ${adhkarWords(byChapter.get(c).length)} |`,
     );
   }
 });
@@ -325,7 +311,7 @@ L.push('');
 L.push('## جمل السبحة');
 L.push('');
 L.push(
-  'كل جملة منقولة حرفياً من نص الذكر بتاعها في الكتاب (مش من كتابة التصميم).',
+  'كل جملة منقولة حرفياً من نص الذكر بتاعها في الكتاب (مش من كتابة التصميم)، وبتبدأ من أول الكلمة من غير «وَ» اللي قبلها.',
 );
 L.push('');
 L.push('| المكان | الجملة | من الذكر |');
