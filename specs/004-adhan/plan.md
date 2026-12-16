@@ -135,7 +135,7 @@ src/
 .github/workflows/android.yml         # + gradle unit tests
 tests/unit/ plan, copy, lines, banner, settings (adhan fields)
 tests/components/ adhanSetup, battery, adhanVoice, preAdhanSheet, bells, banners, adhanScreen
-jest.setup.js                         # + TahaAdhan mock
+jest.setup.ts                         # + TahaAdhan mock
 ```
 
 **Structure Decision**: same project; adhan logic and screens in `src/adhan/`, native in
