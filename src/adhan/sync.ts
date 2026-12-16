@@ -8,6 +8,7 @@ import type { AppSettings } from '../settings/settings';
 import { getSettings, subscribe as subscribeSettings } from '../settings/store';
 import TahaAdhan from './NativeTahaAdhan';
 import { buildPlan } from './plan';
+import { getSetupState, subscribeSetupState } from './useSetupState';
 
 /** Changes to the city or settings are grouped, so a run of taps sends one plan (research R10). */
 export const REPLAN_DEBOUNCE_MS = 300;
@@ -68,6 +69,12 @@ export function startAdhanSync(): () => void {
   TahaAdhan.ensureDailyRefresh();
   const offLocation = subscribeLocation(onStoreChange);
   const offSettings = subscribeSettings(onStoreChange);
+  // Exact alarms allowed again: register the plan as exact alarms now (research R2).
+  const offSetup = subscribeSetupState(previous => {
+    if (!previous.exactAlarms && getSetupState().exactAlarms) {
+      replanNow();
+    }
+  });
   const appState = AppState.addEventListener('change', state => {
     if (state === 'active') {
       replanNow();
@@ -79,6 +86,7 @@ export function startAdhanSync(): () => void {
     }
     offLocation();
     offSettings();
+    offSetup();
     appState.remove();
   };
 }

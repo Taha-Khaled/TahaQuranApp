@@ -1,6 +1,11 @@
 import { AppState, type AppStateStatus } from 'react-native';
 import TahaAdhan from '../../src/adhan/NativeTahaAdhan';
-import { REPLAN_DEBOUNCE_MS, replanNow, startAdhanSync } from '../../src/adhan/sync';
+import {
+  REPLAN_DEBOUNCE_MS,
+  replanNow,
+  startAdhanSync,
+} from '../../src/adhan/sync';
+import { refreshSetupState } from '../../src/adhan/useSetupState';
 import { saveLocation } from '../../src/location/store';
 import { updateSettings } from '../../src/settings/store';
 
@@ -9,10 +14,12 @@ const ensureDailyRefresh = TahaAdhan.ensureDailyRefresh as jest.Mock;
 
 let appStateListener: ((state: AppStateStatus) => void) | null = null;
 const removeAppState = jest.fn();
-jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, listener) => {
-  appStateListener = listener as (state: AppStateStatus) => void;
-  return { remove: removeAppState };
-});
+jest
+  .spyOn(AppState, 'addEventListener')
+  .mockImplementation((_type, listener) => {
+    appStateListener = listener as (state: AppStateStatus) => void;
+    return { remove: removeAppState };
+  });
 
 const cairo = {
   latitude: 30.0626,
@@ -95,6 +102,24 @@ describe('startAdhanSync', () => {
     appStateListener?.('background');
     expect(setPlan).not.toHaveBeenCalled();
     appStateListener?.('active');
+    expect(setPlan).toHaveBeenCalledTimes(1);
+  });
+
+  it('re-plans when exact alarms are allowed again', () => {
+    const getSetupState = TahaAdhan.getSetupState as jest.Mock;
+    const all = {
+      notifications: true,
+      exactAlarms: true,
+      fullScreen: true,
+      battery: true,
+      autostartAvailable: false,
+    };
+    getSetupState.mockReturnValue({ ...all, exactAlarms: false });
+    refreshSetupState();
+    stop = startAdhanSync();
+    setPlan.mockClear();
+    getSetupState.mockReturnValue(all);
+    refreshSetupState();
     expect(setPlan).toHaveBeenCalledTimes(1);
   });
 

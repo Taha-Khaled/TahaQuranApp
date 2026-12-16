@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
+import { SettingsSetupBanner } from '../adhan/AdhanBanner';
 import { preAdhanValue } from '../adhan/copy';
 import { PreAdhanSheet } from '../adhan/PreAdhanSheet';
+import { useSetupState } from '../adhan/useSetupState';
 import { voiceInfo } from '../adhan/voices';
 import { TEST_CRASH_ENABLED } from '../config/buildFlags';
 import { testCrash } from '../crash/crashReporting';
@@ -31,6 +33,8 @@ type Props = {
   onOpenLocation?: () => void;
   /** «صوت الأذان»: S24 (feature 4, FR-031). */
   onOpenAdhanVoice?: () => void;
+  /** The «الأذان ممكن ميشتغلش» banner: S12 (FR-028). */
+  onOpenBattery?: () => void;
 };
 
 /** «GPS · القاهرة» for a GPS location, else the place name (FR-016). */
@@ -50,8 +54,10 @@ export function SettingsScreen({
   onBack,
   onOpenLocation,
   onOpenAdhanVoice,
+  onOpenBattery,
 }: Props) {
   const { colors } = useTheme();
+  const setup = useSetupState();
   const { appearance, prayerMethod, asrMadhab, adhanVoice, preAdhan } =
     useSettings();
   const location = useSavedLocation();
@@ -71,6 +77,12 @@ export function SettingsScreen({
           <RoundButton icon="back" accessibilityLabel="رجوع" onPress={onBack} />
         }
       />
+      {setup.missing > 0 ? (
+        <SettingsSetupBanner
+          missing={setup.missing}
+          onPress={() => onOpenBattery?.()}
+        />
+      ) : null}
       <AppText
         accessibilityRole="header"
         size={13}

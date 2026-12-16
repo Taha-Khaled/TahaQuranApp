@@ -133,9 +133,9 @@ dependency on an unfinished task). Kotlin paths are under
 
 **Independent test**: quickstart steps 20–22.
 
-- [ ] T053 [P] [US7] Extend `tests/components/adhanBanners.test.tsx`: S04 and Home show S31 when notifications are off, the exact-alarm banner when exact alarms are off, only one at a time; buttons call `openSetupStep('notifications')` / `openSetupStep('exactAlarms')`; Settings S11 banner «الأذان ممكن ميشتغلش» with the missing count opens `Battery`
-- [ ] T054 [US7] Banners on `src/screens/PrayerTimesScreen.tsx` and `src/screens/HomeScreen.tsx` via `adhanBanner` (FR-030); S11 banner in `src/screens/SettingsScreen.tsx` (FR-028)
-- [ ] T055 [US7] When `exactAlarms` changes to true on `AppState` `active`, re-plan so alarms become exact (`sync.ts`; research R2)
+- [X] T053 [P] [US7] Extend `tests/components/adhanBanners.test.tsx`: S04 and Home show S31 when notifications are off, the exact-alarm banner when exact alarms are off, only one at a time; buttons call `openSetupStep('notifications')` / `openSetupStep('exactAlarms')`; Settings S11 banner «الأذان ممكن ميشتغلش» with the missing count opens `Battery`
+- [X] T054 [US7] Banners on `src/screens/PrayerTimesScreen.tsx` and `src/screens/HomeScreen.tsx` via `adhanBanner` (FR-030); S11 banner in `src/screens/SettingsScreen.tsx` (FR-028)
+- [X] T055 [US7] When `exactAlarms` changes to true on `AppState` `active`, re-plan so alarms become exact (`sync.ts`; research R2)
 
 ## Phase 10: Polish
 

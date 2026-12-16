@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { AdhanBannerSlot } from '../adhan/AdhanBanner';
 import { preAdhanFooter } from '../adhan/copy';
 import { useSetupState } from '../adhan/useSetupState';
 import { useSavedLocation } from '../location/store';
@@ -76,6 +77,7 @@ export function PrayerTimesScreen({
         }
       />
       <ScrollView contentContainerStyle={styles.content}>
+        <AdhanBannerSlot screen="prayer" />
         <View style={styles.placeRow}>
           <View style={styles.place}>
             <Icon name="pin" size={16} color={colors.primary} />

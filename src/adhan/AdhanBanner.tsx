@@ -143,12 +143,14 @@ export function AdhanBannerSlot({
 }) {
   const state = useSetupState();
   const kind = adhanBanner(state, screen);
+  // Home: under the header strip (S01); «المواقيت»: right under the header (S31).
+  const slot = screen === 'home' ? styles.slot : styles.prayerSlot;
   if (kind === null) {
     return null;
   }
   if (kind === 'setupIncomplete') {
     return (
-      <View style={styles.slot}>
+      <View style={slot}>
         <SetupBanner
           missing={state.missing}
           onPress={() => onOpenBattery?.()}
@@ -172,6 +174,7 @@ export function AdhanBannerSlot({
 
 const styles = StyleSheet.create({
   slot: { marginHorizontal: 20, marginTop: 8 },
+  prayerSlot: { marginHorizontal: 20, marginBottom: 10 },
   grow: { flex: 1 },
   strip: {
     borderWidth: 1,

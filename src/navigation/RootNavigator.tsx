@@ -102,6 +102,7 @@ function Settings({ navigation }: SettingsProps) {
         navigation.navigate('PickCountry', { mode: 'save' })
       }
       onOpenAdhanVoice={() => navigation.navigate('AdhanVoice')}
+      onOpenBattery={() => navigation.navigate('Battery')}
     />
   );
 }
