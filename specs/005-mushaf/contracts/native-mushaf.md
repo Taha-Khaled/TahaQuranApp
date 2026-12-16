@@ -25,7 +25,7 @@ The view ignores the system font scale (sizes are dp, not sp).
 | Event | Payload | When |
 |---|---|---|
 | `onLayoutState` | `{ state: 'laying-out' \| 'ready', pageCount: Int32 }` | start and end of a pagination |
-| `onPageChange` | `{ page: Int32 (1-based), pageCount: Int32, firstAyah: Int32, nextFirstAyah: Int32 }` | after a swipe settles, after a jump, after re-pagination. `firstAyah`: global index of the page's first ayah; `nextFirstAyah`: the next page's first ayah (6236 on the last page; equal to `firstAyah` when the next page still continues the same ayah). The page's ayahs are `[firstAyah, nextFirstAyah)`, plus `firstAyah` itself when the two are equal |
+| `onPageChange` | `{ page: Int32 (1-based), pageCount: Int32, firstAyah: Int32, nextFirstAyah: Int32 }` | after a swipe settles, after a jump, after re-pagination. `firstAyah`: global index of the page's first ayah; `nextFirstAyah`: the first ayah that **starts** on a later page = `pageFirstAyah[p+1]`, plus 1 when `pageStartsInsideAyah[p+1]` (6236 on the last page). It is always greater than `firstAyah`. The page's ayahs are `[firstAyah, nextFirstAyah)`: the ayah it continues (if any) and every ayah that starts on it, so every page of one long ayah holds that ayah |
 
 ### Accessibility
 

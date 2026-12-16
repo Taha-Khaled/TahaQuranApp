@@ -41,7 +41,9 @@ Derived in code: global index ↔ `{surah, ayah}`; juz of an ayah (binary search
 
 - Page holds no bookmarked ayah → add `{ firstAyahOfPage, now }`.
 - Page holds one or more bookmarked ayahs (ayah in `[firstAyah, nextFirstAyah)` from the last
-  `onPageChange`, or `firstAyah` itself when the two are equal) → remove all of them.
+  `onPageChange`; `nextFirstAyah` is the first ayah that starts on a later page, contracts/native-mushaf.md)
+  → remove all of them. So a bookmark shows as filled on the page where its ayah starts (where
+  every jump lands) and on every page the ayah continues on.
 
 ## Native pagination cache (not user data)
 
