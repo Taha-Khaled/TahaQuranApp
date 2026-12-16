@@ -41,11 +41,12 @@ jobs:
         run: npm test -- --ci
 
       # Kotlin unit tests (feature 4: the adhan decision, research R13).
+      # AGP 9 makes unit-test tasks only for the tested build type (debug).
       - name: Kotlin unit tests
         working-directory: android
         run: |
           set -o pipefail
-          ./gradlew testReleaseUnitTest --no-daemon 2>&1 | tee ../gradle-test.log
+          ./gradlew :app:testDebugUnitTest --no-daemon 2>&1 | tee ../gradle-test.log
 
       # Crash reporting is on only when this secret exists (research R10).
       - name: Firebase config (optional)
