@@ -5,6 +5,7 @@ import { FIRST_RUN_STEPS } from '../firstRun/FirstRunLayout';
 import { useSettings } from '../settings/store';
 import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from '../ui/AppText';
+import { HIT_44 } from '../ui/PressableTarget';
 import { PrimaryButton, SecondaryButton } from '../ui/Buttons';
 import { Icon } from '../ui/Icon';
 import { ProgressDots } from '../ui/ProgressDots';
@@ -129,6 +130,7 @@ export function AdhanSetupScreen({ onFinish, onChangeVoice }: Props) {
                 ) : (
                   <Pressable
                     accessibilityRole="button"
+                    hitSlop={HIT_44}
                     accessibilityLabel={`${row.action}، ${row.title}`}
                     onPress={() => openStep(row.step)}
                     style={[
@@ -163,6 +165,7 @@ export function AdhanSetupScreen({ onFinish, onChangeVoice }: Props) {
           </View>
           <Pressable
             accessibilityRole="button"
+            hitSlop={HIT_44}
             accessibilityLabel={`اسمع ${voice.title}`}
             accessibilityState={{ selected: listening }}
             onPress={() => preview.toggle(adhanVoice)}
@@ -177,6 +180,7 @@ export function AdhanSetupScreen({ onFinish, onChangeVoice }: Props) {
           </Pressable>
           <Pressable
             accessibilityRole="button"
+            hitSlop={HIT_44}
             accessibilityLabel="غيّر صوت الأذان"
             onPress={() => {
               preview.stop();

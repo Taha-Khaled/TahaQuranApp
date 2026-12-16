@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from '../ui/AppText';
+import { HIT_44 } from '../ui/PressableTarget';
 import { Icon } from '../ui/Icon';
 import { adhanBanner } from './banner';
 import {
@@ -32,6 +33,7 @@ export function SetupBanner({
   return (
     <Pressable
       accessibilityRole="button"
+      hitSlop={HIT_44}
       accessibilityLabel={`${SETUP_BANNER_LEAD} ${action}`}
       onPress={onPress}
       style={[
@@ -86,6 +88,7 @@ export function AlertBanner({
         </AppText>
         <Pressable
           accessibilityRole="button"
+          hitSlop={HIT_44}
           accessibilityLabel={`${OPEN_SETTINGS}، ${copy.title}`}
           onPress={onPress}
           style={[styles.inkButton, { backgroundColor: colors.inkbg }]}
@@ -112,6 +115,7 @@ export function SettingsSetupBanner({
   return (
     <Pressable
       accessibilityRole="button"
+      hitSlop={HIT_44}
       accessibilityLabel={`${SETTINGS_BANNER_TITLE}، ${line}`}
       onPress={onPress}
       style={[styles.settings, { backgroundColor: colors.goldbg }]}

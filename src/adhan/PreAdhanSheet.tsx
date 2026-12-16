@@ -11,7 +11,7 @@ import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from '../ui/AppText';
 import { PrimaryButton } from '../ui/Buttons';
 import { Icon } from '../ui/Icon';
-import { PressableTarget } from '../ui/PressableTarget';
+import { HIT_44, PressableTarget } from '../ui/PressableTarget';
 import { SwitchRow } from '../ui/Switch';
 import { INK_BUTTON_TEXT } from './AdhanBanner';
 import { minutesLabel } from './copy';
@@ -138,6 +138,7 @@ function Sheet({ onClose }: { onClose: () => void }) {
                   <View key={prayer}>
                     <Pressable
                       accessibilityRole="button"
+                      hitSlop={HIT_44}
                       accessibilityLabel={`${name}، ${minutesLabel(
                         draft.perPrayer[prayer],
                       )}`}
@@ -213,6 +214,7 @@ function Chips({
         return (
           <Pressable
             key={minutes}
+            hitSlop={HIT_44}
             accessibilityRole="radio"
             accessibilityLabel={minutesLabel(minutes)}
             accessibilityState={{ checked }}

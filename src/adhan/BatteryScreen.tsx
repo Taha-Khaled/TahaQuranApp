@@ -6,6 +6,7 @@ import { toArabicDigits } from '../lib/digits';
 import { getSettings } from '../settings/store';
 import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from '../ui/AppText';
+import { HIT_44 } from '../ui/PressableTarget';
 import { PrimaryButton } from '../ui/Buttons';
 import { Icon } from '../ui/Icon';
 import { RoundButton, ScreenHeader } from '../ui/ScreenHeader';
@@ -123,6 +124,7 @@ export function BatteryScreen({ onBack }: { onBack: () => void }) {
                   ) : (
                     <Pressable
                       accessibilityRole="button"
+                      hitSlop={HIT_44}
                       accessibilityLabel={`${OPEN_SETTINGS}، ${s.title}`}
                       onPress={() => openStep(s.step)}
                       style={[

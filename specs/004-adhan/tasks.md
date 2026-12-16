@@ -139,9 +139,9 @@ dependency on an unfinished task). Kotlin paths are under
 
 ## Phase 10: Polish
 
-- [ ] T056 [P] Design and a11y pass on S22, S12, S24, S28, S15, banners and bells against `docs/design/html/` in light and dark (S15 fixed), 48dp targets, Arabic labels, no font scaling (constitution IV)
-- [ ] T057 [P] Privacy check: no network code added in `src/adhan/` or `adhan/`; `docs/privacy-policy.md` still true (notifications, alarms, on-device settings); note the Play Console declarations (full-screen intent, exact alarms) in `docs/spec.md` «قبل النشر» only if missing
-- [ ] T058 [P] Update `CLAUDE.md`: feature 3 «done, merged» stays; feature 4 status; `src/adhan/` and `app.taha.quran.adhan` in «Where things are»
+- [X] T056 [P] Design and a11y pass on S22, S12, S24, S28, S15, banners and bells against `docs/design/html/` in light and dark (S15 fixed), 48dp targets, Arabic labels, no font scaling (constitution IV)
+- [X] T057 [P] Privacy check: no network code added in `src/adhan/` or `adhan/`; `docs/privacy-policy.md` still true (notifications, alarms, on-device settings); note the Play Console declarations (full-screen intent, exact alarms) in `docs/spec.md` «قبل النشر» only if missing
+- [X] T058 [P] Update `CLAUDE.md`: feature 3 «done, merged» stays; feature 4 status; `src/adhan/` and `app.taha.quran.adhan` in «Where things are»
 - [ ] T059 Run `npm run typecheck`, `npm run lint`, `npm test`, `./gradlew :app:testDebugUnitTest`; push; CI APK green
 - [ ] T060 Owner runs the full [quickstart.md](./quickstart.md) on their phone and on a battery-saving brand (constitution III, SC-001–SC-008)
 
