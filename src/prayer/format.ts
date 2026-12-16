@@ -8,7 +8,9 @@ export function formatTime(at: Date, withSuffix: boolean): string {
   const hours = at.getHours();
   const h12 = hours % 12 === 0 ? 12 : hours % 12;
   const text = `${h12}:${String(at.getMinutes()).padStart(2, '0')}`;
-  return toArabicDigits(withSuffix ? `${text} ${hours < 12 ? 'ص' : 'م'}` : text);
+  return toArabicDigits(
+    withSuffix ? `${text} ${hours < 12 ? 'ص' : 'م'}` : text,
+  );
 }
 
 /** «١:٢٤:٠٨»: whole seconds left, rounded up so it reads ٠:٠٠:٠٠ only at the prayer time. */
@@ -17,11 +19,18 @@ export function formatCountdown(ms: number): string {
   const h = Math.floor(total / 3600);
   const m = Math.floor((total % 3600) / 60);
   const s = total % 60;
-  return toArabicDigits(`${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`);
+  return toArabicDigits(
+    `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`,
+  );
 }
 
 /** ساعة / ساعتين / ٣ ساعات (3–10) / ١١ ساعة (11+), and the same for دقيقة (R10, owner approved). */
-function countWord(n: number, one: string, two: string, plural: string): string {
+function countWord(
+  n: number,
+  one: string,
+  two: string,
+  plural: string,
+): string {
   if (n === 1) {
     return one;
   }
@@ -49,7 +58,15 @@ export function formatTimeLeft(ms: number): string {
   return `بعد ${parts.join(' و')}`;
 }
 
-const WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const WEEKDAYS = [
+  'الأحد',
+  'الاثنين',
+  'الثلاثاء',
+  'الأربعاء',
+  'الخميس',
+  'الجمعة',
+  'السبت',
+];
 const MONTHS = [
   'يناير',
   'فبراير',
@@ -79,12 +96,21 @@ export const HIJRI_MONTHS = [
   'ذو الحجة',
 ];
 
+/** «الأربعاء» (the adhan screen's date line, feature 4). */
+export function weekdayName(date: LocalDate): string {
+  return WEEKDAYS[weekday(date)] ?? '';
+}
+
 /** «الأربعاء ٩ ديسمبر ٢٠٢٦» (own tables, the same on every phone). */
 export function formatGregorian(date: LocalDate): string {
-  return `${WEEKDAYS[weekday(date)]} ${toArabicDigits(date.day)} ${MONTHS[date.month - 1]} ${toArabicDigits(date.year)}`;
+  return `${WEEKDAYS[weekday(date)]} ${toArabicDigits(date.day)} ${
+    MONTHS[date.month - 1]
+  } ${toArabicDigits(date.year)}`;
 }
 
 /** «٢٩ جمادى الآخرة ١٤٤٨». */
 export function formatHijri(h: LocalDate): string {
-  return `${toArabicDigits(h.day)} ${HIJRI_MONTHS[h.month - 1]} ${toArabicDigits(h.year)}`;
+  return `${toArabicDigits(h.day)} ${
+    HIJRI_MONTHS[h.month - 1]
+  } ${toArabicDigits(h.year)}`;
 }

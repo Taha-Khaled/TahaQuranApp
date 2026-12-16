@@ -5,8 +5,8 @@ import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from '../ui/AppText';
 import { ProgressDots } from '../ui/ProgressDots';
 
-/** First run has two steps: welcome and location (owner decision). */
-export const FIRST_RUN_STEPS = 2;
+/** First run has three steps: welcome, location and the adhan setup (S22, feature 4). */
+export const FIRST_RUN_STEPS = 3;
 
 type Props = {
   /** Picture above the title (S20 icon, S21 pin tile). */

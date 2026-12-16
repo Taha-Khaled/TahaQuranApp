@@ -3,9 +3,9 @@
  * Each icon is a list of SVG elements. Add icons here as features need them.
  */
 export type IconElement =
-  | { type: 'path'; d: string }
+  | { type: 'path'; d: string; fill?: boolean }
   | { type: 'circle'; cx: number; cy: number; r: number }
-  | { type: 'rect'; x: number; y: number; width: number; height: number; rx: number };
+  | { type: 'rect'; x: number; y: number; width: number; height: number; rx: number; fill?: boolean };
 
 export const iconPaths = {
   home: [{ type: 'path', d: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z' }],
@@ -72,6 +72,26 @@ export const iconPaths = {
   ],
   /** «قفل» on the bottom lists (S26, S27). */
   close: [{ type: 'path', d: 'M6 6l12 12M18 6L6 18' }],
+  /** A prayer's bell with the adhan sound (S04, feature 4). */
+  bell: [
+    { type: 'path', d: 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z' },
+    { type: 'path', d: 'M10 21a2 2 0 0 0 4 0' },
+  ],
+  /** A silent prayer, and every bell while notifications are off (S31). */
+  belloff: [
+    { type: 'path', d: 'M6 16v-5a6 6 0 0 1 9-5.2M18 11v5l2 2H8' },
+    { type: 'path', d: 'M10 21a2 2 0 0 0 4 0' },
+    { type: 'path', d: 'M3 3l18 18' },
+  ],
+  /** «صوت الأذان» (S11, S22). */
+  speaker: [
+    { type: 'path', d: 'M4 10v4h4l5 4V6L8 10z' },
+    { type: 'path', d: 'M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11' },
+  ],
+  /** Voice preview (S24), filled. */
+  play: [{ type: 'path', d: 'M8 5v14l11-7z', fill: true }],
+  /** A playing preview, filled. */
+  stop: [{ type: 'rect', x: 7, y: 7, width: 10, height: 10, rx: 1.5, fill: true }],
 } satisfies Record<string, IconElement[]>;
 
 export type IconName = keyof typeof iconPaths;

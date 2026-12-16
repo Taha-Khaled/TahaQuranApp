@@ -19,7 +19,7 @@ function readStored(): string | undefined {
 let current: SavedLocation | null = parseLocation(readStored());
 const listeners = new Set<() => void>();
 
-function subscribe(listener: () => void): () => void {
+export function subscribe(listener: () => void): () => void {
   listeners.add(listener);
   return () => {
     listeners.delete(listener);

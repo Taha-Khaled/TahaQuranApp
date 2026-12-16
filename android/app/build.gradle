@@ -115,6 +115,11 @@ android {
             keyPassword 'android'
         }
     }
+    sourceSets {
+        // The owner's adhan recordings ship as APK assets straight from assets/adhan, with no
+        // copy in android/ (feature 4, research R4). m4a is stored uncompressed by default.
+        main.assets.srcDirs += "$rootDir/../assets/adhan"
+    }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
@@ -132,6 +137,11 @@ android {
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
+    // Daily adhan re-plan in the background (constitution III, feature 4 research R6, R14).
+    implementation("androidx.work:work-runtime-ktx:2.10.1")
+
+    // Kotlin unit tests for the adhan decision (research R13).
+    testImplementation("junit:junit:4.13.2")
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

@@ -25,14 +25,17 @@ const defaults = { prayerMethod: 'egyptian', asrMadhab: 'jumhur' } as const;
 const WED: LocalDate = { year: 2026, month: 12, day: 9 };
 const FRI: LocalDate = { year: 2026, month: 12, day: 11 };
 
-const day = (date: LocalDate, settings: PrayerSettings = defaults) => computeDay(cairo, date, settings);
+const day = (date: LocalDate, settings: PrayerSettings = defaults) =>
+  computeDay(cairo, date, settings);
 const shift = (d: Date, ms: number) => new Date(d.getTime() + ms);
 
 function setNow(now: Date) {
   jest.setSystemTime(now);
 }
 
-async function renderScreen(props: Partial<React.ComponentProps<typeof PrayerTimesScreen>> = {}) {
+async function renderScreen(
+  props: Partial<React.ComponentProps<typeof PrayerTimesScreen>> = {},
+) {
   const onOpenSettings = jest.fn();
   await render(
     <ThemeProvider appearance="light">
@@ -134,7 +137,9 @@ describe('PrayerTimesScreen (S04, US1)', () => {
     expect(screen.queryByText('الجاية')).toBeNull();
     const left = tomorrow.fajr.getTime() - Date.now();
     expect(left).toBeGreaterThan(8 * 3600e3);
-    expect(countdown().props.children).toMatch(/^[٠-٩]{1,2}:[٠-٩]{2}:[٠-٩]{2}$/);
+    expect(countdown().props.children).toMatch(
+      /^[٠-٩]{1,2}:[٠-٩]{2}:[٠-٩]{2}$/,
+    );
   });
 
   it('calls Dhuhr «الجمعة» on Fridays, with the same time', async () => {
@@ -185,27 +190,30 @@ describe('PrayerTimesScreen (S04, US1)', () => {
   it('shows the method and madhab line, and follows a settings change on another day', async () => {
     setNow(shift(day(WED).asr, -60e3));
     await renderScreen();
-    expect(screen.getByText('الهيئة المصرية العامة للمساحة · العصر: الجمهور')).toBeTruthy();
+    expect(
+      screen.getByText('تنبيه قبل كل أذان بـ ١٠ دقايق · الهيئة المصرية العامة للمساحة · العصر: الجمهور'),
+    ).toBeTruthy();
 
     await fireEvent.press(screen.getByLabelText('اليوم التالي'));
     const thursday = { year: 2026, month: 12, day: 10 };
     await act(async () => {
       updateSettings({ asrMadhab: 'hanafi', prayerMethod: 'ummAlQura' });
     });
-    const hanafi = day(thursday, { prayerMethod: 'ummAlQura', asrMadhab: 'hanafi' });
+    const hanafi = day(thursday, {
+      prayerMethod: 'ummAlQura',
+      asrMadhab: 'hanafi',
+    });
     expect(hanafi.asr.getTime()).not.toBe(day(thursday).asr.getTime());
     expect(row('asr').getByText(formatTime(hanafi.asr, true))).toBeTruthy();
-    expect(screen.getByText('أم القرى · العصر: الحنفي')).toBeTruthy();
+    expect(screen.getByText('تنبيه قبل كل أذان بـ ١٠ دقايق · أم القرى · العصر: الحنفي')).toBeTruthy();
   });
 
-  it('has no adhan bells, no notifications banner and no pre-adhan line (feature 4)', async () => {
+  it('has a bell on every prayer row but sunrise (feature 4)', async () => {
     setNow(shift(day(WED).asr, -60e3));
     await renderScreen();
     for (const key of ROW_KEYS) {
-      expect(row(key).queryByRole('button')).toBeNull();
+      expect(row(key).queryByRole('button') === null).toBe(key === 'sunrise');
     }
-    expect(screen.queryByText(/تنبيه قبل/)).toBeNull();
-    expect(screen.queryByLabelText(/أذان/)).toBeNull();
   });
 
   it('opens Settings from the gear; city and qibla links only when given', async () => {

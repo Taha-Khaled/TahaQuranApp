@@ -26,6 +26,9 @@ type Props = {
   children?: React.ReactNode;
 };
 
+/** Touch area for a full-width-or-wider 44dp-high button: 48dp high. */
+export const HIT_44: Insets = { top: 2, bottom: 2 };
+
 /** Extra touch area on each side so the hit area is at least MIN_HIT×MIN_HIT. */
 export function hitSlopFor(width: number, height: number): Insets {
   const h = Math.max(0, Math.ceil((MIN_HIT - width) / 2));
@@ -55,7 +58,8 @@ export function PressableTarget({
       accessibilityState={accessibilityState}
       hitSlop={hitSlopFor(width, height)}
       onPress={onPress}
-      style={[{ width, height }, style]}>
+      style={[{ width, height }, style]}
+    >
       {children}
     </Pressable>
   );

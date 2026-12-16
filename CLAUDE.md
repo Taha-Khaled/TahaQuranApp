@@ -27,11 +27,11 @@ Backend (later): ASP.NET Core + SQL Server on MonsterASP, with an admin dashboar
 | `data/places-overrides.json` | Hand-written input for the places build: Egypt's 27 governorates, Arab country names, جدة, and the «فلسطين» divisions (no Israel entry). |
 | `assets/adhan/` | The owner's own adhan recordings: `adhan_1/2/3.m4a` and `adhan_fajr.m4a` (has «الصلاة خير من النوم»). |
 | `assets/icon/taha-icon.svg` | App icon (calligraphy «طه» by the owner). |
-| `src/` | App code (TypeScript): `navigation/`, `screens/`, `ui/` (AppText, icons, controls, `BottomSheetList`, `SettingsRow`), `theme/`, `settings/` (MMKV store, S26/S27 lists), `location/` (saved location, `TahaLocation` native module, `locate.ts`, `refresh.ts` GPS refresh on open), `places/` (place data, search, nearest), `prayer/` (adhan-based times, next prayer, formats, Hijri via `TahaCalendar`), `qibla/` (angle, smoothing, `TahaCompass` sensors), `firstRun/` (welcome, location, two-step picker), `crash/` (the only module that may import Firebase), `config/buildFlags.ts` (generated, not in git). Tests in `tests/`. |
-| `android/` | Native Android project (`app.taha.quran`): RTL forced, fonts, launch screen, adaptive icon. |
-| `scripts/` | `fetch-fonts.sh` (pinned fonts + checksums), `gen-icons.js` (icon and launch screen assets), `gen-build-flags.js` (writes `src/config/buildFlags.ts`), `build-places.js` (downloads GeoNames into `.cache/`, writes `data/places.json`; run by hand, not in CI). |
+| `src/` | App code (TypeScript): `navigation/`, `screens/`, `ui/` (AppText, icons, controls, `BottomSheetList`, `SettingsRow`), `theme/`, `settings/` (MMKV store, S26/S27 lists), `location/` (saved location, `TahaLocation` native module, `locate.ts`, `refresh.ts` GPS refresh on open), `places/` (place data, search, nearest), `prayer/` (adhan-based times, next prayer, formats, Hijri via `TahaCalendar`), `qibla/` (angle, smoothing, `TahaCompass` sensors), `adhan/` (7-day plan, `sync.ts` re-plan, copy and the S15 lines, S22/S12/S24/S28 screens, banners, `TahaAdhan` native module), `firstRun/` (welcome, location, two-step picker), `crash/` (the only module that may import Firebase), `config/buildFlags.ts` (generated, not in git). Tests in `tests/`. |
+| `android/` | Native Android project (`app.taha.quran`): RTL forced, fonts, launch screen, adaptive icon. `app.taha.quran.adhan`: alarms, `AdhanService` (playback), `AdhanActivity` (S15 over the lock screen), receivers, the WorkManager re-plan; JUnit tests in `android/app/src/test`. |
+| `scripts/` | `fetch-fonts.sh` (pinned fonts + checksums), `gen-icons.js` (icon and launch screen assets), `gen-build-flags.js` (writes `src/config/buildFlags.ts`), `build-places.js` (downloads GeoNames into `.cache/`, writes `data/places.json`; run by hand, not in CI), `gen-adhan-art.js` (S15 art data from the design boards; run by hand). |
 | `licenses/` | Licenses of bundled third-party content (`fonts/`, `data/GeoNames.md`, `libraries/adhan.md`; more with later features). |
-| `.github/workflows/android.yml` | CI: typecheck, lint, tests, then a debug-signed test APK for every push (artifact `taha-<branch>-<sha7>`). Crashlytics only when the `GOOGLE_SERVICES_JSON` secret is set. |
+| `.github/workflows/android.yml` | CI: typecheck, lint, tests, Kotlin unit tests (`:app:testDebugUnitTest`), then a debug-signed test APK for every push (artifact `taha-<branch>-<sha7>`). Crashlytics only when the `GOOGLE_SERVICES_JSON` secret is set. |
 
 Not in the repo yet: the 17 hadith books (≈71 MB of diacritized text). They get a build script in
 the hadith feature. The Quran text, mushaf font, page data also arrive with their
@@ -54,7 +54,7 @@ Release 1 (no server):
 1. App shell — done, merged
 2. First run — done, merged (plus `fix/location-timeout`, merged)
 3. Prayer times & qibla — done, merged
-4. Adhan
+4. Adhan — done, merged
 5. Mushaf & bookmarks
 6. Adhkar, Hisn al-Muslim & sebha
 7. Adhkar notifications

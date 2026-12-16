@@ -1,10 +1,14 @@
 import React from 'react';
-import { StackActions } from '@react-navigation/native';
+import { StackActions, useFocusEffect } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
   createNativeStackNavigator,
   type NativeStackScreenProps,
 } from '@react-navigation/native-stack';
+import { AdhanSetupScreen } from '../adhan/AdhanSetupScreen';
+import { AdhanVoiceScreen } from '../adhan/AdhanVoiceScreen';
+import { BatteryScreen } from '../adhan/BatteryScreen';
+import { refreshSetupState } from '../adhan/useSetupState';
 import { LocationPermissionScreen } from '../firstRun/LocationPermissionScreen';
 import { PickCountryScreen } from '../firstRun/PickCountryScreen';
 import { PickPlaceScreen } from '../firstRun/PickPlaceScreen';
@@ -42,13 +46,15 @@ function Tabs({ navigation }: TabsProps) {
       screenOptions={{
         headerShown: false,
         sceneStyle: { backgroundColor: colors.bg },
-      }}>
+      }}
+    >
       {tabs.map(tab =>
         tab.route === 'Home' ? (
           <Tab.Screen key={tab.route} name="Home">
             {({ navigation: tabNavigation }) => (
               <HomeScreen
                 onOpenSettings={() => navigation.navigate('Settings')}
+                onOpenBattery={() => navigation.navigate('Battery')}
                 onOpenPrayerTimes={() =>
                   tabNavigation.navigate('Prayer', { screen: 'PrayerTimes' })
                 }
@@ -69,7 +75,9 @@ function Tabs({ navigation }: TabsProps) {
               <PrayerStack
                 onOpenSettings={() => navigation.navigate('Settings')}
                 onBackToHome={() => tabNavigation.navigate('Home')}
-                onChangeCity={() => navigation.navigate('PickCountry', { mode: 'save' })}
+                onChangeCity={() =>
+                  navigation.navigate('PickCountry', { mode: 'save' })
+                }
               />
             )}
           </Tab.Screen>
@@ -90,15 +98,58 @@ function Settings({ navigation }: SettingsProps) {
   return (
     <SettingsScreen
       onBack={() => navigation.goBack()}
-      onOpenLocation={() => navigation.navigate('PickCountry', { mode: 'save' })}
+      onOpenLocation={() =>
+        navigation.navigate('PickCountry', { mode: 'save' })
+      }
+      onOpenAdhanVoice={() => navigation.navigate('AdhanVoice')}
+      onOpenBattery={() => navigation.navigate('Battery')}
     />
   );
+}
+
+/** Setup steps are granted in the phone's settings: read them again on every visit (R8). */
+function useRefreshSetupOnFocus() {
+  useFocusEffect(
+    React.useCallback(() => {
+      refreshSetupState();
+    }, []),
+  );
+}
+
+type AdhanSetupProps = NativeStackScreenProps<RootStackParamList, 'AdhanSetup'>;
+
+/** S22: «خلصت» and «بعدين» end first run, so back can never return to it. */
+function AdhanSetup({ navigation }: AdhanSetupProps) {
+  useRefreshSetupOnFocus();
+  return (
+    <AdhanSetupScreen
+      onFinish={() =>
+        navigation.reset({ index: 0, routes: [{ name: 'Tabs' }] })
+      }
+      onChangeVoice={() => navigation.navigate('AdhanVoice')}
+    />
+  );
+}
+
+type BatteryProps = NativeStackScreenProps<RootStackParamList, 'Battery'>;
+
+function Battery({ navigation }: BatteryProps) {
+  useRefreshSetupOnFocus();
+  return <BatteryScreen onBack={() => navigation.goBack()} />;
+}
+
+type AdhanVoiceProps = NativeStackScreenProps<RootStackParamList, 'AdhanVoice'>;
+
+function AdhanVoice({ navigation }: AdhanVoiceProps) {
+  return <AdhanVoiceScreen onBack={() => navigation.goBack()} />;
 }
 
 type WelcomeProps = NativeStackScreenProps<RootStackParamList, 'Welcome'>;
 
 function Welcome({ navigation }: WelcomeProps) {
-  return <WelcomeScreen onStart={() => navigation.navigate('LocationPermission')} />;
+  return (
+    <WelcomeScreen onStart={() => navigation.navigate('LocationPermission')} />
+  );
 }
 
 type LocationPermissionProps = NativeStackScreenProps<
@@ -106,11 +157,13 @@ type LocationPermissionProps = NativeStackScreenProps<
   'LocationPermission'
 >;
 
-type FirstRunNavigation = { reset: LocationPermissionProps['navigation']['reset'] };
+type FirstRunNavigation = {
+  navigate: LocationPermissionProps['navigation']['navigate'];
+};
 
-/** Finishing first run replaces the whole stack, so back can never return to it. */
+/** The city is known: first run goes on to the adhan setup, S22 (contracts/navigation.md). */
 const finishFirstRun = (navigation: FirstRunNavigation) =>
-  navigation.reset({ index: 0, routes: [{ name: 'Tabs' }] });
+  navigation.navigate('AdhanSetup');
 
 function LocationPermission({ navigation }: LocationPermissionProps) {
   return (
@@ -123,7 +176,10 @@ function LocationPermission({ navigation }: LocationPermissionProps) {
   );
 }
 
-type PickCountryProps = NativeStackScreenProps<RootStackParamList, 'PickCountry'>;
+type PickCountryProps = NativeStackScreenProps<
+  RootStackParamList,
+  'PickCountry'
+>;
 
 /**
  * Step 1 stays mounted under step 2, so back from step 2 keeps its selection (FR-013). In «احفظ»
@@ -135,9 +191,13 @@ function PickCountry({ navigation, route }: PickCountryProps) {
     <PickCountryScreen
       reason={route.params?.reason}
       onBack={() => navigation.goBack()}
-      onPickCountry={countryCode => navigation.navigate('PickPlace', { countryCode, mode })}
+      onPickCountry={countryCode =>
+        navigation.navigate('PickPlace', { countryCode, mode })
+      }
       onLocated={() =>
-        mode === 'save' ? navigation.dispatch(StackActions.pop(1)) : finishFirstRun(navigation)
+        mode === 'save'
+          ? navigation.dispatch(StackActions.pop(1))
+          : finishFirstRun(navigation)
       }
     />
   );
@@ -172,13 +232,17 @@ export function RootNavigator() {
       screenOptions={{
         headerShown: false,
         contentStyle: { backgroundColor: colors.bg },
-      }}>
+      }}
+    >
       <Stack.Screen name="Welcome" component={Welcome} />
       <Stack.Screen name="LocationPermission" component={LocationPermission} />
       <Stack.Screen name="PickCountry" component={PickCountry} />
       <Stack.Screen name="PickPlace" component={PickPlace} />
+      <Stack.Screen name="AdhanSetup" component={AdhanSetup} />
       <Stack.Screen name="Tabs" component={Tabs} />
       <Stack.Screen name="Settings" component={Settings} />
+      <Stack.Screen name="Battery" component={Battery} />
+      <Stack.Screen name="AdhanVoice" component={AdhanVoice} />
     </Stack.Navigator>
   );
 }

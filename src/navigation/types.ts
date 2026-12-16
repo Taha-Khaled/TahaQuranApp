@@ -24,12 +24,18 @@ export type PickReason = 'denied' | 'unavailable';
  */
 export type PickerMode = 'firstRun' | 'save';
 
-/** contracts/navigation.md (features 1 and 2). First-run routes come before `Tabs`. */
+/** contracts/navigation.md (features 1, 2 and 4). First-run routes come before `Tabs`. */
 export type RootStackParamList = {
   Welcome: undefined;
   LocationPermission: undefined;
   PickCountry: { reason?: PickReason; mode?: PickerMode } | undefined;
   PickPlace: { countryCode: string; mode?: PickerMode };
+  /** S22, first run step 3 (feature 4). */
+  AdhanSetup: undefined;
   Tabs: NavigatorScreenParams<TabParamList>;
   Settings: undefined;
+  /** S12. */
+  Battery: undefined;
+  /** S24. */
+  AdhanVoice: undefined;
 };
