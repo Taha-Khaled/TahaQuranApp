@@ -28,12 +28,12 @@ dependency on an unfinished task). Kotlin paths are under
 
 ### Spike first (research R6 risk)
 
-- [ ] T007 Headless re-plan spike on a device: `adhan/AdhanRefreshWorker.kt` (CoroutineWorker: start the React host if needed, run headless task `TahaAdhanReplan` through `HeadlessJsTaskContext`, await finish with a 30 s timeout, `Result.retry()` on failure), a temporary `AppRegistry.registerHeadlessTask('TahaAdhanReplan', …)` in `index.js` that logs; enqueue one-time work from a debug-only path and confirm in logcat with the app swiped away. If it fails, stop and report to the owner with the R6 fallback before going on
+- [ ] T007 Headless re-plan spike on a device: `adhan/AdhanRefreshWorker.kt` (CoroutineWorker: start the React host if needed, run headless task `TahaAdhanReplan` through `HeadlessJsTaskContext`, await finish with a 30 s timeout, `Result.retry()` on failure), a temporary `AppRegistry.registerHeadlessTask('TahaAdhanReplan', …)` in `index.js` that logs; for the check, the app enqueues a one-time run 2 minutes after start; the task stores when it ran and whether the app was closed, and the next app start shows that in an alert (no adb on the build machine, so the owner reads it on the phone). The owner installs the CI APK, opens the app, swipes it away, waits 3 minutes, opens it again. If it fails, stop and report to the owner with the R6 fallback before going on; the check code is removed in T020
 
 ### Tests (write first, see them fail)
 
 - [ ] T008 [P] Extend `tests/unit/parseSettings.test.ts`: defaults of `AppSettings.adhanBells`, `AppSettings.adhanVoice`, `AppSettings.adhanGradual`, `AppSettings.adhanRespectSilent`, `AppSettings.preAdhan` (data-model.md «AppSettings»); one invalid bell key falls back alone; invalid `preAdhan` shapes (wrong mode, minutes 7, missing prayer in `each`) give the default; an older record keeps `appearance`, `prayerMethod`, `asrMadhab`
-- [ ] T009 [P] Unit tests `tests/unit/adhanCopy.test.ts`: `adhanTitle`, `adhanBody`, `reminderTitle` (every minutes value, «الجمعة»), `REMINDER_BODY`, `minutesLabel` (S28 words), `preAdhanFooter` (all mode, each mode, off), `setupBannerLine` for 1–4 missing (Egyptian count words: «خطوة واحدة»، «خطوتين»، «٣ خطوات»، «٤ خطوات»), and the S31 / exact-alarm banner strings exactly as the spec Clarifications
+- [ ] T009 [P] Unit tests `tests/unit/adhanCopy.test.ts`: `adhanTitle`, `adhanBody`, `reminderTitle` (every minutes value, «الجمعة»), `REMINDER_BODY`, `minutesLabel` (S28 words), `preAdhanFooter` (all mode, each mode, off), `setupBannerLine` and `settingsBannerLine` for 1–4 missing (the four forms of the spec Clarifications, U2), and the S31 / exact-alarm banner strings exactly as the spec Clarifications
 - [ ] T010 [P] Unit tests `tests/unit/adhanLines.test.ts`: `ADHAN_LINES` equals, character for character, the five lines of spec FR-010 (constitution II); `VOICES` titles, lines and order equal data-model.md «VoiceId and recordings» (incl. Fajr «٣:١٢ دقيقة»)
 - [ ] T011 [P] Unit tests `tests/unit/plan.test.ts` for `buildPlan`/`buildTestEntry`/`reminderMinutes` (contracts/adhan-module.md rules): 7 local days × 5 adhans; times equal `computeDay` for Cairo; entries at or before `now` skipped (also a reminder in the past with its adhan ahead); sorted by `at`; ids `YYYYMMDD-prayer-kind` and unique; Friday Dhuhr text «الجمعة»; Umm al-Qura in Ramadan Isha = Maghrib + 120 min; silent bell → `PlanEntry.sound` `'silent'` and reminder unaffected; `tone` voice → non-Fajr `'tone'`, Fajr `voice: 'fajr'` `sound: 'adhan'`; `PlanEntry.gradual` and `PlanEntry.respectSilent` copied (data-model.md «PlanEntry»); reminder minutes 0 → none; `each` mode per prayer; `AdhanScreenData` fields (data-model.md) incl. `durationMs` per voice; count ≤ 70
 - [ ] T012 [P] Unit tests `tests/unit/adhanBanner.test.ts`: `missingSteps` and `adhanBanner` order notifications → exact alarms → setup (home only), `null` when complete (FR-028, FR-030; data-model.md «SetupState», «Banner»)
@@ -43,7 +43,7 @@ dependency on an unfinished task). Kotlin paths are under
 - [ ] T013 Add `AppSettings.adhanBells`, `AppSettings.adhanVoice`, `AppSettings.adhanGradual`, `AppSettings.adhanRespectSilent`, `AppSettings.preAdhan` with defaults and per-field validation to `src/settings/settings.ts` (data-model.md «AppSettings»; `schemaVersion` stays 1), plus `PreAdhan`/`PreAdhanMinutes`/`VoiceId` types
 - [ ] T014 [P] `src/adhan/lines.ts` (FR-010) and `src/adhan/voices.ts` (data-model.md «VoiceId and recordings»; real durations from the four files)
 - [ ] T015 [P] `src/adhan/copy.ts`: all strings of contracts/adhan-module.md «copy.ts», digits via `toArabicDigits`
-- [ ] T016 `src/adhan/plan.ts`: `buildPlan`, `buildTestEntry`, `reminderMinutes`, `PLAN_DAYS` using `computeDay`, `localDateOf`, `addDays`, `prayerLabel`, `formatTime`, `hijriDate`/`formatHijri` (research R7; depends on T013–T015)
+- [ ] T016 `src/adhan/plan.ts`: `buildPlan`, `buildTestEntry`, `reminderMinutes`, `PLAN_DAYS` producing data-model.md `PlanEntry.id`, `PlanEntry.kind`, `PlanEntry.at`, `PlanEntry.sound`, `PlanEntry.voice` (and `PlanEntry.screen` as `AdhanScreenData`) using `computeDay`, `localDateOf`, `addDays`, `prayerLabel`, `formatTime`, `hijriDate`/`formatHijri` (research R7; depends on T013–T015)
 - [ ] T017 [P] `src/adhan/banner.ts`: `missingSteps`, `adhanBanner`
 - [ ] T018 Native plan core: `adhan/PlanStore.kt` (SharedPreferences `taha_adhan`, keys of data-model.md «Native store»), `adhan/AdhanScheduler.kt` (cancel old ids, `setAlarmClock` for adhan with show-intent to «المواقيت», `setExactAndAllowWhileIdle` for reminders, `setAndAllowWhileIdle` when `canScheduleExactAlarms()` is false; request codes from ids; research R2), `adhan/AdhanNotifications.kt` (channels `adhan` «الأذان» and `pre_adhan` «التنبيه قبل الأذان», research R3)
 - [ ] T019 `adhan/TahaAdhanModule.kt` + `adhan/TahaAdhanPackage.kt` with `setPlan`, `ensureDailyRefresh`, `getPlanInfo`, `getSetupState`, `openSetupStep` (`adhan/SetupSteps.kt`: states and intents of research R8, autostart component list), `takeOpenRequest`/`onOpenRequest` (MainActivity `onNewIntent` forwards `open`); other methods as stubs; register in `MainApplication.kt` (contracts/native-adhan.md)
@@ -90,6 +90,7 @@ dependency on an unfinished task). Kotlin paths are under
 - [ ] T035 [P] [US2] Component tests `tests/components/adhanSetup.test.tsx`: S22 texts and four rows; each button calls `openSetupStep` (notifications: `PermissionsAndroid.request` first on API 33+); granted rows show «تم»; state re-read on focus; «اسمع» toggles `playPreview`/`stopPreview` with the chosen voice; «غيّر» navigates to `AdhanVoice`; «خلصت» and «بعدين، فكّرني من الرئيسية» reset to `Tabs`; three dots, third active
 - [ ] T036 [P] [US2] Component tests `tests/components/battery.test.tsx`: S12 header, intro, the three steps with «تم» or «افتح الإعدادات», step 4 only when `autostartAvailable`, «جرّب الأذان دلوقتي» calls `testAdhan` with `buildTestEntry`'s entry
 - [ ] T037 [P] [US2] Component tests in `tests/components/adhanBanners.test.tsx` (Home part): S01 banner with `setupBannerLine(missing)` opens `Battery`; hidden when complete or when a higher banner applies (FR-028, FR-030)
+- [ ] T046 [US2] `playPreview`/`stopPreview`/`onPreviewEnded` in `adhan/TahaAdhanModule.kt` (second `MediaPlayer`, `USAGE_MEDIA`; `tone` plays the default notification sound) (research R4; moved here from US4 for S22 «اسمع», analysis D1)
 - [ ] T038 [US2] `src/adhan/AdhanSetupScreen.tsx` per S22 (FR-027), using `useSetupState`, `PrimaryButton`, text button, `ProgressDots`; `FIRST_RUN_STEPS = 3` in `src/firstRun/FirstRunLayout.tsx` (S20/S21 show three dots)
 - [ ] T039 [US2] `src/adhan/BatteryScreen.tsx` per S12 (FR-029) with «جرّب الأذان دلوقتي»
 - [ ] T040 [US2] `src/adhan/AdhanBanner.tsx`: S01-style setup banner and S31-style banner component (title, line, button, icon), light and dark
@@ -112,7 +113,6 @@ dependency on an unfinished task). Kotlin paths are under
 **Independent test**: quickstart step 13.
 
 - [ ] T045 [P] [US4] Component tests `tests/components/adhanVoice.test.tsx`: two groups and «الصوت» group as S24; choosing a row saves `AppSettings.adhanVoice` at once (data-model.md); play buttons call `playPreview(id)` and switch to stop; one preview at a time; `onPreviewEnded` resets the icon; leaving calls `stopPreview`; switches save `AppSettings.adhanGradual` and `AppSettings.adhanRespectSilent`; the note text; whole switch rows are pressable
-- [ ] T046 [US4] `playPreview`/`stopPreview`/`onPreviewEnded` in `adhan/TahaAdhanModule.kt` (second `MediaPlayer`, `USAGE_MEDIA`; `tone` plays the default notification sound) (research R4)
 - [ ] T047 [US4] `src/adhan/AdhanVoiceScreen.tsx` per S24 (FR-018–FR-021)
 - [ ] T048 [US4] Settings «التلاوة والأذان» group with row «صوت الأذان» (speaker icon, value = voice title) → `AdhanVoice` in `src/screens/SettingsScreen.tsx` (FR-031); update `tests/components/prayerSettings.test.tsx` expectations
 
@@ -149,8 +149,8 @@ dependency on an unfinished task). Kotlin paths are under
 
 - Setup → Foundational → stories. T007 (spike) gates the rest of Foundational.
 - US1 needs Foundational. US6 needs US1's receiver (T026) for real firing and T007's worker.
-- US2 needs US1's `testAdhan` (S12 button) and US4's preview method for «اسمع» (T046 can be
-  pulled forward; otherwise «اسمع» is wired when US4 lands).
+- US2 needs US1's `testAdhan` (S12 button); the preview method T046 now sits in US2 (analysis D1),
+  so its ID is out of sequence.
 - US3, US4, US5 need only Foundational (+ US1 to hear the result). US7 uses US2's banner
   component (T040) and Home slot (T042).
 - Order: US1 → US6 → US2 → US3 → US4 → US5 → US7 → Polish.

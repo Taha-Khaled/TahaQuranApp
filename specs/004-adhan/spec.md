@@ -39,6 +39,9 @@ after the location step; a Home banner while setup is incomplete."
   incomplete. Exact-alarm banner: «المنبهات الدقيقة مقفولة», «الأذان ممكن يتأخر كام دقيقة لحد ما
   تسمح بيها من إعدادات الموبايل.», «افتح الإعدادات». The notifications-off banner shows on Home too
   (FR-030).
+- Copy for the setup count (analysis U2): Home «الأذان ممكن ميوصلش في وقته. كمّل خطوة واحدة /
+  خطوتين / ٣ خطوات / ٤ خطوات في الإعدادات»; Settings «فيه خطوة واحدة ناقصة / خطوتين ناقصين / ٣
+  خطوات ناقصة / ٤ خطوات ناقصة في إعدادات الموبايل». The S22 notifications button is «فعّل» (U1).
 - The Fajr recording is «٣:١٢ دقيقة» (S24 corrected to the real file length).
 
 ## User Scenarios & Testing *(mandatory)*
@@ -94,7 +97,7 @@ adhan plays at the minute, the S15 screen shows over the lock screen, and «إي
 
 After the location step, first run shows a third step (S22, third dot): «خلّي الأذان يوصلك في
 وقته» with «٤ خطوات بسيطة، ومن غيرهم الموبايل ممكن يمنع الأذان.» and four rows, each with its own
-button that becomes «تم» with a check when done: «الإشعارات» , «المنبهات الدقيقة» («فعّل»), «شاشة
+button that becomes «تم» with a check when done: «الإشعارات» («فعّل»)، «المنبهات الدقيقة» («فعّل»), «شاشة
 الأذان والموبايل مقفول» («اسمح»), «توفير البطارية» («افتح»). Under them, the voice card «صوت
 الأذان» shows the chosen voice with «اسمع» and «غيّر». «خلصت» enters the app; «بعدين، فكّرني من
 الرئيسية» also enters the app. While any of the four steps is not done, Home shows the banner
@@ -289,7 +292,7 @@ late by a few minutes, and Home and «المواقيت» show a banner in the sa
   forward past a prayer: that prayer is not played late.
 - The adhan uses the phone's alarm volume, like an alarm clock: it is heard even when media
   volume is zero; the screen and notification show at any volume.
-- The user swipes the adhan notification away while it plays: the adhan stops.
+- The user swipes the adhan notification away while it plays (Android 14+): the adhan stops.
 - Headphones plugged in: the adhan plays like an alarm, in the headphones and out loud.
 - While adhans are scheduled, the phone may show an alarm-clock icon in the status bar and the
   next adhan as its "next alarm"; this is what keeps the adhan on the exact minute.
@@ -326,8 +329,8 @@ late by a few minutes, and Home and «المواقيت» show a banner in the sa
 **Playing the adhan**
 
 - **FR-006**: At prayer time, if the prayer's bell is on sound and nothing silences it (FR-011),
-  the adhan MUST play from inside the app as media (not as a notification sound), with a visible
-  notification while it plays.
+  the adhan MUST play from inside the app as media (not as a notification sound), with a
+  notification while it plays (visible when the app's notifications are allowed).
 - **FR-007**: Fajr MUST use the Fajr recording («أذان الفجر»); the other four MUST use the chosen
   voice («الأذان ١» by default).
 - **FR-008**: If the user allowed the screen over the lock screen, the prayer's adhan screen (S15)
@@ -347,8 +350,9 @@ late by a few minutes, and Home and «المواقيت» show a banner in the sa
   الصامت» is on (default on); or the user is in a phone call.
 - **FR-012**: «إيقاف الأذان» MUST stop the sound and close the screen. «كتم الصوت» MUST stop the
   sound and keep the screen until the recording would have ended. When the adhan ends, the screen
-  MUST close and the user returns to what they were doing. Swiping away the playing notification
-  or pressing its «إيقاف الأذان» MUST stop the adhan.
+  MUST close and the user returns to what they were doing. Pressing the notification's «إيقاف الأذان»
+  MUST stop the adhan; swiping the notification away also stops it where the system lets the user
+  swipe it (Android 14+; older versions keep it until the adhan ends).
 - **FR-013**: While the adhan plays, other apps' audio MUST pause, and MUST resume after it ends or
   is stopped.
 - **FR-014**: With «علو الصوت يزيد بالتدريج» on, the adhan MUST start low and reach full volume
@@ -402,8 +406,8 @@ late by a few minutes, and Home and «المواقيت» show a banner in the sa
   the screen shows; plus the voice card with «اسمع» and «غيّر»; plus «خلصت» and «بعدين، فكّرني من
   الرئيسية», which both end first run and open Home.
 - **FR-028**: Setup is complete when all four steps of S22 are granted. While it is not, Home MUST
-  show the S01 banner (unless a higher banner applies, FR-030) and Settings the S11 banner, both with the count of missing steps, both
-  opening S12; they hide as soon as setup is complete.
+  show the S01 banner (unless a higher banner applies, FR-030) and Settings the S11 banner, both with the count of missing steps in the
+  words of the Clarifications (U2), both opening S12; they hide as soon as setup is complete.
 - **FR-029**: S12 MUST show «السماح بالمنبهات الدقيقة»، «شاشة الأذان والموبايل مقفول»، «استثناء طه
   من توفير البطارية»، and «التشغيل التلقائي» (only on phones that have it), with «تم» or «افتح
   الإعدادات», and «جرّب الأذان دلوقتي», which runs the adhan flow at once for the next prayer.

@@ -23,7 +23,9 @@ function reminderTitle(name: string, minutes: PreAdhanMinutes): string; // «ا�
 const REMINDER_BODY: string;                           // «اتوضا وجهّز نفسك للصلاة»
 function minutesLabel(m: PreAdhanMinutes): string;     // «مقفول»، «٥ دقايق»، «١٠ دقايق»، «١٥ دقيقة»…
 function preAdhanFooter(pre: PreAdhan): string;        // S04 footer's first part
-function setupBannerLine(missing: number): string;     // «… كمّل خطوتين في الإعدادات» (count words)
+function setupBannerLine(missing: number): string;     // Home: «الأذان ممكن ميوصلش في وقته. كمّل خطوتين في الإعدادات»
+function settingsBannerLine(missing: number): string;  // S11: «فيه خطوتين ناقصين في إعدادات الموبايل»
+// 1–4: «خطوة واحدة / خطوتين / ٣ خطوات / ٤ خطوات» and «خطوة واحدة ناقصة / خطوتين ناقصين / ٣ خطوات ناقصة / ٤ خطوات ناقصة»
 
 // lines.ts (sacred text, constitution II; exact characters of FR-010)
 const ADHAN_LINES: Record<PrayerKey, { text: string; source?: string }>;

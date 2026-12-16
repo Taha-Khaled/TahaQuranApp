@@ -46,7 +46,7 @@ type PreAdhan =
 | `kind` | `'adhan' \| 'reminder'` | |
 | `prayer` | `PrayerKey` | |
 | `at` | `number` | epoch ms; always > `now` when built (FR-004) |
-| `sound` | `'adhan' \| 'tone' \| 'silent'` | adhan only: from bell and voice; reminders `'tone'` (channel sound) |
+| `sound` | `'adhan' \| 'tone' \| 'silent'` | adhan: from bell and voice; reminder: always `'tone'` (the `pre_adhan` channel's sound) |
 | `voice` | `VoiceId` | adhan only; `fajr` for Fajr |
 | `gradual` | `boolean` | copied from settings |
 | `respectSilent` | `boolean` | copied from settings |
