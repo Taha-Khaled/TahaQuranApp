@@ -1,5 +1,7 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
+import { createMMKV } from 'react-native-mmkv';
 import { toGlobal } from '../../src/mushaf/meta';
+import { getMushaf, reloadForTests, setSize } from '../../src/mushaf/store';
 import {
   fireReady,
   firePageChange,
@@ -8,7 +10,14 @@ import {
   renderQuran,
 } from './mushafHarness';
 
-// T024 (FR-007–FR-011, FR-026, FR-027): S03 with the native pager mocked.
+// T024 (FR-007–FR-011, FR-026, FR-027), T030 (FR-012): S03 with the native pager mocked.
+const storage = createMMKV();
+
+beforeEach(() => {
+  storage.remove('mushaf');
+  reloadForTests();
+});
+
 async function openReader(surah: number, ayah: number) {
   await renderQuran();
   await screen.findByTestId('surah-list');
@@ -86,5 +95,53 @@ describe('MushafScreen (S03)', () => {
       expect(screen.queryByLabelText(label)).toBeNull();
       expect(screen.queryByText(label)).toBeNull();
     }
+  });
+
+  describe('font size (US2)', () => {
+    it('shows ٢٦ and «أ+» makes it ٢٨ and saves it', async () => {
+      await openReader(18, 1);
+      expect(screen.getByText('حجم الخط')).toBeOnTheScreen();
+      expect(screen.getByText('٢٦')).toBeOnTheScreen();
+      await fireEvent.press(screen.getByLabelText('كبّر الخط'));
+      expect(screen.getByText('٢٨')).toBeOnTheScreen();
+      expect(getMushaf().size).toBe(28);
+      expect(mushafView().props.fontSize).toBe(28);
+      await fireEvent.press(screen.getByLabelText('صغّر الخط'));
+      expect(getMushaf().size).toBe(26);
+    });
+
+    it('keeps the ayah of the page shown: target = old firstAyah, new request', async () => {
+      await openReader(18, 1);
+      const shown = toGlobal({ surah: 18, ayah: 75 });
+      await firePageChange({
+        page: 300,
+        pageCount: 840,
+        firstAyah: shown,
+        nextFirstAyah: shown + 4,
+      });
+      const before = mushafView().props.target.request;
+      await fireEvent.press(screen.getByLabelText('كبّر الخط'));
+      expect(mushafView().props.target).toEqual({
+        ayah: shown,
+        request: before + 1,
+      });
+    });
+
+    it('«أ+» is disabled at 44 and «أ−» at 18', async () => {
+      setSize(44);
+      await openReader(1, 1);
+      const bigger = screen.getByLabelText('كبّر الخط');
+      expect(bigger).toBeDisabled();
+      await fireEvent.press(bigger);
+      expect(getMushaf().size).toBe(44);
+      expect(screen.getByLabelText('صغّر الخط')).not.toBeDisabled();
+
+      await act(async () => setSize(18));
+      const smaller = screen.getByLabelText('صغّر الخط');
+      expect(smaller).toBeDisabled();
+      await fireEvent.press(smaller);
+      expect(getMushaf().size).toBe(18);
+      expect(screen.getByText('١٨')).toBeOnTheScreen();
+    });
   });
 });

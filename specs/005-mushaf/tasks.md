@@ -85,9 +85,9 @@ The owner had no Android phone (2026-12-16): T018 stays open and the §0 timing 
 
 **Independent test**: quickstart steps 8–11.
 
-- [ ] T030 [P] [US2] Extend `tests/components/mushafScreen.test.tsx`: value shows ٢٦, «أ+» → ٢٨ and `setSize`, disabled at 44 and 18, after a size change the view gets `target` = the old `firstAyah` with a new `request`; labels «كبّر الخط» / «صغّر الخط»
-- [ ] T031 [US2] Size bar in `src/mushaf/MushafScreen.tsx` («حجم الخط», «أ−» value «أ+», 48dp targets, disabled state); on change: read current `firstAyah`, `setSize`, pass `target` (research R7)
-- [ ] T032 [US2] Native: on `fontSize` change keep the old pages visible, re-paginate (cache or compute), jump to `pageOfAyahStart(target)` (the page where the ayah starts) without animation, emit `onPageChange`; then `warm` sizes ±2 in the background (`mushaf/TahaMushafView.kt`, research R5 step 6)
+- [X] T030 [P] [US2] Extend `tests/components/mushafScreen.test.tsx`: value shows ٢٦, «أ+» → ٢٨ and `setSize`, disabled at 44 and 18, after a size change the view gets `target` = the old `firstAyah` with a new `request`; labels «كبّر الخط» / «صغّر الخط»
+- [X] T031 [US2] Size bar in `src/mushaf/MushafScreen.tsx` («حجم الخط», «أ−» value «أ+», 48dp targets, disabled state); on change: read current `firstAyah`, `setSize`, pass `target` (research R7)
+- [X] T032 [US2] Native: on `fontSize` change keep the old pages visible, re-paginate (cache or compute), jump to `pageOfAyahStart(target)` (the page where the ayah starts) without animation, emit `onPageChange`; then `warm` sizes ±2 in the background (`mushaf/TahaMushafView.kt`, research R5 step 6)
 
 **Checkpoint**: quickstart 8–11.
 

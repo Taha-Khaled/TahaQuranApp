@@ -7,9 +7,11 @@ import type { QuranStackParamList } from '../navigation/types';
 import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from '../ui/AppText';
 import { Icon } from '../ui/Icon';
+import { PressableTarget } from '../ui/PressableTarget';
 import { RoundButton } from '../ui/ScreenHeader';
 import { fromGlobal, juzOf, surahName, toGlobal } from './meta';
-import { useMushaf } from './store';
+import { MAX_SIZE, MIN_SIZE, SIZE_STEP } from './record';
+import { setSize, useMushaf } from './store';
 import TahaMushafView, {
   type LayoutStateEvent,
   type PageChangeEvent,
@@ -72,6 +74,12 @@ export function MushafScreen({ navigation, route }: Props) {
     setLayingOut(e.nativeEvent.state !== 'ready');
   };
 
+  // Research R7: the reader stays on the ayah it showed before the size changed.
+  const changeSize = (next: number) => {
+    setTarget({ ayah: firstAyah, request: ++request.current });
+    setSize(next);
+  };
+
   return (
     <View style={[styles.screen, { backgroundColor: colors.bg }]}>
       <View style={[styles.header, { paddingTop: insets.top + 24 }]}>
@@ -98,6 +106,11 @@ export function MushafScreen({ navigation, route }: Props) {
           </AppText>
         </View>
       </View>
+      <SizeBar
+        size={size}
+        onSmaller={() => changeSize(size - SIZE_STEP)}
+        onBigger={() => changeSize(size + SIZE_STEP)}
+      />
       <View
         style={[
           styles.card,
@@ -129,6 +142,61 @@ export function MushafScreen({ navigation, route }: Props) {
   );
 }
 
+/** S03 «حجم الخط» row: «أ−» value «أ+», 18–44 in steps of 2 (FR-012). */
+function SizeBar({
+  size,
+  onSmaller,
+  onBigger,
+}: {
+  size: number;
+  onSmaller: () => void;
+  onBigger: () => void;
+}) {
+  const { colors } = useTheme();
+  const atMin = size <= MIN_SIZE;
+  const atMax = size >= MAX_SIZE;
+  const button = [
+    styles.sizeButton,
+    { backgroundColor: colors.card, borderColor: colors.border },
+  ];
+  return (
+    <View style={styles.sizeBar}>
+      <AppText size={13} color={colors.muted}>
+        حجم الخط
+      </AppText>
+      <View style={styles.sizeControls}>
+        <PressableTarget
+          width={44}
+          height={44}
+          accessibilityLabel="صغّر الخط"
+          accessibilityState={{ disabled: atMin }}
+          onPress={atMin ? undefined : onSmaller}
+          style={[button, atMin && styles.disabled]}
+        >
+          <AppText size={14} color={colors.primary}>
+            أ−
+          </AppText>
+        </PressableTarget>
+        <AppText size={14} weight={600} style={styles.sizeValue}>
+          {toArabicDigits(size)}
+        </AppText>
+        <PressableTarget
+          width={44}
+          height={44}
+          accessibilityLabel="كبّر الخط"
+          accessibilityState={{ disabled: atMax }}
+          onPress={atMax ? undefined : onBigger}
+          style={[button, atMax && styles.disabled]}
+        >
+          <AppText size={17} color={colors.primary}>
+            أ+
+          </AppText>
+        </PressableTarget>
+      </View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   header: {
@@ -146,6 +214,22 @@ const styles = StyleSheet.create({
     minHeight: 44,
     alignSelf: 'flex-start',
   },
+  sizeBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    marginHorizontal: 20,
+  },
+  sizeControls: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  sizeButton: {
+    borderWidth: 1,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sizeValue: { minWidth: 32, textAlign: 'center' },
+  disabled: { opacity: 0.4 },
   card: {
     flex: 1,
     marginTop: 12,
