@@ -27,10 +27,10 @@ Backend (later): ASP.NET Core + SQL Server on MonsterASP, with an admin dashboar
 | `data/places-overrides.json` | Hand-written input for the places build: Egypt's 27 governorates, Arab country names, جدة, and the «فلسطين» divisions (no Israel entry). |
 | `assets/adhan/` | The owner's own adhan recordings: `adhan_1/2/3.m4a` and `adhan_fajr.m4a` (has «الصلاة خير من النوم»). |
 | `assets/icon/taha-icon.svg` | App icon (calligraphy «طه» by the owner). |
-| `src/` | App code (TypeScript): `navigation/`, `screens/`, `ui/` (AppText, icons, controls), `theme/`, `settings/` (MMKV store), `location/` (saved location, `TahaLocation` native module, `locate.ts`), `places/` (place data, search, nearest), `firstRun/` (welcome, location, two-step picker), `crash/` (the only module that may import Firebase), `config/buildFlags.ts` (generated, not in git). Tests in `tests/`. |
+| `src/` | App code (TypeScript): `navigation/`, `screens/`, `ui/` (AppText, icons, controls), `theme/`, `settings/` (MMKV store), `location/` (saved location, `TahaLocation` native module, `locate.ts`), `places/` (place data, search, nearest), `prayer/` (adhan-based times, next prayer, formats, Hijri via `TahaCalendar`), `qibla/` (angle, smoothing, `TahaCompass` sensors), `firstRun/` (welcome, location, two-step picker), `crash/` (the only module that may import Firebase), `config/buildFlags.ts` (generated, not in git). Tests in `tests/`. |
 | `android/` | Native Android project (`app.taha.quran`): RTL forced, fonts, launch screen, adaptive icon. |
 | `scripts/` | `fetch-fonts.sh` (pinned fonts + checksums), `gen-icons.js` (icon and launch screen assets), `gen-build-flags.js` (writes `src/config/buildFlags.ts`), `build-places.js` (downloads GeoNames into `.cache/`, writes `data/places.json`; run by hand, not in CI). |
-| `licenses/` | Licenses of bundled third-party content (`fonts/`, `data/GeoNames.md`; more with later features). |
+| `licenses/` | Licenses of bundled third-party content (`fonts/`, `data/GeoNames.md`, `libraries/adhan.md`; more with later features). |
 | `.github/workflows/android.yml` | CI: typecheck, lint, tests, then a debug-signed test APK for every push (artifact `taha-<branch>-<sha7>`). Crashlytics only when the `GOOGLE_SERVICES_JSON` secret is set. |
 
 Not in the repo yet: the 17 hadith books (≈71 MB of diacritized text). They get a build script in
@@ -52,8 +52,8 @@ The app ships in 3 releases (section «خطة الإصدارات» in the claude
 Release 1 (no server):
 
 1. App shell — done, merged
-2. First run — implemented on `002-first-run`; US1 approved on the phone, picker (US2/US3) waiting for the owner's phone check before merge
-3. Prayer times & qibla
+2. First run — done, merged (plus `fix/location-timeout`, merged)
+3. Prayer times & qibla — in progress on `003-prayer-times`: Setup, Foundational, US1 (S04), US2 (Home card) and US3 (qibla) done; next US4–US6
 4. Adhan
 5. Mushaf & bookmarks
 6. Adhkar, Hisn al-Muslim & sebha

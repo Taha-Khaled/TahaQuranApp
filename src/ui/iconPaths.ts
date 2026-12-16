@@ -35,7 +35,23 @@ export const iconPaths = {
       d: 'M12 2.5l2 2.6 3.2-.6.9 3.1 3 1.4-1.2 3 1.2 3-3 1.4-.9 3.1-3.2-.6-2 2.6-2-2.6-3.2.6-.9-3.1-3-1.4 1.2-3-1.2-3 3-1.4.9-3.1 3.2.6z',
     },
   ],
+  /** Points right: «رجوع» and «اليوم السابق» in RTL. */
   back: [{ type: 'path', d: 'M9 6l6 6-6 6' }],
+  /** Points left: «اليوم التالي» and the end of a link row in RTL (S04). */
+  forward: [{ type: 'path', d: 'M15 6l-6 6 6 6' }],
+  compass: [
+    { type: 'circle', cx: 12, cy: 12, r: 9 },
+    { type: 'path', d: 'M15.5 8.5l-2 5-5 2 2-5z' },
+  ],
+  warning: [
+    { type: 'path', d: 'M12 3l10 18H2z' },
+    { type: 'path', d: 'M12 10v4' },
+    { type: 'path', d: 'M12 17.5v.5' },
+  ],
+  kaaba: [
+    { type: 'path', d: 'M4 8l8-4 8 4v11H4z' },
+    { type: 'path', d: 'M4 11h16' },
+  ],
   pin: [
     { type: 'path', d: 'M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z' },
     { type: 'circle', cx: 12, cy: 9, r: 2.5 },
