@@ -139,6 +139,8 @@ dependencies {
     implementation("com.facebook.react:react-android")
     // Daily adhan re-plan in the background (constitution III, feature 4 research R6, R14).
     implementation("androidx.work:work-runtime-ktx:2.10.1")
+    // Right-to-left mushaf pager (feature 5 research R6; Apache-2.0).
+    implementation("androidx.viewpager2:viewpager2:1.1.0")
 
     // Kotlin unit tests for the adhan decision (research R13).
     testImplementation("junit:junit:4.13.2")
