@@ -7,7 +7,7 @@ Validation on a phone with the CI APK (`taha-006-adhkar-<sha7>`), after `npm run
 
 `node scripts/build-adhkar.js` writes `src/adhkar/data/adhkar.json` and `data/hisn-groups-report.md`.
 The owner reads the report: 16 groups in the S34 order with the design's counts, every chapter 1–132
-once, the six chips, list sizes 23 / 21 / 8 / 13 / 31. Screens start only after the owner's OK.
+once, the six chips, list sizes 23 / 21 / 8 / 13 / 31, and every sebha phrase (`data/sebha.json`) beside the full text of dhikr 69 or 106, each an exact substring. Screens start only after the owner's OK.
 
 ## Adhkar tab (US1, US2)
 
@@ -27,7 +27,7 @@ once, the six chips, list sizes 23 / 21 / 8 / 13 / 31. Screens start only after 
 ## Sebha (US3)
 
 10. Tap the circle 40 times: one longer vibration at ٣٣, then ٧ «من ٣٣», «المجموع النهارده ٤٠».
-11. Switch to «الْحَمْدُ لِلَّهِ», tap 5: total ٤٥; switch back: ٧ is kept. «تصفير»: 0, total ٤٥.
+11. Switch to «وَالْحَمْدُ لِلَّهِ», tap 5: total ٤٥; switch back: ٧ is kept. «تصفير»: 0, total ٤٥.
 12. 20 fast taps: the number goes up by exactly 20.
 
 ## Hisn al-Muslim (US4, US5)

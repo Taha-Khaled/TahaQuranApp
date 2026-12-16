@@ -27,14 +27,14 @@
 | Export | Meaning |
 |---|---|
 | `useAdhkar()` / `getAdhkar()` | the record of data-model.md, with expired sets read as zeros for `now` |
-| `countDhikr(place, number)` | +1 up to the dhikr's count; returns `'counted' \| 'completed' \| 'full'` |
-| `resetDhikr(place, number)` | that counter → 0 |
+| `countDhikr(place, itemKey)` | +1 up to the item's count; returns `'counted' \| 'completed' \| 'full'` |
+| `resetDhikr(place, itemKey)` | that counter → 0 |
 | `advanceSequence(place)` / `restartSequence(place)` | order mode; returns `'counted' \| 'step' \| 'done'` |
 | `sebhaTap()` / `sebhaReset()` / `sebhaSelect(i)` | free sebha; `sebhaTap` returns `'counted' \| 'round'` |
 | `toggleFavorite(number)` | returns `'added' \| 'removed'` |
 | `subscribe(listener)` | for tests |
 
-`place` is a `ListKey` or `'chapter'`. The store never touches text; screens read text from
+`place` is a `ListKey` or `'chapter'`; `itemKey` is the item `id` in `general` and the dhikr number elsewhere (data-model.md). The store never touches text; screens read text from
 `src/adhkar/data.ts`.
 
 ## Native module `TahaClipboard` (codegen TurboModule)

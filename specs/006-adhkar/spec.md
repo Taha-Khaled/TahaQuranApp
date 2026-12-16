@@ -83,8 +83,8 @@ after Fajr the progress is «٠ من ٨»; after Maghrib «٠ من ٧».
 2. **Given** a new prayer time arrives, **When** the user looks at «بعد الصلاة», **Then** its
    counters are back to 0 and the faded state follows the new prayer.
 3. **Given** dhikr 69 (33 × 3 then once), **When** the user taps «عدّ في السبحة» on its card,
-   **Then** the sebha opens in order mode (S37) set to «سُبْحَانَ اللَّهِ» 33, «الْحَمْدُ لِلَّهِ» 33,
-   «اللَّهُ أَكْبَرُ» 33, «لَا إِلَهَ إِلَّا اللَّهُ…» 1; when the sequence ends, the card shows «تم».
+   **Then** the sebha opens in order mode (S37) set to the steps of FR-003 (book spelling): «سُبْحَانَ اللَّهِ» 33, «وَالْحَمْدُ لِلَّهِ» 33,
+   «وَاللَّهُ أَكْبَرُ» 33, «لاَ إِلَهَ إِلاَّ اللَّهُ…» 1; when the sequence ends, the card shows «تم».
 4. **Given** the «النوم» tab, **When** the user opens it, **Then** it shows the 13 adhkar of chapter
    28, and dhikr 106 has «عدّ في السبحة» with 33, 33, 34.
 5. **Given** the «عامة» tab, **When** the user opens it, **Then** it shows the 31 adhkar of the
@@ -223,10 +223,15 @@ the sebha.
 - **FR-002**: A hand-written group file MUST place every one of the 132 chapters in exactly one of the
   16 groups of S34, with the design's group names and chapter counts (11, 4, 13, 5, 9, 4, 7, 7, 7, 9,
   9, 16, 11, 7, 9, 4) and the six «الأكثر استخداماً» chips; a generated review report lists every
-  group with its chapters. No screen uses the groups before the owner approves the report.
-- **FR-003**: The two multi-step adhkar MUST be defined as sequences: 69 = «سُبْحَانَ اللَّهِ» 33,
-  «الْحَمْدُ لِلَّهِ» 33, «اللَّهُ أَكْبَرُ» 33, «لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ…» 1; 106 =
-  «سُبْحَانَ اللَّهِ» 33, «الْحَمْدُ لِلَّهِ» 33, «اللَّهُ أَكْبَرُ» 34.
+  group with its chapters and every sebha phrase of FR-003. No screen uses the groups or the phrases
+  before the owner approves the report.
+- **FR-003**: Every sebha phrase (the four free-sebha adhkar and the steps of 69 and 106) MUST be
+  taken from a hand-written phrase file, each phrase an exact substring of the dhikr it cites (69 or
+  106), copied as the book writes it, not as the design spells it; the build fails otherwise. The two
+  multi-step adhkar are sequences: 69 = «سُبْحَانَ اللَّهِ» 33, «وَالْحَمْدُ لِلَّهِ» 33, «وَاللَّهُ
+  أَكْبَرُ» 33, «لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ
+  وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ» 1; 106 = «سُبْحَانَ اللَّهِ» 33, «وَالْحَمْدُ لِلَّهِ» 33, «وَاللَّهُ
+  أَكْبَرُ» 34.
 
 **Adhkar tab (S09, S38, S25)**
 
@@ -243,7 +248,7 @@ the sebha.
   text or the counter counts one with a light vibration; counting stops at the count.
 - **FR-008**: Adhkar 69 and 106 MUST show «٣٣ × ٣ وبعدها مرة» / «٣٣ و٣٣ و٣٤» and a «عدّ في السبحة»
   button in place of the counter; it opens the sebha in order mode for that dhikr, and the card shows
-  «تم» when the sequence ends.
+  «تم» when the sequence ends; a finished sequence counts as done in the tab's progress.
 - **FR-009**: In «بعد الصلاة», 72 MUST carry «بعد الفجر والمغرب» and 73 «بعد الفجر»; when the last
   prayer time that passed is another prayer they are faded with «مش محسوب دلوقتي», still countable,
   and left out of the progress.
@@ -251,21 +256,22 @@ the sebha.
   counters of «بعد الصلاة» at every prayer time. Counters MUST survive closing the app until their
   reset.
 - **FR-011**: When every dhikr of «الصباح» or «المساء» is complete, S25 MUST replace the list:
-  «تقبّل الله», «خلّصت أذكار الصباح النهارده. أذكار المساء هتوصلك بعد صلاة العصر.» (evening: the
-  matching text), «افتح السبحة» and «راجع أذكار الصباح/المساء». Other tabs show «تم» on each card
+  «تقبّل الله», «خلّصت أذكار الصباح النهارده. أذكار المساء هتوصلك بعد صلاة العصر.» (evening:
+  «خلّصت أذكار المساء النهارده. أذكار الصباح هتوصلك بعد صلاة الفجر.»), «افتح السبحة» and «راجع
+  أذكار الصباح» / «راجع أذكار المساء». Other tabs show «تم» on each card
   only.
 
 **Sebha (S10, S37)**
 
-- **FR-012**: The free sebha MUST offer «سُبْحَانَ اللَّهِ», «الْحَمْدُ لِلَّهِ», «اللَّهُ أَكْبَرُ» and
-  «لَا إِلَهَ إِلَّا اللَّهُ», show the selected dhikr, the counter «N» with «من ٣٣», the hint «اضغط
+- **FR-012**: The free sebha MUST offer the four phrases of FR-003 taken from dhikr 69 («سُبْحَانَ
+  اللَّهِ», «وَالْحَمْدُ لِلَّهِ», «وَاللَّهُ أَكْبَرُ», «لاَ إِلَهَ إِلاَّ اللَّهُ»), show the selected dhikr, the counter «N» with «من ٣٣», the hint «اضغط
   في أي حتة على الدايرة · المجموع النهارده N» and «تصفير».
 - **FR-013**: A tap anywhere on the circle MUST count one with a light vibration. Reaching 33 MUST give
   a longer vibration; the next tap starts a new round at 1. Each dhikr keeps its own counter.
 - **FR-014**: «المجموع النهارده» MUST be the sum of all sebha taps (free and order mode) since the
   last Fajr; it and the sebha counters reset at Fajr. «تصفير» resets only the current counter.
-- **FR-015**: Order mode (S37) MUST show «تسبيح بعد الصلاة · حصن المسلم ٦٩» (or the sleep one for
-  106), the steps with their counts (a done step has a check), the current dhikr, «N من <count>», the
+- **FR-015**: Order mode (S37) MUST show «تسبيح بعد الصلاة · حصن المسلم ٦٩» (106: «تسبيح قبل النوم ·
+  حصن المسلم ١٠٦»), the steps with their counts (a done step has a check), the current dhikr, «N من <count>», the
   hint «لما توصل <count> هتنتقل لوحدها لـ «<next>»، مع اهتزازة أطول شوية» and «ابدأ من الأول»; at
   each step's count it moves to the next by itself with a longer vibration.
 
@@ -279,7 +285,8 @@ the sebha.
   «ذكران» / «N أذكار» for 3–10 / «N ذكر» from 11); tapping again closes it.
 - **FR-018**: S35 MUST show the chapter name, «حصن المسلم · باب N · <count>», the hint «الذكر اللي
   بيتكرر، اضغط على العدّاد عشان تعدّ», and for each dhikr its number, «مرة واحدة» or a counter
-  «done / count», the text, «الفضل والتخريج» with its reference, and «المفضلة», «نسخ», reset; then
+  «done / count» (tapping the text or the counter counts, as in the tabs), the text, «الفضل والتخريج»
+  with its reference, and «المفضلة», «نسخ», reset; then
   «الباب الجاي · N» with the next chapter's name (none after 132). Chapter counters reset at Fajr.
 
 **Favorites and copy**
@@ -341,7 +348,12 @@ the sebha.
   (`hisn_number`); tapping a reminder notification to open it arrives with feature 7.
 - The S25 text promises that evening adhkar «هتوصلك»; the reminder that delivers it arrives with
   feature 7 in the same release.
-- New copy not in the design: the copy confirmation «اتنسخ», and «٣٣ و٣٣ و٣٤» on dhikr 106 (the design shows only 69's «٣٣ × ٣ وبعدها مرة»).
+- New copy not in the design (approved): the copy confirmation «اتنسخ»; «٣٣ و٣٣ و٣٤» on dhikr 106
+  (the design shows only 69's «٣٣ × ٣ وبعدها مرة»); the order-mode title «تسبيح قبل النوم · حصن
+  المسلم ١٠٦»; the evening S25 text «خلّصت أذكار المساء النهارده. أذكار الصباح هتوصلك بعد صلاة
+  الفجر.» and «راجع أذكار المساء».
+- The sebha phrases follow the book's spelling in 69 and 106 (e.g. «وَالْحَمْدُ لِلَّهِ» with its
+  «وَ», «لاَ إِلَهَ إِلاَّ اللَّهُ»), not the design's (owner, 2026-12-17).
 - Favorites and counters are saved on the phone only (sync is phase 2).
 - The four open data issues kept for phase 2 (takhrij of 75 and 76, diacritics in 98 and 136) stay as
   they are.

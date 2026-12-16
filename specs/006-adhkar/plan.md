@@ -71,6 +71,7 @@ specs/006-adhkar/
 ```text
 data/
 ├── hisn-groups.json            # hand-written: 16 groups + 6 chips (research R2)
+├── sebha.json                  # hand-written: sebha phrases, exact substrings of 69/106 (R3)
 └── hisn-groups-report.md       # generated review copy
 scripts/build-adhkar.js         # writes the two generated files; checks counts and lists
 src/adhkar/
@@ -109,7 +110,7 @@ like `QuranStack`.
 1. **Setup**: folders, `VIBRATE`, the clipboard module skeleton and its mock, and
    `licenses/data/Hisn-al-Muslim.md` (the two MIT sources: YousefAsalya/Islamic-Pro-azkar-API and
    asellam/HisnElMuslim, with their copyright lines, and the author's free-distribution condition).
-2. **2A data (stop)**: `data/hisn-groups.json`, `scripts/build-adhkar.js`, generated `adhkar.json`
+2. **2A data (stop)**: `data/hisn-groups.json`, `data/sebha.json`, `scripts/build-adhkar.js`, generated `adhkar.json`
    and `data/hisn-groups-report.md`, data tests (SC-001). **Stop for the owner's review of the
    report.**
 3. **2B shared**: `data.ts`, `period.ts`, `counting.ts`, `record.ts`, `store.ts`, `usePeriod.ts`,

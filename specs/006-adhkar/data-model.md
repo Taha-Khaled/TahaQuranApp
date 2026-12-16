@@ -12,6 +12,17 @@
 Build checks: every chapter 1–132 in exactly one group; counts 11, 4, 13, 5, 9, 4, 7, 7, 7, 9, 9,
 16, 11, 7, 9, 4.
 
+## Hand-written input: `data/sebha.json`
+
+| Field | Type | Rules |
+|---|---|---|
+| `free[]` | array of 4 | `{ text, from: 69 }`: «سُبْحَانَ اللَّهِ», «وَالْحَمْدُ لِلَّهِ», «وَاللَّهُ أَكْبَرُ», «لاَ إِلَهَ إِلاَّ اللَّهُ» |
+| `sequences["69"]` | object | `title` «تسبيح بعد الصلاة», `line` «٣٣ × ٣ وبعدها مرة», `steps[]` `{ text, target }`: «سُبْحَانَ اللَّهِ» 33, «وَالْحَمْدُ لِلَّهِ» 33, «وَاللَّهُ أَكْبَرُ» 33, «لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ» 1 |
+| `sequences["106"]` | object | `title` «تسبيح قبل النوم», `line` «٣٣ و٣٣ و٣٤», steps «سُبْحَانَ اللَّهِ» 33, «وَالْحَمْدُ لِلَّهِ» 33, «وَاللَّهُ أَكْبَرُ» 34 |
+
+Build check: every `text` is an exact substring of `adhkar[from-1].text` (`from` = 69 for `free[]`, the
+sequence's own number for its steps); any mismatch fails the build.
+
 ## Generated: `src/adhkar/data/adhkar.json` (by `scripts/build-adhkar.js`; never edit by hand)
 
 | Field | Type | Rules |
@@ -30,20 +41,21 @@ Build checks: every chapter 1–132 in exactly one group; counts 11, 4, 13, 5, 9
 | `lists.sleep` | number[13] | 99–111 |
 | `general[]` | 31 items | `{ id, text, hisnNumber, count }`; `text` byte-identical to `data/azkar_notifications.json`, `count` = `adhkar[hisnNumber-1].count` |
 | `prayerOnly` | object | `{ "72": ["fajr","maghrib"], "73": ["fajr"] }` with labels «بعد الفجر والمغرب», «بعد الفجر» |
-| `sequences` | object | `69`: steps `[«سُبْحَانَ اللَّهِ» 33, «الْحَمْدُ لِلَّهِ» 33, «اللَّهُ أَكْبَرُ» 33, «لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ…» 1]`, title «تسبيح بعد الصلاة», line «٣٣ × ٣ وبعدها مرة»; `106`: `[33, 33, 34]`, title «تسبيح قبل النوم», line «٣٣ و٣٣ و٣٤» |
+| `sebha` | object | `free[]` and `sequences` copied from `data/sebha.json` after the substring check |
 | `sourceSha256` | string | SHA-256 of `data/hisn_almuslim.json` the file was built from |
 
 ## Generated: `data/hisn-groups-report.md`
 
 The owner's review copy: each group with its chapters (number, name, «ذكر واحد / ذكران / N أذكار»),
-the chips, the list sizes, and the build checks. Never edited by hand.
+the chips, the list sizes, every sebha phrase beside the full text of the dhikr it comes from, and
+the build checks. Never edited by hand.
 
 ## User data: MMKV record `adhkar` (on the phone only)
 
 | Field | Type | Rules |
 |---|---|---|
-| `lists[key]` | `{ changedAt: number, counts: Record<number, number> }` | key `morning`, `evening`, `afterPrayer`, `sleep`, `general`; counts 0…count; for «عامة» the key is the item `id` |
-| `chapters` | same shape | counts by dhikr number |
+| `lists[key]` | `{ changedAt: number, counts: Record<number, number> }` | key `morning`, `evening`, `afterPrayer`, `sleep`, `general`; `counts` keyed by `itemKey`: the item `id` in `general`, the dhikr number everywhere else; values 0…count |
+| `chapters` | same shape | `itemKey` = dhikr number |
 | `sequences[place]` | `{ changedAt, step: 0…n, count }` | place `afterPrayer:69`, `sleep:106`, `chapter:69`, `chapter:106` (one per place, like counters); `step = n` means done |
 | `sebha` | `{ changedAt, selected: 0…3, counts: [n,n,n,n], total: number }` | counts 0…33 |
 | `favorites` | `{ number, addedAt }[]` | newest first, one per dhikr |
@@ -59,5 +71,6 @@ writes `changedAt = now`. Unknown or broken stored values read as defaults.
   at the last target → done (the card shows «تم»); «ابدأ من الأول» → `(0, 0)`.
 - Sebha: `counts[s]` 0 → 33 (long vibration) → next tap 1; every tap adds 1 to `total`; «تصفير» →
   `counts[s] = 0`.
+- A finished sequence (69 in «بعد الصلاة») counts as a done dhikr in its list's progress.
 - Morning/evening complete (every dhikr at its count) → S25 shown; «راجع» shows the list until the
   next change or reset.

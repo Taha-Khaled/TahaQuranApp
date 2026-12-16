@@ -29,8 +29,11 @@
   - «الصباح» = chapter 27 minus 97 (23), «المساء» = 27 minus 93, 94, 95 (21), «بعد الصلاة» = 25 (8),
     «النوم» = 28 (13), «عامة» = the 31 reminder items in file order.
   - Prayer labels: 72 `fajr`+`maghrib` «بعد الفجر والمغرب»; 73 `fajr` «بعد الفجر».
-  - Sequences: 69 = 33, 33, 33, 1; 106 = 33, 33, 34, with the step texts of the spec; display lines
-    «٣٣ × ٣ وبعدها مرة» and «٣٣ و٣٣ و٣٤».
+  - Sebha phrases from the hand-written `data/sebha.json`: the four free-sebha phrases and the
+    steps of 69 (33, 33, 33, 1) and 106 (33, 33, 34), each an exact substring of its dhikr's text as
+    the book writes it; the build fails on any mismatch, and the report shows them for review
+    (constitution II: adhkar text only from bundled sources). Display lines «٣٣ × ٣ وبعدها مرة»
+    and «٣٣ و٣٣ و٣٤».
   - «عامة» items keep their own short `text` and take `count` from the dhikr at `hisn_number`.
 - **Rationale**: the counts in the spec become tests on the generated file (SC-001).
 
