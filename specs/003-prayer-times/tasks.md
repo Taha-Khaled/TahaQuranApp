@@ -93,10 +93,10 @@ dependency on an unfinished task).
 
 **Independent test**: «مذهب العصر» → «الحنفي» → preview later → «تم» → S04 shows the later Asr and «العصر: الحنفي».
 
-- [ ] T035 [P] [US4] Component tests in `tests/components/prayerSettings.test.tsx`: section rows and values, S26 order and lines, draft vs «تم», dismiss keeps the old value, S27 preview changes before «تم», values survive a store reload
-- [ ] T036 [P] [US4] `src/ui/BottomSheetList.tsx` on `Modal` (research R7) and `src/ui/SettingsRow.tsx`
-- [ ] T037 [US4] `src/settings/CalcMethodSheet.tsx` (S26) and `src/settings/AsrMadhabSheet.tsx` (S27, «العصر النهارده» preview) writing `AppSettings.prayerMethod` / `AppSettings.asrMadhab` through `updateSettings` (data-model.md)
-- [ ] T038 [US4] «المواقيت» section in `src/screens/SettingsScreen.tsx` (FR-016); the «الموقع» row shows its value (opening the picker is T042)
+- [X] T035 [P] [US4] Component tests in `tests/components/prayerSettings.test.tsx`: section rows and values, S26 order and lines, draft vs «تم», dismiss keeps the old value, S27 preview changes before «تم», values survive a store reload
+- [X] T036 [P] [US4] `src/ui/BottomSheetList.tsx` on `Modal` (research R7) and `src/ui/SettingsRow.tsx`
+- [X] T037 [US4] `src/settings/CalcMethodSheet.tsx` (S26) and `src/settings/AsrMadhabSheet.tsx` (S27, «العصر النهارده» preview) writing `AppSettings.prayerMethod` / `AppSettings.asrMadhab` through `updateSettings` (data-model.md)
+- [X] T038 [US4] «المواقيت» section in `src/screens/SettingsScreen.tsx` (FR-016); the «الموقع» row shows its value (opening the picker is T042)
 
 ## Phase 7: User Story 5 — change the city (P2)
 

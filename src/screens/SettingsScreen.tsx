@@ -1,13 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { TEST_CRASH_ENABLED } from '../config/buildFlags';
 import { testCrash } from '../crash/crashReporting';
+import type { SavedLocation } from '../location/location';
+import { useSavedLocation } from '../location/store';
+import { madhabInfo, methodInfo } from '../prayer/methods';
+import { AsrMadhabSheet } from '../settings/AsrMadhabSheet';
+import { CalcMethodSheet } from '../settings/CalcMethodSheet';
 import { updateSettings, useSettings } from '../settings/store';
 import type { Appearance } from '../settings/settings';
 import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from '../ui/AppText';
 import { RoundButton, ScreenHeader } from '../ui/ScreenHeader';
 import { Segmented, type SegmentedOption } from '../ui/Segmented';
+import { SettingsGroup, SettingsRow } from '../ui/SettingsRow';
 
 const APPEARANCE_OPTIONS: readonly SegmentedOption<Appearance>[] = [
   { value: 'auto', label: 'تلقائي' },
@@ -18,12 +24,27 @@ const APPEARANCE_OPTIONS: readonly SegmentedOption<Appearance>[] = [
 type Props = {
   /** Back to the screen Settings was opened from (US2 scenario 4). */
   onBack: () => void;
+  /** «الموقع»: the picker in «احفظ» mode (FR-019). */
+  onOpenLocation?: () => void;
 };
 
-/** Settings (S11Settings). This feature has only «المظهر»; later features add their sections. */
-export function SettingsScreen({ onBack }: Props) {
+/** «GPS · القاهرة» for a GPS location, else the place name (FR-016). */
+export function locationValue(location: SavedLocation | null): string {
+  if (location === null) {
+    return '';
+  }
+  return location.source === 'gps' ? `GPS · ${location.placeName}` : location.placeName;
+}
+
+type Sheet = 'method' | 'madhab' | null;
+
+/** Settings (S11Settings): «المظهر» and «المواقيت»; later features add their sections. */
+export function SettingsScreen({ onBack, onOpenLocation }: Props) {
   const { colors } = useTheme();
-  const { appearance } = useSettings();
+  const { appearance, prayerMethod, asrMadhab } = useSettings();
+  const location = useSavedLocation();
+  const [sheet, setSheet] = useState<Sheet>(null);
+  const close = () => setSheet(null);
   return (
     <ScrollView
       style={{ backgroundColor: colors.bg }}
@@ -49,6 +70,38 @@ export function SettingsScreen({ onBack }: Props) {
         value={appearance}
         onChange={value => updateSettings({ appearance: value })}
       />
+      <AppText
+        accessibilityRole="header"
+        size={13}
+        weight={600}
+        color={colors.primary}
+        style={styles.section}>
+        المواقيت
+      </AppText>
+      {/* Row order as in S11. */}
+      <SettingsGroup>
+        <SettingsRow
+          icon="calc"
+          label="طريقة الحساب"
+          value={methodInfo(prayerMethod).shortName}
+          onPress={() => setSheet('method')}
+        />
+        <SettingsRow
+          icon="clock"
+          label="مذهب العصر"
+          value={madhabInfo(asrMadhab).name}
+          onPress={() => setSheet('madhab')}
+        />
+        <SettingsRow
+          icon="pin"
+          label="الموقع"
+          value={locationValue(location)}
+          onPress={() => onOpenLocation?.()}
+          last
+        />
+      </SettingsGroup>
+      <CalcMethodSheet visible={sheet === 'method'} onClose={close} />
+      <AsrMadhabSheet visible={sheet === 'madhab'} onClose={close} />
     </ScrollView>
   );
 }
