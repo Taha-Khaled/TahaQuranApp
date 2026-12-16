@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useSetupState } from '../adhan/useSetupState';
 import { useSavedLocation } from '../location/store';
 import {
   formatCountdown,
@@ -12,7 +13,7 @@ import { nextPrayer } from '../prayer/next';
 import { addDays, localDateOf, prayerLabel, ROW_KEYS } from '../prayer/times';
 import { useNow } from '../prayer/useNow';
 import { usePrayerDay } from '../prayer/usePrayerDay';
-import { useSettings } from '../settings/store';
+import { updateSettings, useSettings } from '../settings/store';
 import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from '../ui/AppText';
 import { Icon } from '../ui/Icon';
@@ -33,15 +34,20 @@ type Props = {
 
 /**
  * «مواقيت الصلاة» (S04, FR-007). The shown day is kept as an offset from today, so at midnight or
- * after a clock change the screen moves to the new day by itself (US1 scenario 7). The adhan bells,
- * the notifications banner and the pre-adhan part of the footer are feature 4 (FR-008).
+ * after a clock change the screen moves to the new day by itself (US1 scenario 7). Feature 4 adds
+ * the adhan bells (FR-017), the adhan banners (FR-030) and the pre-adhan footer part (FR-025).
  */
-export function PrayerTimesScreen({ onOpenSettings, onChangeCity, onOpenQibla }: Props) {
+export function PrayerTimesScreen({
+  onOpenSettings,
+  onChangeCity,
+  onOpenQibla,
+}: Props) {
   const { colors } = useTheme();
   const now = useNow(1000);
   const [offset, setOffset] = useState(0);
   const location = useSavedLocation();
-  const { prayerMethod, asrMadhab } = useSettings();
+  const { prayerMethod, asrMadhab, adhanBells } = useSettings();
+  const { notifications } = useSetupState();
 
   const todayDate = localDateOf(now);
   const today = usePrayerDay(todayDate);
@@ -61,7 +67,11 @@ export function PrayerTimesScreen({ onOpenSettings, onChangeCity, onOpenQibla }:
         title="مواقيت الصلاة"
         titleColor="ink"
         end={
-          <RoundButton icon="gear" accessibilityLabel="الإعدادات" onPress={onOpenSettings} />
+          <RoundButton
+            icon="gear"
+            accessibilityLabel="الإعدادات"
+            onPress={onOpenSettings}
+          />
         }
       />
       <ScrollView contentContainerStyle={styles.content}>
@@ -75,7 +85,8 @@ export function PrayerTimesScreen({ onOpenSettings, onChangeCity, onOpenQibla }:
               accessibilityRole="button"
               onPress={onChangeCity}
               hitSlop={{ top: 2, bottom: 2 }}
-              style={styles.link}>
+              style={styles.link}
+            >
               <AppText size={13} weight={600} color={colors.primary}>
                 تغيير المدينة
               </AppText>
@@ -107,33 +118,49 @@ export function PrayerTimesScreen({ onOpenSettings, onChangeCity, onOpenQibla }:
         {next ? (
           <View style={styles.countdown}>
             <AppText size={13} color={colors.muted} style={styles.center}>
-              {`باقي على ${prayerLabel(next.key, next.isTomorrow ? tomorrow.isFriday : today.isFriday)}`}
+              {`باقي على ${prayerLabel(
+                next.key,
+                next.isTomorrow ? tomorrow.isFriday : today.isFriday,
+              )}`}
             </AppText>
             <AppText
               size={40}
               weight={700}
               color={colors.primary}
               style={[styles.center, styles.countdownText]}
-              testID="prayer-countdown">
+              testID="prayer-countdown"
+            >
               {formatCountdown(next.at.getTime() - now.getTime())}
             </AppText>
           </View>
         ) : null}
 
         <View
-          style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          style={[
+            styles.card,
+            { backgroundColor: colors.card, borderColor: colors.border },
+          ]}
+        >
           {ROW_KEYS.map(key => {
-            const isNext = next !== null && !next.isTomorrow && next.key === key;
+            const isNext =
+              next !== null && !next.isTomorrow && next.key === key;
             return (
               <View
                 key={key}
                 testID={`prayer-row-${key}`}
                 accessibilityLabel={
                   isNext
-                    ? `${prayerLabel(key, shown.isFriday)} ${formatTime(shown[key], true)}، الجاية`
+                    ? `${prayerLabel(key, shown.isFriday)} ${formatTime(
+                        shown[key],
+                        true,
+                      )}، الجاية`
                     : undefined
                 }
-                style={[styles.row, isNext && { backgroundColor: colors.goldbg }]}>
+                style={[
+                  styles.row,
+                  isNext && { backgroundColor: colors.goldbg },
+                ]}
+              >
                 <View style={styles.rowName}>
                   <AppText size={16} weight={600}>
                     {prayerLabel(key, shown.isFriday)}
@@ -143,7 +170,8 @@ export function PrayerTimesScreen({ onOpenSettings, onChangeCity, onOpenQibla }:
                       size={11}
                       weight={600}
                       color={BADGE_TEXT}
-                      style={[styles.badge, { backgroundColor: colors.inkbg }]}>
+                      style={[styles.badge, { backgroundColor: colors.inkbg }]}
+                    >
                       الجاية
                     </AppText>
                   ) : null}
@@ -151,20 +179,42 @@ export function PrayerTimesScreen({ onOpenSettings, onChangeCity, onOpenQibla }:
                 <AppText size={16} weight={600}>
                   {formatTime(shown[key], true)}
                 </AppText>
+                {key === 'sunrise' ? (
+                  <View style={styles.bellSpace} />
+                ) : (
+                  <Bell
+                    name={prayerLabel(key, shown.isFriday)}
+                    sound={adhanBells[key] === 'sound'}
+                    notificationsOff={!notifications}
+                    color={isNext ? colors.ink : colors.primary}
+                    onPress={() =>
+                      updateSettings({
+                        adhanBells: {
+                          ...adhanBells,
+                          [key]:
+                            adhanBells[key] === 'sound' ? 'silent' : 'sound',
+                        },
+                      })
+                    }
+                  />
+                )}
               </View>
             );
           })}
         </View>
 
         <AppText size={12} color={colors.muted} style={styles.footer}>
-          {`${methodInfo(prayerMethod).name} · العصر: ${madhabInfo(asrMadhab).name}`}
+          {`${methodInfo(prayerMethod).name} · العصر: ${
+            madhabInfo(asrMadhab).name
+          }`}
         </AppText>
 
         {onOpenQibla ? (
           <Pressable
             accessibilityRole="button"
             onPress={onOpenQibla}
-            style={[styles.qibla, { backgroundColor: colors.strip }]}>
+            style={[styles.qibla, { backgroundColor: colors.strip }]}
+          >
             <Icon name="compass" size={24} color={colors.primary} />
             <AppText size={15} weight={600} style={styles.qiblaText}>
               اتجاه القبلة
@@ -174,6 +224,41 @@ export function PrayerTimesScreen({ onOpenSettings, onChangeCity, onOpenQibla }:
         ) : null}
       </ScrollView>
     </View>
+  );
+}
+
+/**
+ * S04 bell (FR-017): adhan sound or a silent notification for this prayer. With notifications
+ * off every bell shows the off icon (S31). A change re-plans through sync.ts.
+ */
+function Bell({
+  name,
+  sound,
+  notificationsOff,
+  color,
+  onPress,
+}: {
+  name: string;
+  sound: boolean;
+  notificationsOff: boolean;
+  color: string;
+  onPress: () => void;
+}) {
+  return (
+    <PressableTarget
+      width={44}
+      height={44}
+      accessibilityRole="button"
+      accessibilityLabel={`جرس ${name}، ${sound ? 'بصوت الأذان' : 'صامت'}`}
+      onPress={onPress}
+      style={styles.bell}
+    >
+      <Icon
+        name={sound && !notificationsOff ? 'bell' : 'belloff'}
+        size={20}
+        color={color}
+      />
+    </PressableTarget>
   );
 }
 
@@ -194,7 +279,11 @@ function DayArrow({
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
-      style={[styles.arrow, { backgroundColor: colors.card, borderColor: colors.border }]}>
+      style={[
+        styles.arrow,
+        { backgroundColor: colors.card, borderColor: colors.border },
+      ]}
+    >
       <Icon name={icon} size={18} color={colors.primary} />
     </PressableTarget>
   );
@@ -249,6 +338,8 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   rowName: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  bell: { alignItems: 'center', justifyContent: 'center' },
+  bellSpace: { width: 44 },
   badge: {
     borderRadius: 6,
     paddingHorizontal: 6,

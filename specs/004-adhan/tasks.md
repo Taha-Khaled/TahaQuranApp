@@ -103,8 +103,8 @@ dependency on an unfinished task). Kotlin paths are under
 
 **Independent test**: quickstart step 12.
 
-- [ ] T043 [P] [US3] Component tests `tests/components/bells.test.tsx`: five bells (none on sunrise), tap toggles `AppSettings.adhanBells` (data-model.md) and the icon, a11y label «جرس <prayer>، بصوت الأذان/صامت», notifications off → off icon for all, Friday row label «الجمعة»
-- [ ] T044 [US3] Bells in `src/screens/PrayerTimesScreen.tsx` per S04/S31 (FR-017), 48dp target; the change triggers a re-plan through `sync.ts`
+- [X] T043 [P] [US3] Component tests `tests/components/bells.test.tsx`: five bells (none on sunrise), tap toggles `AppSettings.adhanBells` (data-model.md) and the icon, a11y label «جرس <prayer>، بصوت الأذان/صامت», notifications off → off icon for all, Friday row label «الجمعة»
+- [X] T044 [US3] Bells in `src/screens/PrayerTimesScreen.tsx` per S04/S31 (FR-017), 48dp target; the change triggers a re-plan through `sync.ts`
 
 ## Phase 7: User Story 4 — choose the adhan voice (P2)
 
