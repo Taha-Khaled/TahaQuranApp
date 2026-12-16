@@ -104,10 +104,10 @@ dependency on an unfinished task).
 
 **Independent test**: S04 «تغيير المدينة» → السعودية → مكة المكرمة → «احفظ» → back on S04 with مكة المكرمة.
 
-- [ ] T039 [P] [US5] Component tests in `tests/components/pickerSave.test.tsx`: step 2 button «احفظ» (disabled until selected), save returns to the opener with the new place (source picker), «استخدم موقعي الحالي» saves with source gps and returns, failure shows the reason line and stays, back from step 1 changes nothing; first-run mode unchanged
-- [ ] T040 [US5] `mode?: 'firstRun' | 'save'` in `src/navigation/types.ts`, `src/firstRun/PickCountryScreen.tsx` and `src/firstRun/PickPlaceScreen.tsx` (button text «احفظ») (FR-019, FR-020)
-- [ ] T041 [US5] Save-mode finishing in `src/navigation/RootNavigator.tsx`: `StackActions.pop(2)` from step 2, `pop(1)` from step 1 (research R8)
-- [ ] T042 [US5] Wire «تغيير المدينة» on S04 and the Settings «الموقع» row to `PickCountry { mode: 'save' }`
+- [X] T039 [P] [US5] Component tests in `tests/components/pickerSave.test.tsx`: step 2 button «احفظ» (disabled until selected), save returns to the opener with the new place (source picker), «استخدم موقعي الحالي» saves with source gps and returns, failure shows the reason line and stays, back from step 1 changes nothing; first-run mode unchanged
+- [X] T040 [US5] `mode?: 'firstRun' | 'save'` in `src/navigation/types.ts`, `src/firstRun/PickCountryScreen.tsx` and `src/firstRun/PickPlaceScreen.tsx` (button text «احفظ») (FR-019, FR-020)
+- [X] T041 [US5] Save-mode finishing in `src/navigation/RootNavigator.tsx`: `StackActions.pop(2)` from step 2, `pop(1)` from step 1 (research R8)
+- [X] T042 [US5] Wire «تغيير المدينة» on S04 and the Settings «الموقع» row to `PickCountry { mode: 'save' }`
 
 ## Phase 8: User Story 6 — times follow me when I travel (P3)
 

@@ -32,6 +32,8 @@ type Props = {
   reason?: string;
   /** «استخدم موقعي الحالي» (step 1 only). */
   useLocation?: { onPress: () => void; busy: boolean; busyLabel: string };
+  /** Fixed button text (step 2 in «احفظ» mode, FR-019); default «كمّل ب<name>». */
+  continueLabel?: string;
 };
 
 const SEARCH_ICON = 18;
@@ -49,6 +51,7 @@ export function PlacePickerList({
   onContinue,
   reason,
   useLocation,
+  continueLabel,
 }: Props) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -177,7 +180,7 @@ export function PlacePickerList({
 
       <View style={[styles.footer, { paddingBottom: 28 + insets.bottom }]}>
         <PrimaryButton
-          label={selected ? `كمّل ب${selected.name}` : 'كمّل'}
+          label={continueLabel ?? (selected ? `كمّل ب${selected.name}` : 'كمّل')}
           disabled={selected === null}
           onPress={handleContinue}
         />
