@@ -4,6 +4,7 @@ import {
   PolarCircleResolution,
   PrayerTimes,
 } from 'adhan';
+import { hijriDate } from './hijri';
 import { madhabInfo, methodInfo, type MadhabId, type MethodId } from './methods';
 
 /** contracts/prayer-module.md. A calendar date on the phone; month is 1–12. */
@@ -28,12 +29,15 @@ export type DayTimes = {
   isFriday: boolean;
 };
 
+const RAMADAN = 9;
+
 export type PrayerSettings = { prayerMethod: MethodId; asrMadhab: MadhabId };
 export type Coords = { latitude: number; longitude: number };
 
 /**
  * The day's six times for a place (research R1). Each is an instant; screens show it in the
- * phone's clock (FR-005). Never returns an invalid date: the recommended high-latitude rule covers
+ * phone's clock (FR-005). Pure except that, for Umm al-Qura only, it reads the day's Hijri month
+ * (FR-024). Never returns an invalid date: the recommended high-latitude rule covers
  * Fajr and Isha (FR-006), and the nearest day with a sunrise covers polar days and nights.
  */
 export function computeDay(coords: Coords, date: LocalDate, settings: PrayerSettings): DayTimes {
@@ -42,6 +46,10 @@ export function computeDay(coords: Coords, date: LocalDate, settings: PrayerSett
   params.madhab = madhabInfo(settings.asrMadhab).adhan;
   params.highLatitudeRule = HighLatitudeRule.recommended(coordinates);
   params.polarCircleResolution = PolarCircleResolution.AqrabYaum;
+  // The official Umm al-Qura calendar puts Isha 120 min after Maghrib in Ramadan (FR-024).
+  if (settings.prayerMethod === 'ummAlQura' && hijriDate(date).month === RAMADAN) {
+    params.ishaInterval = 120;
+  }
   // adhan reads the year, month and day of this Date in local time.
   const times = new PrayerTimes(
     coordinates,

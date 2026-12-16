@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import { TabActions } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from '../ui/AppText';
@@ -42,7 +43,9 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
             canPreventDefault: true,
           });
           if (!focused && !event.defaultPrevented) {
-            navigation.navigate(route.name, route.params);
+            // Switch tabs only: re-sending the route's params would reopen a nested screen
+            // (e.g. the qibla screen Home opened inside «المواقيت»).
+            navigation.dispatch({ ...TabActions.jumpTo(route.name), target: state.key });
           }
         };
 

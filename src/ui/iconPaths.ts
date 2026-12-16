@@ -43,6 +43,11 @@ export const iconPaths = {
     { type: 'circle', cx: 12, cy: 12, r: 9 },
     { type: 'path', d: 'M15.5 8.5l-2 5-5 2 2-5z' },
   ],
+  warning: [
+    { type: 'path', d: 'M12 3l10 18H2z' },
+    { type: 'path', d: 'M12 10v4' },
+    { type: 'path', d: 'M12 17.5v.5' },
+  ],
   kaaba: [
     { type: 'path', d: 'M4 8l8-4 8 4v11H4z' },
     { type: 'path', d: 'M4 11h16' },

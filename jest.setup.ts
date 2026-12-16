@@ -74,3 +74,27 @@ jest.mock('./src/prayer/NativeTahaCalendar', () => {
     },
   };
 });
+
+// Feature 3: the Kotlin compass (contracts/native-compass.md). Tests push readings through
+// `__emit` and set `hasCompass` per case.
+type MockHeadingEvent = { heading: number; accuracy: string };
+type MockHeadingListener = (mockEvent: MockHeadingEvent) => void;
+
+jest.mock('./src/qibla/NativeTahaCompass', () => {
+  const mockListeners = new Set<MockHeadingListener>();
+  return {
+    __esModule: true,
+    default: {
+      hasCompass: jest.fn().mockReturnValue(true),
+      start: jest.fn(),
+      stop: jest.fn(),
+      onHeading: jest.fn((mockListener: MockHeadingListener) => {
+        mockListeners.add(mockListener);
+        return { remove: () => mockListeners.delete(mockListener) };
+      }),
+      __emit: (mockEvent: MockHeadingEvent) => {
+        mockListeners.forEach(mockListener => mockListener(mockEvent));
+      },
+    },
+  };
+});

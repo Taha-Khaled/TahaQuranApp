@@ -45,13 +45,31 @@ function Tabs({ navigation }: TabsProps) {
       {tabs.map(tab =>
         tab.route === 'Home' ? (
           <Tab.Screen key={tab.route} name="Home">
-            {() => (
-              <HomeScreen onOpenSettings={() => navigation.navigate('Settings')} />
+            {({ navigation: tabNavigation }) => (
+              <HomeScreen
+                onOpenSettings={() => navigation.navigate('Settings')}
+                onOpenPrayerTimes={() =>
+                  tabNavigation.navigate('Prayer', { screen: 'PrayerTimes' })
+                }
+                onOpenQibla={() =>
+                  tabNavigation.navigate('Prayer', {
+                    screen: 'Qibla',
+                    params: { from: 'Home' },
+                    // Keep «المواقيت» under it, so back works the same every time.
+                    initial: false,
+                  })
+                }
+              />
             )}
           </Tab.Screen>
         ) : tab.route === 'Prayer' ? (
           <Tab.Screen key={tab.route} name="Prayer">
-            {() => <PrayerStack onOpenSettings={() => navigation.navigate('Settings')} />}
+            {({ navigation: tabNavigation }) => (
+              <PrayerStack
+                onOpenSettings={() => navigation.navigate('Settings')}
+                onBackToHome={() => tabNavigation.navigate('Home')}
+              />
+            )}
           </Tab.Screen>
         ) : (
           <Tab.Screen key={tab.route} name={tab.route}>

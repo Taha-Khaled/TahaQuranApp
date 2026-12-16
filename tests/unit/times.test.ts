@@ -30,11 +30,6 @@ function parseDate(text: string): LocalDate {
 /** adhan-js adds +1 min to Dhuhr for these methods; the reference does not (fixture note). */
 const DHUHR_ADJUSTMENT: Partial<Record<MethodId, number>> = { egyptian: 1, mwl: 1 };
 
-/** Ramadan 1448 (Umm al-Qura): 8 Feb – 8 Mar 2027. The reference gives Isha +30 min then. */
-function isRamadan1448(date: string): boolean {
-  return date >= '2027-02-08' && date <= '2027-03-08';
-}
-
 const cairo = { latitude: 30.0626, longitude: 31.2497 };
 const defaults = { prayerMethod: 'egyptian', asrMadhab: 'jumhur' } as const;
 
@@ -62,9 +57,6 @@ describe('computeDay against reference times (SC-001: within 1 minute)', () => {
         asrMadhab: c.madhab,
       });
       for (const key of ROW_KEYS) {
-        if (key === 'isha' && c.method === 'ummAlQura' && isRamadan1448(c.date)) {
-          continue;
-        }
         const adjust = key === 'dhuhr' ? DHUHR_ADJUSTMENT[c.method] ?? 0 : 0;
         const expected = Date.parse(c.times[key] as string) + adjust * 60000;
         const diffMinutes = Math.abs(day[key].getTime() - expected) / 60000;
@@ -133,6 +125,38 @@ describe('computeDay', () => {
       day: 9,
     });
   });
+});
+
+describe('Umm al-Qura Isha in Ramadan (FR-024)', () => {
+  const makkah = { latitude: 21.4266, longitude: 39.8256 };
+  const ishaAfterMaghrib = (date: LocalDate, prayerMethod: MethodId = 'ummAlQura') => {
+    const d = computeDay(makkah, date, { prayerMethod, asrMadhab: 'jumhur' });
+    return Math.round((d.isha.getTime() - d.maghrib.getTime()) / 60000);
+  };
+
+  // Ramadan 1448 (Umm al-Qura): 8 Feb – 8 Mar 2027.
+  it.each([
+    [{ year: 2027, month: 2, day: 7 }, 90],
+    [{ year: 2027, month: 2, day: 8 }, 120],
+    [{ year: 2027, month: 2, day: 15 }, 120],
+    [{ year: 2027, month: 3, day: 8 }, 120],
+    [{ year: 2027, month: 3, day: 9 }, 90],
+    [{ year: 2027, month: 6, day: 1 }, 90],
+  ])('%j: Isha %i min after Maghrib', (date, minutes) => {
+    expect(ishaAfterMaghrib(date)).toBe(minutes);
+  });
+
+  it.each(['egyptian', 'mwl', 'karachi', 'isna'] as const)(
+    'leaves %s unchanged in Ramadan',
+    prayerMethod => {
+      const settings = { prayerMethod, asrMadhab: 'jumhur' } as const;
+      const ramadan = computeDay(makkah, { year: 2027, month: 2, day: 15 }, settings);
+      const before = computeDay(makkah, { year: 2027, month: 2, day: 7 }, settings);
+      const gap = (d: DayTimes) => (d.isha.getTime() - d.maghrib.getTime()) / 60000;
+      expect(Math.abs(gap(ramadan) - gap(before))).toBeLessThan(3);
+      expect(gap(ramadan)).toBeLessThan(100);
+    },
+  );
 });
 
 describe('dates', () => {

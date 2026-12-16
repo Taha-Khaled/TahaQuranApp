@@ -59,8 +59,8 @@ dependency on an unfinished task).
 - [X] T024 [US1] Register `PrayerTimesScreen` in `src/navigation/PrayerStack.tsx`; gear → root `Settings`
 - [X] T025 [US1] Make the selected day follow the phone's date: «today» recomputes from `useNow` on a date change and on return to the foreground, in `src/screens/PrayerTimesScreen.tsx` (US1 scenario 7, edge cases)
 
-- [ ] T050 [P] [US1] Tests for FR-024 in `tests/unit/times.test.ts`: Umm al-Qura Isha − Maghrib is 120 min on a Ramadan day (e.g. 15 Feb 2027) and 90 min the day before Ramadan and the day after (7 Feb, 9 Mar 2027); the other four methods are unchanged in Ramadan; Makkah's Ramadan reference days are no longer skipped
-- [ ] T051 [US1] Umm al-Qura Ramadan Isha in `src/prayer/times.ts` (`ishaInterval = 120` when `hijriDate(date).month === 9`; research R1, contracts/prayer-module.md); the S04 screen and Home need no change
+- [X] T050 [P] [US1] Tests for FR-024 in `tests/unit/times.test.ts`: Umm al-Qura Isha − Maghrib is 120 min on a Ramadan day (e.g. 15 Feb 2027) and 90 min the day before Ramadan and the day after (7 Feb, 9 Mar 2027); the other four methods are unchanged in Ramadan; Makkah's Ramadan reference days are no longer skipped
+- [X] T051 [US1] Umm al-Qura Ramadan Isha in `src/prayer/times.ts` (`ishaInterval = 120` when `hijriDate(date).month === 9`; research R1, contracts/prayer-module.md); the S04 screen and Home need no change
 
 **Checkpoint**: US1 works on its own; feature 4 can build on `computeDay`.
 
@@ -70,9 +70,9 @@ dependency on an unfinished task).
 
 **Independent test**: Home shows the right next prayer and time left; card → «المواقيت»; «القبلة» → qibla.
 
-- [ ] T026 [P] [US2] Component tests in `tests/components/HomeCard.test.tsx`: greeting, dates line, place, next prayer name/time/time left, update after a minute, move to the following prayer, Friday «الجمعة», five prayers without sunrise and without ص/م, card press → `Prayer/PrayerTimes`, «القبلة» → `Prayer/Qibla {from:'Home'}`, no hadith card, mini player or other shortcuts (FR-011)
-- [ ] T027 [P] [US2] `src/screens/PrayerCard.tsx` per S01 (FR-010), `useNow(15000)`
-- [ ] T028 [US2] Update `src/screens/HomeScreen.tsx`: dates line, place, `PrayerCard`, «القبلة» shortcut; remove the placeholder line; navigation handlers from `src/navigation/RootNavigator.tsx` (the qibla route arrives with T034)
+- [X] T026 [P] [US2] Component tests in `tests/components/HomeCard.test.tsx`: greeting, dates line, place, next prayer name/time/time left, update after a minute, move to the following prayer, Friday «الجمعة», five prayers without sunrise and without ص/م, card press → `Prayer/PrayerTimes`, «القبلة» → `Prayer/Qibla {from:'Home'}`, no hadith card, mini player or other shortcuts (FR-011)
+- [X] T027 [P] [US2] `src/screens/PrayerCard.tsx` per S01 (FR-010), `useNow(15000)`
+- [X] T028 [US2] Update `src/screens/HomeScreen.tsx`: dates line, place, `PrayerCard`, «القبلة» shortcut; remove the placeholder line; navigation handlers from `src/navigation/RootNavigator.tsx` (the qibla route arrives with T034)
 
 ## Phase 5: User Story 3 — find the qibla (P1)
 
@@ -80,12 +80,12 @@ dependency on an unfinished task).
 
 **Independent test**: Cairo → angle ١٣٦° (±1°); point at the Kaaba mark → «إنت في اتجاه القبلة».
 
-- [ ] T029 [P] [US3] Unit tests in `tests/unit/qibla.test.ts` (`qiblaAngle` Cairo 136, Alexandria 135, London 119 ±1°, Makkah does not throw; `qiblaWords` sector edges; `angleDiff` across 0°) and `tests/unit/heading.test.ts` (`smoothHeading` across 359°/0°)
-- [ ] T030 [P] [US3] Component tests in `tests/components/QiblaScreen.test.tsx` with a mocked compass: angle and words, aligned within 5° only, low accuracy highlights the hint, no compass → «موبايلك مفيهوش بوصلة، استخدم الرقم ده مع أي بوصلة.», sensors started on focus and stopped on blur/background, a11y label (FR-015), back to Home when `from: 'Home'`
-- [ ] T031 [P] [US3] `qiblaAngle`, `qiblaWords`, `angleDiff` in `src/qibla/qibla.ts` and `smoothHeading` in `src/qibla/heading.ts` (research R4, R5)
-- [ ] T032 [P] [US3] Compass native module: spec `src/qibla/NativeTahaCompass.ts`, `android/app/src/main/java/app/taha/quran/compass/TahaCompassModule.kt` and `TahaCompassPackage.kt`, registered in `MainApplication.kt`; Jest mock in `jest.setup.ts` (contracts/native-compass.md)
-- [ ] T033 [US3] `useHeading` in `src/qibla/useHeading.ts`: start on focus, stop on blur and background, smoothing (FR-013)
-- [ ] T034 [US3] `src/screens/CompassDial.tsx` (SVG dial, ش ج ق غ, Kaaba mark, shortest-arc `Animated` rotation) and `src/screens/QiblaScreen.tsx` per S05; add the `Qibla` route to `src/navigation/PrayerStack.tsx`; wire «اتجاه القبلة» on S04 and back-to-Home for `from: 'Home'` (contracts/navigation.md)
+- [X] T029 [P] [US3] Unit tests in `tests/unit/qibla.test.ts` (`qiblaAngle` Cairo 136, Alexandria 135, London 119 ±1°, Makkah does not throw; `qiblaWords` sector edges; `angleDiff` across 0°) and `tests/unit/heading.test.ts` (`smoothHeading` across 359°/0°)
+- [X] T030 [P] [US3] Component tests in `tests/components/QiblaScreen.test.tsx` with a mocked compass: angle and words, aligned within 5° only, low accuracy highlights the hint, no compass → «موبايلك مفيهوش بوصلة، استخدم الرقم ده مع أي بوصلة.», sensors started on focus and stopped on blur/background, a11y label (FR-015), back to Home when `from: 'Home'`
+- [X] T031 [P] [US3] `qiblaAngle`, `qiblaWords`, `angleDiff` in `src/qibla/qibla.ts` and `smoothHeading` in `src/qibla/heading.ts` (research R4, R5)
+- [X] T032 [P] [US3] Compass native module: spec `src/qibla/NativeTahaCompass.ts`, `android/app/src/main/java/app/taha/quran/compass/TahaCompassModule.kt` and `TahaCompassPackage.kt`, registered in `MainApplication.kt`; Jest mock in `jest.setup.ts` (contracts/native-compass.md)
+- [X] T033 [US3] `useHeading` in `src/qibla/useHeading.ts`: start on focus, stop on blur and background, smoothing (FR-013)
+- [X] T034 [US3] `src/screens/CompassDial.tsx` (SVG dial, ش ج ق غ, Kaaba mark, shortest-arc `Animated` rotation) and `src/screens/QiblaScreen.tsx` per S05; add the `Qibla` route to `src/navigation/PrayerStack.tsx`; wire «اتجاه القبلة» on S04 and back-to-Home for `from: 'Home'` (contracts/navigation.md)
 
 ## Phase 6: User Story 4 — calculation method and Asr madhab (P2)
 
