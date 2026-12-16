@@ -1,10 +1,56 @@
 import { PermissionsAndroid } from 'react-native';
 import { nearestPlace } from '../places/nearest';
 import type { SavedLocation } from './location';
-import NativeTahaLocation from './NativeTahaLocation';
+import NativeTahaLocation, { type Position } from './NativeTahaLocation';
 
 /** Spec FR-007: give up on the position after 15 seconds. */
 export const LOCATE_TIMEOUT_MS = 15000;
+
+/**
+ * The native request with a limit enforced here too: whatever the phone does (a provider that
+ * never answers, a lost callback), this settles after LOCATE_TIMEOUT_MS and cancels the native
+ * request, so the screen never stays on «بندوّر على موقعك…».
+ */
+function getPositionWithin(timeoutMs: number): Promise<Position> {
+  return new Promise<Position>((resolve, reject) => {
+    let done = false;
+    const timer = setTimeout(() => {
+      if (done) {
+        return;
+      }
+      done = true;
+      try {
+        NativeTahaLocation.cancelCurrentPosition();
+      } catch {
+        // Nothing to cancel.
+      }
+      reject(Object.assign(new Error('TIMEOUT'), { code: 'TIMEOUT' }));
+    }, timeoutMs);
+
+    let request: Promise<Position>;
+    try {
+      request = NativeTahaLocation.getCurrentPosition(timeoutMs);
+    } catch (error) {
+      request = Promise.reject(error);
+    }
+    request.then(
+      position => {
+        if (!done) {
+          done = true;
+          clearTimeout(timer);
+          resolve(position);
+        }
+      },
+      error => {
+        if (!done) {
+          done = true;
+          clearTimeout(timer);
+          reject(error);
+        }
+      },
+    );
+  });
+}
 
 export type LocateResult =
   | { kind: 'located'; location: Omit<SavedLocation, 'schemaVersion' | 'savedAt'> }
@@ -34,7 +80,7 @@ export async function locateAndBuildLocation(): Promise<LocateResult> {
   }
 
   try {
-    const position = await NativeTahaLocation.getCurrentPosition(LOCATE_TIMEOUT_MS);
+    const position = await getPositionWithin(LOCATE_TIMEOUT_MS);
     const { country, place } = nearestPlace(position.latitude, position.longitude);
     return {
       kind: 'located',

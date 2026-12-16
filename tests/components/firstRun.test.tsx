@@ -8,7 +8,10 @@ import * as store from '../../src/location/store';
 
 const FINE = PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION;
 const COARSE = PermissionsAndroid.PERMISSIONS.ACCESS_COARSE_LOCATION;
-const native = NativeTahaLocation as unknown as { getCurrentPosition: jest.Mock };
+const native = NativeTahaLocation as unknown as {
+  getCurrentPosition: jest.Mock;
+  cancelCurrentPosition: jest.Mock;
+};
 const permissions = PermissionsAndroid;
 type PermissionResult = Awaited<ReturnType<typeof PermissionsAndroid.requestMultiple>>;
 const granted = { [FINE]: 'granted', [COARSE]: 'granted' } as PermissionResult;
@@ -122,6 +125,38 @@ describe('first run', () => {
       native.getCurrentPosition.mockRejectedValueOnce(Object.assign(new Error(code), { code }));
       await tapAllow();
       expect(await screen.findByText(UNAVAILABLE_LINE)).toBeOnTheScreen();
+    });
+
+    test('no answer from the phone → after 15 s the picker opens with the not-found line', async () => {
+      freshInstall();
+      jest.spyOn(permissions, 'requestMultiple').mockResolvedValue(granted);
+      native.getCurrentPosition.mockReturnValueOnce(new Promise(() => {}));
+      // Catch the 15 s limit instead of waiting for it (fake timers stall the navigator).
+      const realSetTimeout = global.setTimeout;
+      let fireLimit: (() => void) | undefined;
+      const spy = jest
+        .spyOn(global, 'setTimeout')
+        .mockImplementation(((callback: () => void, ms?: number) => {
+          if (ms === 15000) {
+            fireLimit = callback;
+            return 0 as unknown as ReturnType<typeof setTimeout>;
+          }
+          return realSetTimeout(callback, ms);
+        }) as typeof setTimeout);
+
+      await tapAllow();
+      expect(
+        await screen.findByRole('button', { name: 'بندوّر على موقعك…' }),
+      ).toBeOnTheScreen();
+      expect(fireLimit).toBeDefined();
+      spy.mockRestore();
+
+      await act(async () => {
+        fireLimit?.();
+      });
+      expect(await screen.findByText(UNAVAILABLE_LINE)).toBeOnTheScreen();
+      expect(screen.getByText('اختار بلدك')).toBeOnTheScreen();
+      expect(native.cancelCurrentPosition).toHaveBeenCalled();
     });
 
     test('«استخدم موقعي الحالي» failing on step 1 stays there and shows the line', async () => {
