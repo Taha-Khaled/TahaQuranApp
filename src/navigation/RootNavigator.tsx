@@ -13,6 +13,7 @@ import { HomeScreen } from '../screens/HomeScreen';
 import { PlaceholderScreen } from '../screens/PlaceholderScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { useTheme } from '../theme/ThemeProvider';
+import { PrayerStack } from './PrayerStack';
 import { TabBar } from './TabBar';
 import { tabs } from './tabs';
 import type { RootStackParamList, TabParamList } from './types';
@@ -47,6 +48,10 @@ function Tabs({ navigation }: TabsProps) {
             {() => (
               <HomeScreen onOpenSettings={() => navigation.navigate('Settings')} />
             )}
+          </Tab.Screen>
+        ) : tab.route === 'Prayer' ? (
+          <Tab.Screen key={tab.route} name="Prayer">
+            {() => <PrayerStack onOpenSettings={() => navigation.navigate('Settings')} />}
           </Tab.Screen>
         ) : (
           <Tab.Screen key={tab.route} name={tab.route}>

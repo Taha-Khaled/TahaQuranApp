@@ -53,3 +53,24 @@ jest.mock('./src/location/NativeTahaLocation', () => ({
     cancelCurrentPosition: jest.fn(),
   },
 }));
+
+// Feature 3: the Kotlin Umm al-Qura calendar (contracts/native-calendar.md), played here by
+// Node's full ICU, which has the same islamic-umalqura calendar.
+jest.mock('./src/prayer/NativeTahaCalendar', () => {
+  const format = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {
+    timeZone: 'UTC',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+  });
+  return {
+    __esModule: true,
+    default: {
+      hijriDate: jest.fn((year: number, month: number, day: number) => {
+        const parts = format.formatToParts(new Date(Date.UTC(year, month - 1, day, 12)));
+        const get = (type: string) => Number(parts.find(p => p.type === type)?.value);
+        return { year: get('year'), month: get('month'), day: get('day') };
+      }),
+    },
+  };
+});

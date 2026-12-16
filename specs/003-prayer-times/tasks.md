@@ -16,35 +16,35 @@ dependency on an unfinished task).
 
 ## Phase 1: Setup
 
-- [ ] T001 Add `adhan` pinned to exactly `4.4.6` in `package.json` dependencies and update `package-lock.json` (research R1)
-- [ ] T002 [P] Add the adhan MIT license text with its source URL and version in `licenses/libraries/adhan.md` (constitution II)
-- [ ] T003 Widen app codegen to every native spec under `src/`: in `package.json` `codegenConfig` set `name` to `TahaSpec`, `jsSrcsDir` to `src`, `android.javaPackageName` to `app.taha.quran.specs`; import `app.taha.quran.specs.NativeTahaLocationSpec` in `android/app/src/main/java/app/taha/quran/location/TahaLocationModule.kt` (one codegen library can hold the location, calendar and compass specs)
-- [ ] T004 [P] Mock `src/prayer/NativeTahaCalendar` in `jest.setup.ts` with Node's `Intl.DateTimeFormat('en-u-ca-islamic-umalqura')` (contracts/native-calendar.md)
+- [X] T001 Add `adhan` pinned to exactly `4.4.6` in `package.json` dependencies and update `package-lock.json` (research R1)
+- [X] T002 [P] Add the adhan MIT license text with its source URL and version in `licenses/libraries/adhan.md` (constitution II)
+- [X] T003 Widen app codegen to every native spec under `src/`: in `package.json` `codegenConfig` set `name` to `TahaSpec`, `jsSrcsDir` to `src`, `android.javaPackageName` to `app.taha.quran.specs`; import `app.taha.quran.specs.NativeTahaLocationSpec` in `android/app/src/main/java/app/taha/quran/location/TahaLocationModule.kt` (one codegen library can hold the location, calendar and compass specs)
+- [X] T004 [P] Mock `src/prayer/NativeTahaCalendar` in `jest.setup.ts` with Node's `Intl.DateTimeFormat('en-u-ca-islamic-umalqura')` (contracts/native-calendar.md)
 
 ## Phase 2: Foundational (blocks every user story)
 
 ### Tests (write first, see them fail)
 
-- [ ] T005 [P] Build `tests/fixtures/prayer-reference.json`: for Cairo, Alexandria, Aswan (Egyptian), Makkah (Umm al-Qura) and London (MWL, seventh-of-night rule), the 1st and 15th of every month of 2027, Fajr/Sunrise/Dhuhr/Asr/Maghrib/Isha in UTC, both madhabs for Cairo; each block names its source (an independent implementation, not adhan-js) (SC-001)
-- [ ] T006 [P] Unit tests for `computeDay` in `tests/unit/times.test.ts`: every fixture time within ±1 min; all five methods and both madhabs give valid, ordered times; Oslo 21 June gives a valid time for every prayer (FR-006); London 28 March 2027 (DST day); `isFriday`; `localDateOf`, `addDays` across month and year ends; `prayerLabel` incl. «الجمعة» (FR-004)
-- [ ] T007 [P] Unit tests for `nextPrayer` in `tests/unit/next.test.ts`: before Fajr, between prayers, exactly at a prayer time (counts as passed), after Isha → tomorrow's Fajr, sunrise never returned
-- [ ] T008 [P] Unit tests for `src/prayer/format.ts` in `tests/unit/format.test.ts`: `formatTime` (ص/م, 12:xx, midnight, with and without suffix), `formatCountdown`, `formatTimeLeft` (every plural form of research R10, «بعد أقل من دقيقة», hours only, minutes only), `formatGregorian`, `formatHijri`
-- [ ] T009 [P] Unit tests for `hijriDate` in `tests/unit/hijri.test.ts`: 9 Dec 2026 → 29 Jumada al-Akhirah 1448 and three more known dates (research R3)
-- [ ] T010 [P] Extend `tests/unit/parseSettings.test.ts`: defaults for `AppSettings.prayerMethod` and `AppSettings.asrMadhab` (data-model.md), an invalid value of each falls back to its own default, an old record with only `appearance` keeps it
+- [X] T005 [P] Build `tests/fixtures/prayer-reference.json`: for Cairo, Alexandria, Aswan (Egyptian), Makkah (Umm al-Qura) and London (MWL, seventh-of-night rule), the 1st and 15th of every month of 2027, Fajr/Sunrise/Dhuhr/Asr/Maghrib/Isha in UTC, both madhabs for Cairo; each block names its source (an independent implementation, not adhan-js) (SC-001)
+- [X] T006 [P] Unit tests for `computeDay` in `tests/unit/times.test.ts`: every fixture time within ±1 min; all five methods and both madhabs give valid, ordered times; Oslo 21 June gives a valid time for every prayer (FR-006); London 28 March 2027 (DST day); `isFriday`; `localDateOf`, `addDays` across month and year ends; `prayerLabel` incl. «الجمعة» (FR-004)
+- [X] T007 [P] Unit tests for `nextPrayer` in `tests/unit/next.test.ts`: before Fajr, between prayers, exactly at a prayer time (counts as passed), after Isha → tomorrow's Fajr, sunrise never returned
+- [X] T008 [P] Unit tests for `src/prayer/format.ts` in `tests/unit/format.test.ts`: `formatTime` (ص/م, 12:xx, midnight, with and without suffix), `formatCountdown`, `formatTimeLeft` (every plural form of research R10, «بعد أقل من دقيقة», hours only, minutes only), `formatGregorian`, `formatHijri`
+- [X] T009 [P] Unit tests for `hijriDate` in `tests/unit/hijri.test.ts`: 9 Dec 2026 → 29 Jumada al-Akhirah 1448 and three more known dates (research R3)
+- [X] T010 [P] Extend `tests/unit/parseSettings.test.ts`: defaults for `AppSettings.prayerMethod` and `AppSettings.asrMadhab` (data-model.md), an invalid value of each falls back to its own default, an old record with only `appearance` keeps it
 
 ### Implementation
 
-- [ ] T011 [P] Method and madhab table in `src/prayer/methods.ts`: `MethodId`, `MadhabId`, ids, names, short names, region lines and adhan parameters exactly as data-model.md «Method», in S26 order
-- [ ] T012 `computeDay`, `localDateOf`, `addDays`, `prayerLabel` and the `DayTimes`/`LocalDate`/`PrayerKey` types in `src/prayer/times.ts` (contracts/prayer-module.md; `HighLatitudeRule.recommended`, research R1)
-- [ ] T013 [P] `nextPrayer` in `src/prayer/next.ts` (data-model.md «NextPrayer»)
-- [ ] T014 [P] Formatting helpers in `src/prayer/format.ts` using `toArabicDigits` from `src/lib/digits.ts` (research R10)
-- [ ] T015 [P] Hijri native module: spec `src/prayer/NativeTahaCalendar.ts`, `android/app/src/main/java/app/taha/quran/calendar/TahaCalendarModule.kt` and `TahaCalendarPackage.kt` (`IslamicCalendar` with `ISLAMIC_UMALQURA`), registered in `android/app/src/main/java/app/taha/quran/MainApplication.kt` (contracts/native-calendar.md)
-- [ ] T016 `hijriDate` in `src/prayer/hijri.ts` over `NativeTahaCalendar` (depends on T015)
-- [ ] T017 [P] Add `AppSettings.prayerMethod` and `AppSettings.asrMadhab` with their defaults and per-field validation to `src/settings/settings.ts` (data-model.md «AppSettings»; `schemaVersion` stays 1)
-- [ ] T018 [P] `useNow(stepMs)` in `src/prayer/useNow.ts`: ticks aligned to the step, re-reads the clock when `AppState` becomes `active` (research R2)
-- [ ] T019 `usePrayerDay(date)` in `src/prayer/usePrayerDay.ts`: saved location + `useSettings()` + date → memoized `DayTimes` plus Hijri date (depends on T012, T016, T017)
-- [ ] T020 Prayer tab stack: `PrayerStackParamList` and `Prayer: NavigatorScreenParams<PrayerStackParamList>` in `src/navigation/types.ts`, `src/navigation/PrayerStack.tsx` with the `PrayerTimes` route, used by the Prayer tab in `src/navigation/RootNavigator.tsx` (contracts/navigation.md)
-- [ ] T021 [P] Add icons from `docs/design/tokens.json` to `src/ui/iconPaths.ts`: chevrons for the day arrows, the compass/qibla link icon, the Kaaba mark
+- [X] T011 [P] Method and madhab table in `src/prayer/methods.ts`: `MethodId`, `MadhabId`, ids, names, short names, region lines and adhan parameters exactly as data-model.md «Method», in S26 order
+- [X] T012 `computeDay`, `localDateOf`, `addDays`, `prayerLabel` and the `DayTimes`/`LocalDate`/`PrayerKey` types in `src/prayer/times.ts` (contracts/prayer-module.md; `HighLatitudeRule.recommended`, research R1)
+- [X] T013 [P] `nextPrayer` in `src/prayer/next.ts` (data-model.md «NextPrayer»)
+- [X] T014 [P] Formatting helpers in `src/prayer/format.ts` using `toArabicDigits` from `src/lib/digits.ts` (research R10)
+- [X] T015 [P] Hijri native module: spec `src/prayer/NativeTahaCalendar.ts`, `android/app/src/main/java/app/taha/quran/calendar/TahaCalendarModule.kt` and `TahaCalendarPackage.kt` (`IslamicCalendar` with `ISLAMIC_UMALQURA`), registered in `android/app/src/main/java/app/taha/quran/MainApplication.kt` (contracts/native-calendar.md)
+- [X] T016 `hijriDate` in `src/prayer/hijri.ts` over `NativeTahaCalendar` (depends on T015)
+- [X] T017 [P] Add `AppSettings.prayerMethod` and `AppSettings.asrMadhab` with their defaults and per-field validation to `src/settings/settings.ts` (data-model.md «AppSettings»; `schemaVersion` stays 1)
+- [X] T018 [P] `useNow(stepMs)` in `src/prayer/useNow.ts`: ticks aligned to the step, re-reads the clock when `AppState` becomes `active` (research R2)
+- [X] T019 `usePrayerDay(date)` in `src/prayer/usePrayerDay.ts`: saved location + `useSettings()` + date → memoized `DayTimes` plus Hijri date (depends on T012, T016, T017)
+- [X] T020 Prayer tab stack: `PrayerStackParamList` and `Prayer: NavigatorScreenParams<PrayerStackParamList>` in `src/navigation/types.ts`, `src/navigation/PrayerStack.tsx` with the `PrayerTimes` route, used by the Prayer tab in `src/navigation/RootNavigator.tsx` (contracts/navigation.md)
+- [X] T021 [P] Add icons from `docs/design/tokens.json` to `src/ui/iconPaths.ts`: chevrons for the day arrows, the compass/qibla link icon, the Kaaba mark
 
 **Checkpoint**: `npm test` passes the unit tests above; the Prayer tab shows an empty stack screen.
 
@@ -54,10 +54,10 @@ dependency on an unfinished task).
 
 **Independent test**: saved location Cairo → open «المواقيت»: six times, next prayer marked, countdown ticks every second, times match the reference ±1 min.
 
-- [ ] T022 [P] [US1] Component tests in `tests/components/PrayerTimesScreen.test.tsx` with a fixed clock: place name, both dates, six rows with ص/م, «الجاية» on the next prayer only, «باقي على …» countdown advancing each second and moving to the following prayer at zero, after Isha → «الفجر» tomorrow, Friday «الجمعة», next/previous day arrows (no mark and no countdown on another day, back to today restores them), date change at midnight, footer «الهيئة المصرية العامة للمساحة · العصر: الجمهور», a settings change while another day is shown updates that day's times, no bells or banner (FR-008)
-- [ ] T023 [US1] `src/screens/PrayerTimesScreen.tsx` per S04 (FR-007): header with title and gear, place line with «تغيير المدينة» (shown only when an `onChangeCity` handler is given, wired in US5), date card, countdown, rows, day arrows with labels «اليوم السابق» / «اليوم التالي», footer, «اتجاه القبلة» link (shown only when `onOpenQibla` is given, wired in US3); light and dark colors, RTL, 48dp targets (FR-023)
-- [ ] T024 [US1] Register `PrayerTimesScreen` in `src/navigation/PrayerStack.tsx`; gear → root `Settings`
-- [ ] T025 [US1] Make the selected day follow the phone's date: «today» recomputes from `useNow` on a date change and on return to the foreground, in `src/screens/PrayerTimesScreen.tsx` (US1 scenario 7, edge cases)
+- [X] T022 [P] [US1] Component tests in `tests/components/PrayerTimesScreen.test.tsx` with a fixed clock: place name, both dates, six rows with ص/م, «الجاية» on the next prayer only, «باقي على …» countdown advancing each second and moving to the following prayer at zero, after Isha → «الفجر» tomorrow, Friday «الجمعة», next/previous day arrows (no mark and no countdown on another day, back to today restores them), date change at midnight, footer «الهيئة المصرية العامة للمساحة · العصر: الجمهور», a settings change while another day is shown updates that day's times, no bells or banner (FR-008)
+- [X] T023 [US1] `src/screens/PrayerTimesScreen.tsx` per S04 (FR-007): header with title and gear, place line with «تغيير المدينة» (shown only when an `onChangeCity` handler is given, wired in US5), date card, countdown, rows, day arrows with labels «اليوم السابق» / «اليوم التالي», footer, «اتجاه القبلة» link (shown only when `onOpenQibla` is given, wired in US3); light and dark colors, RTL, 48dp targets (FR-023)
+- [X] T024 [US1] Register `PrayerTimesScreen` in `src/navigation/PrayerStack.tsx`; gear → root `Settings`
+- [X] T025 [US1] Make the selected day follow the phone's date: «today» recomputes from `useNow` on a date change and on return to the foreground, in `src/screens/PrayerTimesScreen.tsx` (US1 scenario 7, edge cases)
 
 **Checkpoint**: US1 works on its own; feature 4 can build on `computeDay`.
 

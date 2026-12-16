@@ -1,10 +1,15 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
 
+/** Feature 3: the «المواقيت» tab is a stack, so the tab bar stays on S05 (research R8). */
+export type PrayerStackParamList = {
+  PrayerTimes: undefined;
+};
+
 /** contracts/navigation.md. Release 3 adds `Hadith` between Prayer and Adhkar. */
 export type TabParamList = {
   Home: undefined;
   Quran: undefined;
-  Prayer: undefined;
+  Prayer: NavigatorScreenParams<PrayerStackParamList> | undefined;
   Adhkar: undefined;
 };
 
