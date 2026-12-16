@@ -131,9 +131,9 @@ The owner had no Android phone (2026-12-16): T018 stays open and the §0 timing 
 
 ## Phase 8: Polish & cross-cutting
 
-- [ ] T044 [P] Accessibility pass on S02, S03, S40 and the card: Arabic labels, 48dp targets, TalkBack page swipe (FR-028, SC-007)
-- [ ] T045 [P] Light and dark check against the S02, S03, S40 PNGs in `docs/design/` (FR-029); mushaf text ignores the system font scale (FR-014)
-- [ ] T046 [P] Update `CLAUDE.md` («Where things are»: `src/mushaf/`, `app.taha.quran.mushaf`, `data/quran-*`, the new licenses; drop "The Quran text, mushaf font, page data also arrive with their features") and set `fonts.mushaf` in `docs/design/tokens.json` from «KFGQPC Uthmanic Hafs v2» to «KFGQPC Hafs V3 (Complex Hafs 3.0)»
+- [X] T044 [P] Accessibility pass on S02, S03, S40 and the card: Arabic labels, 48dp targets, TalkBack page swipe (FR-028, SC-007)
+- [X] T045 [P] Light and dark check against the S02, S03, S40 PNGs in `docs/design/` (FR-029); mushaf text ignores the system font scale (FR-014)
+- [X] T046 [P] Update `CLAUDE.md` («Where things are»: `src/mushaf/`, `app.taha.quran.mushaf`, `data/quran-*`, the new licenses; drop "The Quran text, mushaf font, page data also arrive with their features") and set `fonts.mushaf` in `docs/design/tokens.json` from «KFGQPC Uthmanic Hafs v2» to «KFGQPC Hafs V3 (Complex Hafs 3.0)»
 - [ ] T047 Before the merge, on the owner's phone: quickstart §0 with the hidden timing screen (pass marks of T018; if it fails, report and propose the research R5 fallbacks), then remove `src/mushaf/TimingDebugScreen.tsx`, the `MushafTiming` route and its long press, and `debugTiming` (TS spec, Kotlin, mock); close T018. Then `npm run typecheck`, `npm run lint`, `npm test` (locally with `.cache/quran/v30.zip` present, so T009's full byte comparison runs; report its result to the owner); push; CI green; give the owner the full quickstart steps 1–20 for the phone test
 
 ## Dependencies & order

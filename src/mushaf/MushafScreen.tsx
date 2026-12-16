@@ -7,7 +7,7 @@ import type { QuranStackParamList } from '../navigation/types';
 import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from '../ui/AppText';
 import { Icon } from '../ui/Icon';
-import { PressableTarget } from '../ui/PressableTarget';
+import { HIT_44, PressableTarget } from '../ui/PressableTarget';
 import { RoundButton } from '../ui/ScreenHeader';
 import { fromGlobal, juzOf, surahName, toGlobal } from './meta';
 import { MAX_SIZE, MIN_SIZE, SIZE_STEP } from './record';
@@ -110,6 +110,7 @@ export function MushafScreen({ navigation, route }: Props) {
             accessibilityLabel={`${surahName(surah)}، افتح الفهرس`}
             // push, not navigate: back from the index returns to this same reader (FR-010).
             onPress={() => navigation.push('QuranIndex')}
+            hitSlop={HIT_44}
             style={styles.name}
           >
             <AppText size={22} weight={700}>
