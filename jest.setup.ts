@@ -42,3 +42,13 @@ jest.mock('@react-native-firebase/crashlytics', () => ({
   setCrashlyticsCollectionEnabled: jest.fn().mockResolvedValue(undefined),
   crash: jest.fn(),
 }));
+
+// First run (feature 2): the Kotlin location module. Tests set results per case with
+// mockResolvedValueOnce / mockRejectedValueOnce; PermissionsAndroid is spied per test.
+jest.mock('./src/location/NativeTahaLocation', () => ({
+  __esModule: true,
+  default: {
+    isLocationEnabled: jest.fn().mockReturnValue(true),
+    getCurrentPosition: jest.fn(),
+  },
+}));

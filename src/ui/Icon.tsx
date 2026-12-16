@@ -6,10 +6,12 @@ type Props = {
   name: IconName;
   size?: number;
   color: string;
+  /** Default 2; S21's large pin uses 1.6. */
+  strokeWidth?: number;
 };
 
 /** Draws a design icon: 24×24 viewBox, stroke 2, round caps and joins (research R12). */
-export function Icon({ name, size = 24, color }: Props) {
+export function Icon({ name, size = 24, color, strokeWidth = 2 }: Props) {
   return (
     <Svg
       width={size}
@@ -17,7 +19,7 @@ export function Icon({ name, size = 24, color }: Props) {
       viewBox="0 0 24 24"
       fill="none"
       stroke={color}
-      strokeWidth={2}
+      strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
       accessible={false}
