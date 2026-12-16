@@ -161,8 +161,23 @@ async function main() {
     }
     return starts[sura - 1] + aya - 1;
   };
-  const juz = tanzil.juz.map(globalOf);
-  const quarters = tanzil.quarters.map(globalOf);
+  // Owner-approved corrections to Tanzil's starts (data/quran-overrides.json, T011).
+  const startFixes = [];
+  const applyStarts = (kind, list, fixes = {}) =>
+    list.map((tanzilAt, i) => {
+      const fix = fixes[String(i + 1)];
+      if (!fix) return tanzilAt;
+      if (!Array.isArray(fix.at) || fix.at.length !== 2 || !fix.why) {
+        fail(`Bad ${kind} override ${i + 1}`);
+      }
+      if (fix.at[0] === tanzilAt[0] && fix.at[1] === tanzilAt[1]) {
+        fail(`${kind} override ${i + 1} equals Tanzil; remove it`);
+      }
+      startFixes.push({ kind, n: i + 1, at: fix.at, tanzil: tanzilAt, why: fix.why });
+      return fix.at;
+    });
+  const juz = applyStarts('juz', tanzil.juz, overrides.juz).map(globalOf);
+  const quarters = applyStarts('quarter', tanzil.quarters, overrides.quarters).map(globalOf);
   const hizb = quarters.filter((_, i) => i % 4 === 0);
   const increasing = list => list.every((v, i) => i === 0 || v > list[i - 1]);
   check(increasing(juz) && increasing(quarters), 'juz and quarter starts strictly increase');
@@ -175,6 +190,12 @@ async function main() {
     }
     return { type: override || (t.type === 'Medinan' ? 'madani' : 'makki'), override: !!override };
   });
+
+  const nameFixes = overrides.names || {};
+  for (const [n, fix] of Object.entries(nameFixes)) {
+    if (!(Number(n) >= 1 && Number(n) <= 114) || !fix.name || !fix.why) fail(`Bad name override ${n}`);
+  }
+  const nameOf = i => (nameFixes[String(i + 1)] ? nameFixes[String(i + 1)].name : displayName(surahs[i].title));
 
   // Text asset (native only).
   const assetSurahs = surahs.map(s => ({ title: s.title, basmala: s.basmala, ayahs: s.ayahs }));
@@ -196,7 +217,7 @@ async function main() {
   const meta = {
     surahs: surahs.map((s, i) => ({
       n: i + 1,
-      name: displayName(s.title),
+      name: nameOf(i),
       type: types[i].type,
       ayahs: s.ayahs.length,
       start: starts[i],
@@ -231,6 +252,9 @@ async function main() {
     (s, i) => s.name !== tanzil.surahs[i].name.normalize('NFC'),
   );
 
+  const fixedJuzSet = new Set(startFixes.filter(x => x.kind === 'juz').map(x => x.n));
+  const fixedQuarterSet = new Set(startFixes.filter(x => x.kind === 'quarter').map(x => x.n));
+
   const kept = fs.existsSync(OUT_REPORT) ? fs.readFileSync(OUT_REPORT, 'utf8') : '';
   const keptAt = kept.indexOf(KEEP_SECTION);
   const keptSection = keptAt >= 0 ? kept.slice(keptAt).trimEnd() : '';
@@ -256,6 +280,22 @@ async function main() {
     '',
     ...checks.map(c => `- ${c}`),
     '',
+    '## التصحيحات (`data/quran-overrides.json`)',
+    '',
+    'كل تصحيح هنا وافق عليه صاحب التطبيق. نص المصحف نفسه مبيتعدّلش؛ التصحيحات بتغيّر بس بدايات',
+    'الفهرس وأسماء الفهرس والهيدر.',
+    '',
+    '| النوع | رقم | قيمة Tanzil | قيمة التطبيق | السبب |',
+    '|---|---|---|---|---|',
+    ...startFixes.map(
+      x =>
+        `| ${x.kind === 'juz' ? 'جزء' : 'ربع'} | ${ar(x.n)} | ${x.tanzil.join(':')} | ${x.at.join(':')} | ${x.why} |`,
+    ),
+    ...Object.entries(nameFixes).map(
+      ([n, x]) => `| اسم | ${ar(n)} | «${displayName(surahs[n - 1].title)}» | «${x.name}» | ${x.why} |`,
+    ),
+    ...Object.entries(overrides.types).map(([n, t]) => `| نوع | ${ar(n)} | | ${t} | |`),
+    '',
     '## أسماء السور ونوعها',
     '',
     'الاسم بيتاخد من عنوان المجمع من غير «سُورَةُ» ومن غير تشكيل، وبيظهر في الفهرس والهيدر بس؛',
@@ -280,19 +320,20 @@ async function main() {
     '',
     '| الجزء | البداية |',
     '|---|---|',
-    ...juz.map((g, i) => `| ${ar(i + 1)} | ${place(g)} |`),
+    ...juz.map((g, i) => `| ${ar(i + 1)} | ${place(g)}${fixedJuzSet.has(i + 1) ? ' (تصحيح)' : ''} |`),
     '',
     '## بدايات الأحزاب',
     '',
     '| الحزب | البداية |',
     '|---|---|',
-    ...hizb.map((g, i) => `| ${ar(i + 1)} | ${place(g)} |`),
+    ...hizb.map((g, i) => `| ${ar(i + 1)} | ${place(g)}${fixedQuarterSet.has(4 * i + 1) ? ' (تصحيح)' : ''} |`),
     '',
     '## علامة الربع «۞»',
     '',
-    `في نص المجمع ${ar(markCount)} علامة «۞»، و${ar(quarters.length)} ربع في Tanzil. ${ar(markedStarts)} ربع بيبدأ بآية فيها العلامة.`,
+    `في نص المجمع ${ar(markCount)} علامة «۞»، و${ar(quarters.length)} ربع (Tanzil بعد التصحيحات). ${ar(markedStarts)} ربع بيبدأ بآية فيها العلامة.`,
     'النص مبيتعدّلش: العلامة بتظهر بس في المكان اللي هي فيه في نص المجمع. التطبيق بيستخدم بدايات',
-    'الأجزاء والأحزاب بس (مش الأرباع)، فالفرق في الأرباع مبيأثرش على الفهرس.',
+    'الأجزاء والأحزاب بس (مش الأرباع). الحزب ٧ بيبدأ من آل عمران ٩٢ مع الجزء ٤ (زي مصحف المدينة)،',
+    'وعلامته في نص المجمع على آية ٩٣، فهي بتظهر في الجدول تحت.',
     '',
     `- أرباع بتبدأ بأول آية في سورة (${ar(unmarkedAtSurahStart.length)}): المصحف مبيحطش «۞» في أول السورة، فده طبيعي.`,
     `- أرباع تانية من غير علامة في أول آيتها (${ar(unmarked.length)}): ${unmarked.join('، ') || 'مفيش'}.`,

@@ -1,4 +1,15 @@
 {
-  "_about": "Hand-written input for scripts/build-quran.js (feature 5, research R2). types: surah number -> 'makki' | 'madani', used where Tanzil's type differs from the Madinah mushaf. Checked 2026-12-16: Tanzil's 28 Madani surahs (2, 3, 4, 5, 8, 9, 13, 22, 24, 33, 47, 48, 49, 55, 57-66, 76, 98, 99, 110) are the same as the Madinah mushaf's, so no override is needed. The owner reviews the types in data/quran-report.md.",
-  "types": {}
+  "_about": "Hand-written input for scripts/build-quran.js (feature 5, research R2). types: surah number -> 'makki' | 'madani' where Tanzil's type differs from the Madinah mushaf (none: Tanzil's 28 Madani surahs equal the Madinah mushaf's, checked 2026-12-16). juz and quarters: number (1-based; hizb h starts at quarter 4h-3) -> the [surah, ayah] that replaces Tanzil's start, with a reason. names: surah number -> the display name for the index and header; the mushaf always shows the Complex title. Every entry was approved by the owner in data/quran-report.md (T011).",
+  "types": {},
+  "juz": {
+    "4": { "at": [3, 92], "why": "Madinah mushaf: juz 4 starts at «لَن تَنَالُواْ ٱلۡبِرَّ» (Tanzil: 3:93)" }
+  },
+  "quarters": {
+    "25": { "at": [3, 92], "why": "Hizb 7 starts with juz 4 (Tanzil: 3:93)" },
+    "106": { "at": [15, 49], "why": "The Complex text has «۞» at Al-Hijr 49 (Tanzil: 15:50)" }
+  },
+  "names": {
+    "34": { "name": "سبأ", "why": "Owner: the spelling for the index and header (title: «سَبَإٍ»)" },
+    "78": { "name": "النبأ", "why": "Owner: the spelling for the index and header (title: «النَّبَإِ»)" }
+  }
 }

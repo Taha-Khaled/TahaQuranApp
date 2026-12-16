@@ -50,6 +50,9 @@ describe('src/mushaf/data/meta.json', () => {
     expect(meta.hizb[1]).toBe(at(2, 75)); // الحزب ٢: البقرة ٧٥
     expect(meta.juz[14]).toBe(at(17, 1)); // الجزء ١٥: الإسراء ١
     expect(meta.juz[29]).toBe(at(78, 1)); // الجزء ٣٠: النبأ ١
+    // Owner corrections (data/quran-overrides.json): juz 4 and hizb 7 at «لَن تَنَالُواْ ٱلۡبِرَّ».
+    expect(meta.juz[3]).toBe(at(3, 92));
+    expect(meta.hizb[6]).toBe(at(3, 92));
   });
 
   test('has 28 madani and 86 makki surahs', () => {
@@ -68,5 +71,7 @@ describe('src/mushaf/data/meta.json', () => {
     expect(surah(1).name).toBe('الفاتحة');
     expect(surah(2).name).toBe('البقرة');
     expect(surah(3).name).toBe('آل عمران');
+    expect(surah(34).name).toBe('سبأ');
+    expect(surah(78).name).toBe('النبأ');
   });
 });

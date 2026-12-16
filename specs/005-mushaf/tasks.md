@@ -40,7 +40,7 @@ the owner's phone test (quickstart §0)** before any UI work (Phase 2C onward).
 - [X] T008 Run `node scripts/build-quran.js` and `bash scripts/fetch-fonts.sh`; commit the font, EULA, asset, `meta.json` and report; add `scripts/build-quran.js` and the new data files to the tables in `CLAUDE.md`
 - [X] T009 [P] Unit test `tests/unit/mushafText.test.ts` (SC-001): the asset has 114 surahs and 6236 ayahs, ayah ends run 1…N per surah, basmala `null` exactly for 1 and 9, `textSha256` equals the SHA-256 of `surahs` recomputed, and a pinned constant of that SHA (so any change fails). CI has no network, so there the byte check is indirect: the pinned SHA ties the asset to the output T008 built from the checksum-verified .docx. When `.cache/quran/v30.zip` exists (locally), the test re-extracts the .docx with `unzip -p` and compares every ayah string byte for byte; in CI that part is skipped with a log line, and T047 runs it locally before merge
 - [X] T010 [P] Unit test `tests/unit/mushafMeta.test.ts`: `meta.json` has 114 surahs in order with `start` cumulative and Σ`ayahs` = `totalAyahs` = 6236; 30 juz and 60 hizb strictly increasing, juz[k] = hizb[2k]; spot checks «الحزب ٢» = Al-Baqarah 75, «الجزء ٣٠» = An-Naba 1, «الجزء ١٥» = Al-Isra 1; every `type` is `makki` or `madani`; names have no marks
-- [ ] T011 **Owner check**: the owner reads `data/quran-report.md` (names, types, overrides) and confirms the font file's SHA-256 against the Complex site; fix overrides and re-run T008 if needed
+- [X] T011 **Owner check**: the owner reads `data/quran-report.md` (names, types, overrides) and confirms the font file's SHA-256 against the Complex site; fix overrides and re-run T008 if needed
 
 ### 2B. Native pagination + timing debug screen → STOP
 
