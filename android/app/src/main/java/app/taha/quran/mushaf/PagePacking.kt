@@ -13,8 +13,8 @@ const val BLOCK_TITLE: Byte = 1
 const val BLOCK_BASMALA: Byte = 2
 
 /** [Blocks.offset] of a title and of a basmala (a body line holds its character offset, ≥ 0). */
-const OFFSET_TITLE = -1
-const OFFSET_BASMALA = -2
+const val OFFSET_TITLE = -1
+const val OFFSET_BASMALA = -2
 
 /** Global ayah count; [Pages.nextFirstAyah] of the last page. */
 const val TOTAL_AYAHS = 6236
