@@ -121,9 +121,9 @@ dependency on an unfinished task).
 
 ## Phase 9: Polish
 
-- [ ] T046 [P] Check every new screen against the light and dark designs (S01, S04, S05, S26, S27) and the a11y labels (FR-023)
-- [ ] T047 [P] Confirm `docs/privacy-policy.md` still holds (no new data flow; FR-022) and no network code was added
-- [ ] T048 Update `CLAUDE.md` (feature 3 status, `src/prayer/`, `src/qibla/`, `licenses/libraries/`)
+- [X] T046 [P] Check every new screen against the light and dark designs (S01, S04, S05, S26, S27) and the a11y labels (FR-023)
+- [X] T047 [P] Confirm `docs/privacy-policy.md` still holds (no new data flow; FR-022) and no network code was added
+- [X] T048 Update `CLAUDE.md` (feature 3 status, `src/prayer/`, `src/qibla/`, `licenses/libraries/`)
 - [ ] T049 Run `npm run typecheck`, `npm run lint`, `npm test`; CI APK built; run [quickstart.md](./quickstart.md) on a phone (owner)
 
 ## Dependencies
