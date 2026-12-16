@@ -76,9 +76,9 @@ dependency on an unfinished task). Kotlin paths are under
 
 **Independent test**: quickstart steps 15–19.
 
-- [ ] T031 [US6] `adhan/AdhanSystemReceiver.kt` for `BOOT_COMPLETED`, `TIME_SET`, `TIMEZONE_CHANGED`, `MY_PACKAGE_REPLACED`, `SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED`: re-register the stored plan with `AdhanScheduler`, then enqueue one-time unique `AdhanRefreshWorker` (`REPLACE`); manifest entry (research R6)
-- [ ] T032 [US6] Finish `adhan/AdhanRefreshWorker.kt` from the spike: periodic unique work every 24 h (`KEEP`) via `ensureDailyRefresh`, one-time work from T031, logging failures to Crashlytics through the crash module path only
-- [ ] T033 [P] [US6] Extend `tests/unit/plan.test.ts`: a plan built just before midnight, across a DST change (London 28 March 2027), and after a time-zone change still has 7 days of future entries matching `computeDay` (FR-001, FR-004)
+- [X] T031 [US6] `adhan/AdhanSystemReceiver.kt` for `BOOT_COMPLETED`, `TIME_SET`, `TIMEZONE_CHANGED`, `MY_PACKAGE_REPLACED`, `SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED`: re-register the stored plan with `AdhanScheduler`, then enqueue one-time unique `AdhanRefreshWorker` (`REPLACE`); manifest entry (research R6)
+- [X] T032 [US6] Finish `adhan/AdhanRefreshWorker.kt` from the spike: periodic unique work every 24 h (`KEEP`) via `ensureDailyRefresh`, one-time work from T031, logging failures to Crashlytics through the crash module path only
+- [X] T033 [P] [US6] Extend `tests/unit/plan.test.ts`: a plan built just before midnight, across a DST change (London 28 March 2027), and after a time-zone change still has 7 days of future entries matching `computeDay` (FR-001, FR-004)
 - [ ] T034 [US6] Device check: quickstart steps 15–19 (restart without opening, time-zone change, city/method/madhab change, next-morning daily job via `getPlanInfo`)
 
 ## Phase 5: User Story 2 — get the adhan ready in first run (P1)

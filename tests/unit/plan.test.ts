@@ -266,3 +266,56 @@ describe('buildTestEntry', () => {
     });
   });
 });
+
+describe('buildPlan keeps 7 days through clock changes (US6, T033)', () => {
+  const london: SavedLocation = {
+    ...cairo,
+    latitude: 51.5074,
+    longitude: -0.1278,
+    placeName: 'لندن',
+    countryCode: 'GB',
+    countryName: 'المملكة المتحدة',
+  };
+  const originalTz = process.env.TZ;
+  afterEach(() => {
+    process.env.TZ = originalTz;
+  });
+
+  function expectFullWindow(now: Date, location: SavedLocation) {
+    const list = adhans(buildPlan(now, location, settings()));
+    expect(list).toHaveLength(35);
+    expect(list.every(e => e.at > now.getTime())).toBe(true);
+    const today = localDateOf(now);
+    for (let i = 0; i <= 7; i++) {
+      const day = computeDay(location, addDays(today, i), DEFAULT_SETTINGS);
+      for (const prayer of PRAYER_KEYS) {
+        const at = day[prayer].getTime();
+        const inWindow = at > now.getTime() && at <= now.getTime() + 7 * DAY;
+        expect(list.some(e => e.at === at && e.prayer === prayer)).toBe(
+          inWindow,
+        );
+      }
+    }
+  }
+
+  it('one minute before midnight', () => {
+    expectFullWindow(new Date('2026-12-09T21:59:00Z'), cairo);
+  });
+
+  it('across the London clock change of 28 March 2027', () => {
+    process.env.TZ = 'Europe/London';
+    expectFullWindow(new Date('2027-03-25T12:00:00Z'), london);
+  });
+
+  it('after the phone moves to another time zone', () => {
+    const now = new Date('2026-12-09T11:00:00Z');
+    const before = adhans(buildPlan(now, makkah, settings()));
+    process.env.TZ = 'Asia/Riyadh';
+    expectFullWindow(now, makkah);
+    // Prayer instants don't move with the zone.
+    const after = adhans(buildPlan(now, makkah, settings()));
+    expect(after.map(e => e.at).slice(0, 30)).toEqual(
+      before.map(e => e.at).slice(0, 30),
+    );
+  });
+});
