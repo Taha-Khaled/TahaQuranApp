@@ -19,6 +19,7 @@ import { PlaceholderScreen } from '../screens/PlaceholderScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { useTheme } from '../theme/ThemeProvider';
 import { PrayerStack } from './PrayerStack';
+import { QuranStack } from './QuranStack';
 import { TabBar } from './TabBar';
 import { tabs } from './tabs';
 import type { PickerMode, RootStackParamList, TabParamList } from './types';
@@ -66,6 +67,22 @@ function Tabs({ navigation }: TabsProps) {
                     initial: false,
                   })
                 }
+                onContinueReading={ayah =>
+                  tabNavigation.navigate('Quran', {
+                    screen: 'Mushaf',
+                    params: { ayah },
+                    // Keep the index under the reader, so back from it lands on S02.
+                    initial: false,
+                  })
+                }
+              />
+            )}
+          </Tab.Screen>
+        ) : tab.route === 'Quran' ? (
+          <Tab.Screen key={tab.route} name="Quran">
+            {() => (
+              <QuranStack
+                onOpenSettings={() => navigation.navigate('Settings')}
               />
             )}
           </Tab.Screen>

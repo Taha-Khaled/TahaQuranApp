@@ -10,6 +10,8 @@ import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from '../ui/AppText';
 import { Icon } from '../ui/Icon';
 import { RoundButton, ScreenHeader } from '../ui/ScreenHeader';
+import { ContinueCard } from '../mushaf/ContinueCard';
+import type { AyahRef } from '../mushaf/meta';
 import { PrayerCard } from './PrayerCard';
 
 type Props = {
@@ -19,6 +21,8 @@ type Props = {
   onOpenPrayerTimes: () => void;
   /** The «القبلة» shortcut opens the qibla screen. */
   onOpenQibla: () => void;
+  /** «كمّل القراءة» (feature 5): opens the reader at the saved ayah. */
+  onContinueReading?: (ayah: AyahRef) => void;
   /** The adhan setup banner opens S12 (FR-030). */
   onOpenBattery?: () => void;
 };
@@ -33,6 +37,7 @@ export function HomeScreen({
   onOpenPrayerTimes,
   onOpenQibla,
   onOpenBattery,
+  onContinueReading,
 }: Props) {
   const { colors } = useTheme();
   // Minute precision is enough here (research R2).
@@ -79,6 +84,9 @@ export function HomeScreen({
             tomorrow={tomorrow}
             onPress={onOpenPrayerTimes}
           />
+        ) : null}
+        {onContinueReading ? (
+          <ContinueCard variant="home" onOpen={onContinueReading} />
         ) : null}
         <View style={styles.shortcuts}>
           <Pressable

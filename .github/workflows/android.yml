@@ -69,7 +69,7 @@ jobs:
         run: |
           for f in gradle-*.log; do
             [ -f "$f" ] || continue
-            msg=$(grep -E "^e: |error:|What went wrong|^> |^\* |FAILURE|Unresolved|Exception" "$f" | head -60 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            msg=$(grep -E "^e: |error:|What went wrong|^> |^\* |FAILURE|Unresolved|Exception" "$f" | grep -vE "^> (Task|Configure) " | head -60 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
             echo "::error title=$f::$msg"
           done
 
