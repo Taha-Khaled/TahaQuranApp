@@ -6,6 +6,7 @@ import {
   type NativeStackScreenProps,
 } from '@react-navigation/native-stack';
 import { AdhanSetupScreen } from '../adhan/AdhanSetupScreen';
+import { AdhanVoiceScreen } from '../adhan/AdhanVoiceScreen';
 import { BatteryScreen } from '../adhan/BatteryScreen';
 import { refreshSetupState } from '../adhan/useSetupState';
 import { LocationPermissionScreen } from '../firstRun/LocationPermissionScreen';
@@ -100,6 +101,7 @@ function Settings({ navigation }: SettingsProps) {
       onOpenLocation={() =>
         navigation.navigate('PickCountry', { mode: 'save' })
       }
+      onOpenAdhanVoice={() => navigation.navigate('AdhanVoice')}
     />
   );
 }
@@ -137,8 +139,8 @@ function Battery({ navigation }: BatteryProps) {
 
 type AdhanVoiceProps = NativeStackScreenProps<RootStackParamList, 'AdhanVoice'>;
 
-function AdhanVoice(_props: AdhanVoiceProps) {
-  return <PlaceholderScreen title="صوت الأذان" />;
+function AdhanVoice({ navigation }: AdhanVoiceProps) {
+  return <AdhanVoiceScreen onBack={() => navigation.goBack()} />;
 }
 
 type WelcomeProps = NativeStackScreenProps<RootStackParamList, 'Welcome'>;

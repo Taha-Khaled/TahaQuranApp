@@ -112,9 +112,9 @@ dependency on an unfinished task). Kotlin paths are under
 
 **Independent test**: quickstart step 13.
 
-- [ ] T045 [P] [US4] Component tests `tests/components/adhanVoice.test.tsx`: two groups and «الصوت» group as S24; choosing a row saves `AppSettings.adhanVoice` at once (data-model.md); play buttons call `playPreview(id)` and switch to stop; one preview at a time; `onPreviewEnded` resets the icon; leaving calls `stopPreview`; switches save `AppSettings.adhanGradual` and `AppSettings.adhanRespectSilent`; the note text; whole switch rows are pressable
-- [ ] T047 [US4] `src/adhan/AdhanVoiceScreen.tsx` per S24 (FR-018–FR-021)
-- [ ] T048 [US4] Settings «التلاوة والأذان» group with row «صوت الأذان» (speaker icon, value = voice title) → `AdhanVoice` in `src/screens/SettingsScreen.tsx` (FR-031); update `tests/components/prayerSettings.test.tsx` expectations
+- [X] T045 [P] [US4] Component tests `tests/components/adhanVoice.test.tsx`: two groups and «الصوت» group as S24; choosing a row saves `AppSettings.adhanVoice` at once (data-model.md); play buttons call `playPreview(id)` and switch to stop; one preview at a time; `onPreviewEnded` resets the icon; leaving calls `stopPreview`; switches save `AppSettings.adhanGradual` and `AppSettings.adhanRespectSilent`; the note text; whole switch rows are pressable
+- [X] T047 [US4] `src/adhan/AdhanVoiceScreen.tsx` per S24 (FR-018–FR-021)
+- [X] T048 [US4] Settings «التلاوة والأذان» group with row «صوت الأذان» (speaker icon, value = voice title) → `AdhanVoice` in `src/screens/SettingsScreen.tsx` (FR-031); update `tests/components/prayerSettings.test.tsx` expectations
 
 ## Phase 8: User Story 5 — reminder before the adhan (P2)
 

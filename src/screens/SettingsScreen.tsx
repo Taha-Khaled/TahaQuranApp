@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
+import { voiceInfo } from '../adhan/voices';
 import { TEST_CRASH_ENABLED } from '../config/buildFlags';
 import { testCrash } from '../crash/crashReporting';
 import type { SavedLocation } from '../location/location';
@@ -26,6 +27,8 @@ type Props = {
   onBack: () => void;
   /** «الموقع»: the picker in «احفظ» mode (FR-019). */
   onOpenLocation?: () => void;
+  /** «صوت الأذان»: S24 (feature 4, FR-031). */
+  onOpenAdhanVoice?: () => void;
 };
 
 /** «GPS · القاهرة» for a GPS location, else the place name (FR-016). */
@@ -33,35 +36,45 @@ export function locationValue(location: SavedLocation | null): string {
   if (location === null) {
     return '';
   }
-  return location.source === 'gps' ? `GPS · ${location.placeName}` : location.placeName;
+  return location.source === 'gps'
+    ? `GPS · ${location.placeName}`
+    : location.placeName;
 }
 
 type Sheet = 'method' | 'madhab' | null;
 
-/** Settings (S11Settings): «المظهر» and «المواقيت»; later features add their sections. */
-export function SettingsScreen({ onBack, onOpenLocation }: Props) {
+/** Settings (S11Settings): «المظهر», «التلاوة والأذان» and «المواقيت»; later features add more. */
+export function SettingsScreen({
+  onBack,
+  onOpenLocation,
+  onOpenAdhanVoice,
+}: Props) {
   const { colors } = useTheme();
-  const { appearance, prayerMethod, asrMadhab } = useSettings();
+  const { appearance, prayerMethod, asrMadhab, adhanVoice } = useSettings();
   const location = useSavedLocation();
   const [sheet, setSheet] = useState<Sheet>(null);
   const close = () => setSheet(null);
   return (
     <ScrollView
       style={{ backgroundColor: colors.bg }}
-      contentContainerStyle={styles.content}>
+      contentContainerStyle={styles.content}
+    >
       <ScreenHeader
         title="الإعدادات"
         titleColor="ink"
         // Test builds only: a 3-second long press on the title sends a test crash (research R10).
         onTitleLongPress={TEST_CRASH_ENABLED ? testCrash : undefined}
-        start={<RoundButton icon="back" accessibilityLabel="رجوع" onPress={onBack} />}
+        start={
+          <RoundButton icon="back" accessibilityLabel="رجوع" onPress={onBack} />
+        }
       />
       <AppText
         accessibilityRole="header"
         size={13}
         weight={600}
         color={colors.primary}
-        style={styles.section}>
+        style={styles.section}
+      >
         المظهر
       </AppText>
       <Segmented
@@ -75,7 +88,27 @@ export function SettingsScreen({ onBack, onOpenLocation }: Props) {
         size={13}
         weight={600}
         color={colors.primary}
-        style={styles.section}>
+        style={styles.section}
+      >
+        التلاوة والأذان
+      </AppText>
+      {/* «القارئ» comes with listening (Release 2). */}
+      <SettingsGroup>
+        <SettingsRow
+          icon="speaker"
+          label="صوت الأذان"
+          value={voiceInfo(adhanVoice).title}
+          onPress={() => onOpenAdhanVoice?.()}
+          last
+        />
+      </SettingsGroup>
+      <AppText
+        accessibilityRole="header"
+        size={13}
+        weight={600}
+        color={colors.primary}
+        style={styles.section}
+      >
         المواقيت
       </AppText>
       {/* Row order as in S11. */}
