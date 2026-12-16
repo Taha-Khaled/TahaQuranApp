@@ -46,9 +46,6 @@ export interface Spec extends TurboModule {
   /** 'prayer' when the app was opened from a notification that should land there; clears it. */
   takeOpenRequest(): string | null;
   readonly onOpenRequest: CodegenTypes.EventEmitter<{ target: string }>;
-
-  /** Headless check (tasks T007): one background re-plan in `delaySeconds`. Removed in T020. */
-  scheduleReplanSoon(delaySeconds: number): void;
 }
 
 export default TurboModuleRegistry.getEnforcing<Spec>('TahaAdhan');

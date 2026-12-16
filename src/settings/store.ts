@@ -20,7 +20,7 @@ function readStored(): string | undefined {
 let current: AppSettings = parseSettings(readStored());
 const listeners = new Set<() => void>();
 
-function subscribe(listener: () => void): () => void {
+export function subscribe(listener: () => void): () => void {
   listeners.add(listener);
   return () => {
     listeners.delete(listener);
