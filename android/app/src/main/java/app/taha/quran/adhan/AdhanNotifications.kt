@@ -9,14 +9,16 @@ import androidx.core.app.NotificationManagerCompat
 import app.taha.quran.R
 
 /**
- * Notification channels and the simple notifications (research R3). Adhkar and hadith channels
- * come with their features.
+ * Notification channels and the simple notifications (research R3). Feature 7 adds the adhkar
+ * channel; the hadith channel comes with its feature.
  */
 object AdhanNotifications {
   /** «الأذان»: no channel sound; the sound comes from the service or the tone. */
   const val CHANNEL_ADHAN = "adhan"
   /** «التنبيه قبل الأذان»: the phone's default sound. */
   const val CHANNEL_PRE_ADHAN = "pre_adhan"
+  /** «تذكير بالأذكار» (feature 7, FR-010): the phone's default sound, never the adhan. */
+  const val CHANNEL_ADHKAR = "adhkar"
 
   /** The playing adhan's foreground notification. */
   const val ID_PLAYING = 1001
@@ -35,7 +37,13 @@ object AdhanNotifications {
         "التنبيه قبل الأذان",
         NotificationManager.IMPORTANCE_DEFAULT,
       )
-    manager.createNotificationChannels(listOf(adhan, preAdhan))
+    val adhkar =
+      NotificationChannel(
+        CHANNEL_ADHKAR,
+        "تذكير بالأذكار",
+        NotificationManager.IMPORTANCE_DEFAULT,
+      )
+    manager.createNotificationChannels(listOf(adhan, preAdhan, adhkar))
   }
 
   fun idFor(entry: PlanEntry): Int = entry.id.hashCode()
@@ -67,6 +75,30 @@ object AdhanNotifications {
       NotificationManagerCompat.from(context).notify(idFor(entry), notification)
     } catch (e: SecurityException) {
       // Notifications are off; the S31 banner tells the user.
+    }
+  }
+
+  /** An adhkar reminder (feature 7): tap opens its tab or dhikr. */
+  fun showAdhkar(context: Context, entry: PlanEntry) {
+    ensureChannels(context)
+    val target = entry.open ?: OpenRequests.PRAYER
+    val notification =
+      NotificationCompat.Builder(context, CHANNEL_ADHKAR)
+        .setSmallIcon(R.drawable.ic_stat_taha)
+        .setContentTitle(entry.title)
+        .setContentText(entry.body)
+        .setStyle(NotificationCompat.BigTextStyle().bigText(entry.body).setBigContentTitle(entry.title))
+        .setCategory(NotificationCompat.CATEGORY_REMINDER)
+        .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+        .setWhen(entry.at)
+        .setShowWhen(true)
+        .setAutoCancel(true)
+        .setContentIntent(OpenRequests.intentFor(context, target, idFor(entry)))
+        .build()
+    try {
+      NotificationManagerCompat.from(context).notify(idFor(entry), notification)
+    } catch (e: SecurityException) {
+      // Notifications are off; S16 and S31 tell the user.
     }
   }
 }

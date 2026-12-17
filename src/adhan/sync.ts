@@ -4,6 +4,7 @@ import {
   subscribe as subscribeLocation,
 } from '../location/store';
 import type { SavedLocation } from '../location/location';
+import { buildAdhkarPlan } from '../reminders/plan';
 import type { AppSettings } from '../settings/settings';
 import { getSettings, subscribe as subscribeSettings } from '../settings/store';
 import TahaAdhan from './NativeTahaAdhan';
@@ -13,14 +14,29 @@ import { getSetupState, subscribeSetupState } from './useSetupState';
 /** Changes to the city or settings are grouped, so a run of taps sends one plan (research R10). */
 export const REPLAN_DEBOUNCE_MS = 300;
 
-/** Builds the 7-day plan from the saved city and settings and hands it to Android (research R1). */
+/**
+ * Builds the 7-day adhan plan and the 2-day adhkar reminders (feature 7, research R1) from the saved
+ * city and settings and hands them to Android as one list (research R1).
+ */
 export function replanNow(now: Date = new Date()): void {
   const location = getSavedLocation();
-  const plan = location ? buildPlan(now, location, getSettings()) : [];
+  const settings = getSettings();
+  const lastShown = TahaAdhan.getLastAdhkarShown();
+  const plan = location
+    ? [
+        ...buildPlan(now, location, settings),
+        ...buildAdhkarPlan(
+          now,
+          location,
+          settings,
+          lastShown > 0 ? lastShown : null,
+        ),
+      ]
+    : [];
   TahaAdhan.setPlan(JSON.stringify(plan));
 }
 
-/** The settings that change the plan; appearance alone does not. */
+/** The settings that change the plan (adhan and adhkar reminders); appearance alone does not. */
 function planKey(location: SavedLocation | null, s: AppSettings): string {
   return JSON.stringify([
     location && [
@@ -36,6 +52,7 @@ function planKey(location: SavedLocation | null, s: AppSettings): string {
     s.adhanGradual,
     s.adhanRespectSilent,
     s.preAdhan,
+    s.adhkarReminders,
   ]);
 }
 

@@ -19,9 +19,10 @@ whole list as today.
 
 The adhan's decision, service and channels are not called.
 
-## `getLastAdhkarShown(): { id: number; at: number } | null`
+## `getLastAdhkarShown(): number`
 
-Synchronous; `null` when none.
+Synchronous: the id (1–31) of the last short reminder shown, `0` when none (the time is kept
+natively but JS does not need it).
 
 ## Open requests
 

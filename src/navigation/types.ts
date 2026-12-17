@@ -19,8 +19,11 @@ export type QuranStackParamList = {
 
 /** Feature 6 (specs/006-adhkar/contracts/navigation.md): the «الأذكار» tab is a stack. */
 export type AdhkarStackParamList = {
-  /** S09 / S38 / S25; without `tab` the default of research R4. */
-  Adhkar: { tab?: ListKey } | undefined;
+  /**
+   * S09 / S38 / S25; without `tab` the default of research R4. Feature 7: `focus` (a reminder id
+   * 1–31) scrolls «عامة» to that dhikr and highlights it.
+   */
+  Adhkar: { tab?: ListKey; focus?: number } | undefined;
   /** S10, or S37 with `sequence`. `from: 'Home'`: back returns to Home. */
   Sebha: { sequence?: SequencePlace; from?: 'Home' } | undefined;
   /** S34. */
@@ -60,4 +63,10 @@ export type RootStackParamList = {
   Battery: undefined;
   /** S24. */
   AdhanVoice: undefined;
+  /** Feature 7: S16, from the bell on S09/S38 and from Settings. */
+  AdhkarSettings: undefined;
+  /** S29 / S36. */
+  About: undefined;
+  PrivacyPolicy: undefined;
+  Licenses: undefined;
 };

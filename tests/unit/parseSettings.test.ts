@@ -13,6 +13,15 @@ const ADHAN_DEFAULTS = {
   adhanGradual: true,
   adhanRespectSilent: true,
   preAdhan: { mode: 'all', minutes: 10 },
+  adhkarReminders: {
+    enabled: true,
+    frequency: 'thrice',
+    customHours: [10, 15, 20],
+    types: { general: true, tasbih: true, istighfar: true, salawat: false },
+    morningDelay: 30,
+    eveningDelay: 30,
+    quiet: { enabled: true, from: 23, to: 6 },
+  },
 } as const;
 const PRAYER_DEFAULTS = {
   prayerMethod: 'egyptian',

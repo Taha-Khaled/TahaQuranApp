@@ -7,6 +7,7 @@ import {
 } from '../../src/adhan/sync';
 import { refreshSetupState } from '../../src/adhan/useSetupState';
 import { saveLocation } from '../../src/location/store';
+import { DEFAULT_SETTINGS } from '../../src/settings/settings';
 import { updateSettings } from '../../src/settings/store';
 
 const setPlan = TahaAdhan.setPlan as jest.Mock;
@@ -85,6 +86,33 @@ describe('startAdhanSync', () => {
     updateSettings({ preAdhan: { mode: 'all', minutes: 15 } });
     jest.advanceTimersByTime(REPLAN_DEBOUNCE_MS);
     expect(setPlan).toHaveBeenCalledTimes(1);
+  });
+
+  it('re-plans once after an adhkar reminder setting changes (feature 7)', () => {
+    saveLocation(cairo);
+    stop = startAdhanSync();
+    setPlan.mockClear();
+    updateSettings({
+      adhkarReminders: {
+        ...DEFAULT_SETTINGS.adhkarReminders,
+        frequency: 'hourly',
+      },
+    });
+    jest.advanceTimersByTime(REPLAN_DEBOUNCE_MS);
+    expect(setPlan).toHaveBeenCalledTimes(1);
+    updateSettings({ adhkarReminders: DEFAULT_SETTINGS.adhkarReminders });
+    jest.advanceTimersByTime(REPLAN_DEBOUNCE_MS);
+  });
+
+  it('sends the adhkar reminders after the adhan entries, from the last shown one', () => {
+    saveLocation(cairo);
+    (TahaAdhan.getLastAdhkarShown as jest.Mock).mockReturnValueOnce(7);
+    replanNow(new Date(2026, 11, 16, 13, 0));
+    const plan = lastPlan() as { kind: string; reminderId?: number }[];
+    const first = plan.findIndex(e => e.kind === 'adhkar');
+    expect(first).toBeGreaterThan(0);
+    expect(plan.slice(first).every(e => e.kind === 'adhkar')).toBe(true);
+    expect(plan.find(e => e.reminderId)?.reminderId).toBe(8);
   });
 
   it('does not re-plan when only the appearance changes', () => {

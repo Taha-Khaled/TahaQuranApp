@@ -106,6 +106,10 @@ class TahaAdhanModule(reactContext: ReactApplicationContext) :
 
   override fun takeOpenRequest(): String? = OpenRequests.take()
 
+  /** Feature 7 (research R3): the last short adhkar reminder shown, 0 when none. */
+  override fun getLastAdhkarShown(): Double =
+    AdhkarReminders.lastShownId(reactApplicationContext).toDouble()
+
   companion object {
     const val NAME = "TahaAdhan"
   }
