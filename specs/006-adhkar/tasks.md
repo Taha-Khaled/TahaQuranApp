@@ -95,8 +95,8 @@ owner's review of `data/hisn-groups-report.md`** before anything that reads the 
 **Goal**: «السبحة» and «أذكار الصباح/المساء» on Home.
 **Independent test**: quickstart 17.
 
-- [ ] T034 [US6] `src/screens/HomeScreen.tsx`: fill the two empty shortcut columns beside «القبلة»: «السبحة» (beads icon) → Sebha, and «أذكار الصباح» / «أذكار المساء» by `usePeriod().defaultTab` → `Adhkar { tab }` (FR-022; routes in contracts/navigation.md); update `RootNavigator` props
-- [ ] T035 [US6] `tests/components/homeShortcuts.test.tsx`: label by time, both open the right screen, back returns to Home
+- [X] T034 [US6] `src/screens/HomeScreen.tsx`: fill the two empty shortcut columns beside «القبلة»: «السبحة» (beads icon) → Sebha, and «أذكار الصباح» / «أذكار المساء» by `usePeriod().defaultTab` → `Adhkar { tab }` (FR-022; routes in contracts/navigation.md); update `RootNavigator` props
+- [X] T035 [US6] `tests/components/homeShortcuts.test.tsx`: label by time, both open the right screen, back returns to Home
 
 ## Phase 9: Polish
 

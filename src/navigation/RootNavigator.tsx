@@ -67,6 +67,20 @@ function Tabs({ navigation }: TabsProps) {
                     initial: false,
                   })
                 }
+                onOpenSebha={() =>
+                  tabNavigation.navigate('Adhkar', {
+                    screen: 'Sebha',
+                    params: { from: 'Home' },
+                    // Keep the adhkar list under it, so back works the same every time.
+                    initial: false,
+                  })
+                }
+                onOpenAdhkar={listTab =>
+                  tabNavigation.navigate('Adhkar', {
+                    screen: 'Adhkar',
+                    params: { tab: listTab },
+                  })
+                }
                 onContinueReading={ayah =>
                   tabNavigation.navigate('Quran', {
                     screen: 'Mushaf',
