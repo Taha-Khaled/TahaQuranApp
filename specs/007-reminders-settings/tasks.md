@@ -45,11 +45,11 @@ policy is already updated (17 Dec 2026).
 
 **Goal**: S16 and the bell. **Independent test**: quickstart 1, 8–10, 13.
 
-- [ ] T014 [P] [US3] `src/reminders/copy.ts`: S16 strings from the board and the approved ones (footer of spec FR-012, the types line of FR-014), delay labels, `formatHour(h)` («١١:٠٠ م», «٦:٠٠ ص»), `frequencyValue(settings)` and `quietValue(settings)` for S11 (spec FR-018: «وقت واحد», «وقتين», «N أوقات», «مقفول»); `tests/unit/remindersCopy.test.ts`
-- [ ] T015 [P] [US3] `src/reminders/HourSheet.tsx` (research R7): single mode on `BottomSheetList`; multiple mode with checks, max 5, «احفظ» disabled at 0; hides the excluded hour
-- [ ] T016 [US3] `src/reminders/AdhkarSettingsScreen.tsx` (S16, spec FR-011–FR-015): master switch, frequency chips, four type switches, morning/evening rows with the delay sheet, quiet switch with «من»/«لحد», footer; faded and inactive when off (values kept); the types line when all off; the notifications-off `AlertBanner` from `src/adhan/AdhanBanner.tsx` at the top when `useSetupState().notifications` is false; writes through `updateSettings` (data-model.md «AdhkarReminders» fields); Arabic labels on every control
-- [ ] T017 [US3] Bell on S09/S38 in `src/adhkar/AdhkarScreen.tsx` next to «السبحة» (research R12, label «إعدادات الأذكار») → `AdhkarSettings`; wire the route in `src/navigation/RootNavigator.tsx`
-- [ ] T018 [US3] `tests/components/adhkarSettings.test.tsx`: defaults of US3 scenario 2; each control saves; custom hours max 5 / min 1; all types off line; master off faded and values kept; banner when notifications are off; bell opens S16 and back returns
+- [X] T014 [P] [US3] `src/reminders/copy.ts`: S16 strings from the board and the approved ones (footer of spec FR-012, the types line of FR-014), delay labels, `formatHour(h)` («١١:٠٠ م», «٦:٠٠ ص»), `frequencyValue(settings)` and `quietValue(settings)` for S11 (spec FR-018: «وقت واحد», «وقتين», «N أوقات», «مقفول»); `tests/unit/remindersCopy.test.ts`
+- [X] T015 [P] [US3] `src/reminders/HourSheet.tsx` (research R7): single mode on `BottomSheetList`; multiple mode with checks, max 5, «احفظ» disabled at 0; hides the excluded hour
+- [X] T016 [US3] `src/reminders/AdhkarSettingsScreen.tsx` (S16, spec FR-011–FR-015): master switch, frequency chips, four type switches, morning/evening rows with the delay sheet, quiet switch with «من»/«لحد», footer; faded and inactive when off (values kept); the types line when all off; the notifications-off `AlertBanner` from `src/adhan/AdhanBanner.tsx` at the top when `useSetupState().notifications` is false; writes through `updateSettings` (data-model.md «AdhkarReminders» fields); Arabic labels on every control
+- [X] T017 [US3] Bell on S09/S38 in `src/adhkar/AdhkarScreen.tsx` next to «السبحة» (research R12, label «إعدادات الأذكار») → `AdhkarSettings`; wire the route in `src/navigation/RootNavigator.tsx`
+- [X] T018 [US3] `tests/components/adhkarSettings.test.tsx`: defaults of US3 scenario 2; each control saves; custom hours max 5 / min 1; all types off line; master off faded and values kept; banner when notifications are off; bell opens S16 and back returns
 
 ## Phase 5: User Story 4 - The full Settings screen (P2)
 

@@ -19,6 +19,8 @@ import type { AdhkarStackParamList } from '../navigation/types';
 import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from '../ui/AppText';
 import { Icon } from '../ui/Icon';
+import { PressableTarget } from '../ui/PressableTarget';
+import { BELL_LABEL } from '../reminders/copy';
 import { RoundButton, ScreenHeader } from '../ui/ScreenHeader';
 import { AzkarDone } from './AzkarDone';
 import { copyDhikr } from './copy';
@@ -39,6 +41,8 @@ import { usePeriod } from './usePeriod';
 
 type Props = NativeStackScreenProps<AdhkarStackParamList, 'Adhkar'> & {
   onOpenSettings: () => void;
+  /** Feature 7: the bell opens S16 (research R12). */
+  onOpenAdhkarSettings: () => void;
 };
 
 /**
@@ -46,7 +50,12 @@ type Props = NativeStackScreenProps<AdhkarStackParamList, 'Adhkar'> & {
  * when the morning or evening adhkar are all done. Feature 7: `focus` (from a short reminder) scrolls
  * «عامة» to that dhikr and highlights it (FR-008).
  */
-export function AdhkarScreen({ navigation, route, onOpenSettings }: Props) {
+export function AdhkarScreen({
+  navigation,
+  route,
+  onOpenSettings,
+  onOpenAdhkarSettings,
+}: Props) {
   const { colors } = useTheme();
   const period = usePeriod();
   const record = useAdhkar();
@@ -278,6 +287,18 @@ export function AdhkarScreen({ navigation, route, onOpenSettings }: Props) {
             السبحة
           </AppText>
         </Pressable>
+        <PressableTarget
+          width={44}
+          height={44}
+          accessibilityLabel={BELL_LABEL}
+          onPress={onOpenAdhkarSettings}
+          style={[
+            styles.bell,
+            { backgroundColor: colors.card, borderColor: colors.border },
+          ]}
+        >
+          <Icon name="bell" size={18} color={colors.primary} />
+        </PressableTarget>
       </View>
       <AppText size={12} color={colors.muted} style={styles.hint}>
         اضغط على الذكر عشان تعدّ
@@ -360,6 +381,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
+  },
+  bell: {
+    borderRadius: 22,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   hint: { marginTop: 6, marginHorizontal: 20 },
   list: { paddingHorizontal: 20, paddingTop: 10, paddingBottom: 12, gap: 10 },

@@ -14,6 +14,7 @@ import { PickCountryScreen } from '../firstRun/PickCountryScreen';
 import { PickPlaceScreen } from '../firstRun/PickPlaceScreen';
 import { WelcomeScreen } from '../firstRun/WelcomeScreen';
 import { getSavedLocation } from '../location/store';
+import { AdhkarSettingsScreen } from '../reminders/AdhkarSettingsScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { useTheme } from '../theme/ThemeProvider';
@@ -117,6 +118,9 @@ function Tabs({ navigation }: TabsProps) {
             {({ navigation: tabNavigation }) => (
               <AdhkarStack
                 onOpenSettings={() => navigation.navigate('Settings')}
+                onOpenAdhkarSettings={() =>
+                  navigation.navigate('AdhkarSettings')
+                }
                 onBackToHome={() => tabNavigation.navigate('Home')}
               />
             )}
@@ -178,6 +182,17 @@ type AdhanVoiceProps = NativeStackScreenProps<RootStackParamList, 'AdhanVoice'>;
 
 function AdhanVoice({ navigation }: AdhanVoiceProps) {
   return <AdhanVoiceScreen onBack={() => navigation.goBack()} />;
+}
+
+type AdhkarSettingsProps = NativeStackScreenProps<
+  RootStackParamList,
+  'AdhkarSettings'
+>;
+
+/** S16 (feature 7): from the bell or Settings; back returns there (research R12). */
+function AdhkarSettings({ navigation }: AdhkarSettingsProps) {
+  useRefreshSetupOnFocus();
+  return <AdhkarSettingsScreen onBack={() => navigation.goBack()} />;
 }
 
 type WelcomeProps = NativeStackScreenProps<RootStackParamList, 'Welcome'>;
@@ -279,6 +294,7 @@ export function RootNavigator() {
       <Stack.Screen name="Settings" component={Settings} />
       <Stack.Screen name="Battery" component={Battery} />
       <Stack.Screen name="AdhanVoice" component={AdhanVoice} />
+      <Stack.Screen name="AdhkarSettings" component={AdhkarSettings} />
     </Stack.Navigator>
   );
 }

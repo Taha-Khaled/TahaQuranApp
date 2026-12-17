@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import {
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from './AppText';
 import { PrimaryButton } from './Buttons';
@@ -9,15 +16,15 @@ import { PressableTarget } from './PressableTarget';
 export type SheetOption<T extends string> = {
   value: T;
   title: string;
-  /** Second line under the title. */
-  line: string;
+  /** Second line under the title; none on the S16 lists (feature 7). */
+  line?: string;
 };
 
 type Props<T extends string> = {
   visible: boolean;
   title: string;
-  /** Explanation line under the title. */
-  explanation: string;
+  /** Explanation line under the title; none on the S16 lists. */
+  explanation?: string;
   options: readonly SheetOption<T>[];
   /** The saved value: selected when the list opens. */
   value: T;
@@ -58,6 +65,8 @@ function Sheet<T extends string>({
 }: Props<T>) {
   const { colors } = useTheme();
   const [draft, setDraft] = useState<T>(value);
+  // Long lists (the 24 hours of S16) scroll inside the sheet.
+  const { height } = useWindowDimensions();
   return (
     <View style={styles.root}>
       <Pressable
@@ -84,10 +93,16 @@ function Sheet<T extends string>({
             <Icon name="close" size={20} color={colors.muted} />
           </PressableTarget>
         </View>
-        <AppText size={12} color={colors.muted} style={styles.explanation}>
-          {explanation}
-        </AppText>
-        <View accessibilityRole="radiogroup" accessibilityLabel={title}>
+        {explanation ? (
+          <AppText size={12} color={colors.muted} style={styles.explanation}>
+            {explanation}
+          </AppText>
+        ) : null}
+        <ScrollView
+          style={{ maxHeight: height * 0.55 }}
+          accessibilityRole="radiogroup"
+          accessibilityLabel={title}
+        >
           {options.map(option => {
             const checked = option.value === draft;
             return (
@@ -95,7 +110,9 @@ function Sheet<T extends string>({
                 key={option.value}
                 accessible
                 accessibilityRole="radio"
-                accessibilityLabel={`${option.title}، ${option.line}`}
+                accessibilityLabel={
+                  option.line ? `${option.title}، ${option.line}` : option.title
+                }
                 accessibilityState={{ checked }}
                 onPress={() => setDraft(option.value)}
                 style={[styles.option, { borderBottomColor: colors.tint }]}>
@@ -112,14 +129,16 @@ function Sheet<T extends string>({
                   <AppText size={15} weight={600}>
                     {option.title}
                   </AppText>
-                  <AppText size={12} color={colors.muted}>
-                    {option.line}
-                  </AppText>
+                  {option.line ? (
+                    <AppText size={12} color={colors.muted}>
+                      {option.line}
+                    </AppText>
+                  ) : null}
                 </View>
               </Pressable>
             );
           })}
-        </View>
+        </ScrollView>
         {renderPreview ? renderPreview(draft) : null}
         <View style={styles.done}>
           <PrimaryButton label="تم" onPress={() => onDone(draft)} />
