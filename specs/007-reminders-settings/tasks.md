@@ -38,8 +38,8 @@ policy is already updated (17 Dec 2026).
 
 **Goal**: reminders come and open the right place. **Independent test**: quickstart 2–7, 11–12, 14.
 
-- [ ] T012 [US2] `src/adhkar/AdhkarScreen.tsx` (spec FR-008): with `route.params.focus` on «عامة», scroll to that card (`scrollToIndex` with the fallback used in `HisnChapterScreen`), highlight it 1.5 s with `DhikrCard`'s `highlighted`, then clear the param; `tests/components/adhkarFocus.test.tsx` (focus on a far card, unknown id ignored, counting works after)
-- [ ] T013 [US1] `tests/components/reminderOpen.test.tsx` (spec FR-008, SC-004): an open request `adhkar:morning` / `adhkar:evening` from a cold start and while running lands on that tab whatever the hour; `adhkar:general:<id>` lands on «عامة» at the dhikr (SC-004 path)
+- [X] T012 [US2] `src/adhkar/AdhkarScreen.tsx` (spec FR-008): with `route.params.focus` on «عامة», scroll to that card (`scrollToIndex` with the fallback used in `HisnChapterScreen`), highlight it 1.5 s with `DhikrCard`'s `highlighted`, then clear the param; `tests/components/adhkarFocus.test.tsx` (focus on a far card, unknown id ignored, counting works after)
+- [X] T013 [US1] `tests/components/reminderOpen.test.tsx` (spec FR-008, SC-004): an open request `adhkar:morning` / `adhkar:evening` from a cold start and while running lands on that tab whatever the hour; `adhkar:general:<id>` lands on «عامة» at the dhikr (SC-004 path)
 
 ## Phase 4: User Story 3 - Adhkar settings (S16) and the bell (P1)
 

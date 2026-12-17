@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   FlatList,
   type ListRenderItem,
@@ -18,6 +24,7 @@ import { AzkarDone } from './AzkarDone';
 import { copyDhikr } from './copy';
 import { LIST_KEYS, sequence, TOTAL_CHAPTERS, type ListKey } from './data';
 import { DhikrCard, ON_INK } from './DhikrCard';
+import { HIGHLIGHT_MS } from './HisnChapterScreen';
 import { longHaptic, tapHaptic } from './haptics';
 import { LIST_LABELS, listItems, progress, type ListItem } from './lists';
 import {
@@ -36,13 +43,15 @@ type Props = NativeStackScreenProps<AdhkarStackParamList, 'Adhkar'> & {
 
 /**
  * S09 / S38 / S25 (FR-004–FR-011): the five tabs, the progress line, the cards, and «تقبّل الله»
- * when the morning or evening adhkar are all done. No bell (feature 7).
+ * when the morning or evening adhkar are all done. Feature 7: `focus` (from a short reminder) scrolls
+ * «عامة» to that dhikr and highlights it (FR-008).
  */
 export function AdhkarScreen({ navigation, route, onOpenSettings }: Props) {
   const { colors } = useTheme();
   const period = usePeriod();
   const record = useAdhkar();
   const paramTab = route.params?.tab;
+  const focus = route.params?.focus;
   const [tab, setTab] = useState<ListKey>(() => paramTab ?? period.defaultTab);
   useEffect(() => {
     if (paramTab) setTab(paramTab);
@@ -52,6 +61,29 @@ export function AdhkarScreen({ navigation, route, onOpenSettings }: Props) {
     () => listItems(tab, record, period),
     [tab, record, period],
   );
+  const list = useRef<FlatList<ListItem>>(null);
+  const [highlight, setHighlight] = useState<number | undefined>(undefined);
+  useEffect(() => {
+    if (focus === undefined || tab !== 'general') return;
+    // Taken once: a later visit to the tab must not jump again.
+    navigation.setParams({ focus: undefined });
+    const index = items.findIndex(item => item.itemKey === focus);
+    if (index < 0) return;
+    setHighlight(focus);
+    if (index > 0) {
+      // Let the list lay out first; a failed jump is retried by onScrollToIndexFailed.
+      setTimeout(
+        () => list.current?.scrollToIndex({ index, animated: true }),
+        0,
+      );
+    }
+  }, [focus, items, navigation, tab]);
+  useEffect(() => {
+    if (highlight === undefined) return;
+    const timer = setTimeout(() => setHighlight(undefined), HIGHLIGHT_MS);
+    return () => clearTimeout(timer);
+  }, [highlight]);
+
   const { done, total } = progress(items);
   const allDone = total > 0 && done === total;
 
@@ -78,6 +110,7 @@ export function AdhkarScreen({ navigation, route, onOpenSettings }: Props) {
           count={item.count}
           done={item.done}
           inactiveLabel={item.inactiveLabel}
+          highlighted={tab === 'general' && highlight === item.itemKey}
           sequence={
             place
               ? {
@@ -104,7 +137,7 @@ export function AdhkarScreen({ navigation, route, onOpenSettings }: Props) {
         />
       );
     },
-    [navigation, record, tab],
+    [highlight, navigation, record, tab],
   );
 
   const header = (
@@ -250,15 +283,31 @@ export function AdhkarScreen({ navigation, route, onOpenSettings }: Props) {
         اضغط على الذكر عشان تعدّ
       </AppText>
       <FlatList
+        ref={list}
         key={tab}
         testID="adhkar-list"
         data={items}
+        extraData={highlight}
         keyExtractor={item => String(item.itemKey)}
         renderItem={renderItem}
         contentContainerStyle={styles.list}
         style={styles.flex}
         initialNumToRender={8}
         windowSize={7}
+        onScrollToIndexFailed={info => {
+          list.current?.scrollToOffset({
+            offset: info.averageItemLength * info.index,
+            animated: false,
+          });
+          setTimeout(
+            () =>
+              list.current?.scrollToIndex({
+                index: info.index,
+                animated: true,
+              }),
+            100,
+          );
+        }}
       />
     </View>
   );
