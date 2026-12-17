@@ -33,5 +33,5 @@
 
 - File names (`azkar_notifications.json`, `docs/privacy-policy.md`, `licenses/`) are named as the
   project's content sources, not as implementation.
-- Wording for the owner: the S16 footer (FR-012), the «أنواع الأذكار» line (FR-014), the no-email
-  message (edge cases) and the privacy-policy sentence (FR-025).
+- The owner approved the wording of the S16 footer (FR-012), the «أنواع الأذكار» line (FR-014), the
+  no-email message (edge cases) and the privacy-policy sentence (FR-025).

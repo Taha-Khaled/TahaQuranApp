@@ -38,10 +38,15 @@ any other bundled source). Out of scope: anything from Release 2 or 3."
   «عامة» on that dhikr; tapping a morning or evening reminder opens its tab. «بلّغ عن خطأ» opens a
   prepared email to taha.app.support@gmail.com. «الصلاة على النبي ﷺ» is off by default.
 
-**Differs from `docs/spec.md`.** «وضع لا تزعجني» there says every adhkar notification inside the
-period is dropped, «حتى أذكار الصباح لو الفجر قبل نهايتها», and the S16 footer says the same. Q4
-replaces that: the quiet hours silence only the short reminders. `docs/spec.md` and the claude.ai
-doc need the same change; the S16 footer gets the new line in FR-012.
+**Synced (owner, 2026-12-17).** The claude.ai spec doc and `docs/spec.md` («وضع لا تزعجني») now say
+the quiet hours silence only the short reminders; the morning and evening reminders always come and
+the adhan is unaffected. The S16 board still shows the old footer («… حتى أذكار الصباح …»); the app
+uses the line in FR-012 instead. The privacy policy (doc and `docs/privacy-policy.md`, dated 17 Dec
+2026) has the «بلّغ عن خطأ» sentence. The 10 additions listed after the spec were approved: S16
+footer (FR-012), faded S16 when off and the «أنواع الأذكار» line (FR-014), the notifications-off
+banner on S16 and the no-email message (edge cases), same-minute rule (edge cases), library licenses
+(FR-023), the policy sentence (FR-025), «كل ساعتين» on even hours (FR-003), the email subject
+(FR-024).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -250,7 +255,7 @@ phone model.
   «٣ مرات في اليوم», «أوقات معينة»; «أنواع الأذكار» four switches; «أذكار الصباح والمساء» two rows
   with their value; «لا تزعجني» with its switch «مفيش إشعارات أذكار بالليل», «من» and «لحد». The
   footer line becomes «الأذان وأذكار الصباح والمساء مش بيتأثروا بوضع لا تزعجني. اللي بيقف هو
-  التذكير بالأذكار طول اليوم بس.» (owner to confirm the wording).
+  التذكير بالأذكار طول اليوم بس.».
 - **FR-013**: The choices of FR-001, FR-003 and FR-004 MUST be lists that slide up from the bottom
   with a circle on the current choice (the app's list sheet). «أوقات معينة» allows up to 5 checked
   hours and at least 1. «من» and «لحد» list the 24 whole hours, written «١١:٠٠ م», «٦:٠٠ ص».
@@ -298,8 +303,8 @@ phone model.
   cases.
 - **FR-025**: The privacy policy MUST stay true: no new data leaves the phone (reminders and their
   settings are on the phone; the policy already covers «تذكير الأذكار»). The report email is sent by
-  the user from their own email app; the policy gets one sentence saying the message carries the
-  app version and phone model and the reply goes to the sender's address (wording for the owner).
+  the user from their own email app; the policy says the ready email carries the app version and
+  the phone model, is sent only by the user, and the address is used only to reply.
 
 **General**
 
