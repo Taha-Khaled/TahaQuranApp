@@ -29,7 +29,8 @@ Type keys map the `type` of `azkar_notifications.json`: «أذكار عامة» 
 | `body` | «٢٣ ذكر», «٢١ ذكر», or «حصن المسلم · N» (N = `hisn_number`, Arabic-Indic) |
 | `open` | `'adhkar:morning' \| 'adhkar:evening' \| 'adhkar:general:<id>'` |
 | `reminderId` | 1–31 for a short reminder, absent otherwise |
-| `prayer`, `sound`, `voice`, `gradual`, `respectSilent` | `'fajr'`/`'asr'` for morning/evening, `'none'` otherwise; `'tone'`; unused by the adhkar fire path |
+| `prayer` | optional: absent on every adhkar entry (`PlanEntry.prayer` becomes optional in TS; Kotlin reads it with a default) |
+| `sound`, `voice`, `gradual`, `respectSilent` | `'tone'`, `'adhan1'`, `false`, `true`; unused by the adhkar fire path |
 
 The adhan's entries and their order are unchanged; adhkar entries follow them in the list.
 
