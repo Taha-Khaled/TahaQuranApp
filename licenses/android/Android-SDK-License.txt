@@ -1,0 +1,2 @@
+Google Play services libraries (com.google.android.gms) are provided by Google under the Android
+Software Development Kit License Agreement: https://developer.android.com/studio/terms

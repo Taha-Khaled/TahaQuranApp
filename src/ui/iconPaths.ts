@@ -149,6 +149,15 @@ export const iconPaths = {
     },
   ],
   moon: [{ type: 'path', d: 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z' }],
+  /** S11 «عن التطبيق والمصادر» (feature 7, tokens.json `star`). */
+  star: [
+    {
+      type: 'path',
+      d: 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z',
+    },
+  ],
+  /** S36 «المصادر» while open. */
+  chevronUp: [{ type: 'path', d: 'M6 15l6-6 6 6' }],
 } satisfies Record<string, IconElement[]>;
 
 export type IconName = keyof typeof iconPaths;
