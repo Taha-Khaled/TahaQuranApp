@@ -7,6 +7,11 @@ import {
   type MethodId,
 } from '../prayer/methods';
 import { PRAYER_KEYS, type PrayerKey } from '../prayer/times';
+import {
+  DEFAULT_ADHKAR_REMINDERS,
+  parseAdhkarReminders,
+  type AdhkarReminders,
+} from '../reminders/settings';
 import type { Appearance } from '../theme/resolveScheme';
 
 export type { Appearance };
@@ -27,6 +32,8 @@ export type AppSettings = {
   adhanGradual: boolean;
   adhanRespectSilent: boolean;
   preAdhan: PreAdhan;
+  /** Feature 7 (specs/007-reminders-settings/data-model.md «AdhkarReminders»). */
+  adhkarReminders: AdhkarReminders;
 };
 
 export type AdhanBell = 'sound' | 'silent';
@@ -65,6 +72,7 @@ export const DEFAULT_SETTINGS: AppSettings = Object.freeze({
   adhanGradual: true,
   adhanRespectSilent: true,
   preAdhan: Object.freeze({ mode: 'all', minutes: 10 }),
+  adhkarReminders: DEFAULT_ADHKAR_REMINDERS,
 });
 
 const APPEARANCES: readonly Appearance[] = ['auto', 'light', 'dark'];
@@ -135,22 +143,30 @@ function parsePreAdhan(value: unknown): PreAdhan {
   return fallback;
 }
 
+/** Defaults with their own (unfrozen) reminder settings, so updates never touch the frozen default. */
+function withFreshReminders(): AppSettings {
+  return {
+    ...DEFAULT_SETTINGS,
+    adhkarReminders: parseAdhkarReminders(undefined),
+  };
+}
+
 /**
  * Reads the stored settings. Never throws: unreadable input gives all defaults, and each known
  * field is checked on its own (an invalid field gets its default). Unknown fields are dropped.
  */
 export function parseSettings(raw: string | undefined): AppSettings {
   if (raw === undefined) {
-    return { ...DEFAULT_SETTINGS };
+    return withFreshReminders();
   }
   let data: unknown;
   try {
     data = JSON.parse(raw);
   } catch {
-    return { ...DEFAULT_SETTINGS };
+    return withFreshReminders();
   }
   if (typeof data !== 'object' || data === null || Array.isArray(data)) {
-    return { ...DEFAULT_SETTINGS };
+    return withFreshReminders();
   }
   const obj = data as Record<string, unknown>;
   return {
@@ -177,5 +193,6 @@ export function parseSettings(raw: string | undefined): AppSettings {
         ? obj.adhanRespectSilent
         : DEFAULT_SETTINGS.adhanRespectSilent,
     preAdhan: parsePreAdhan(obj.preAdhan),
+    adhkarReminders: parseAdhkarReminders(obj.adhkarReminders),
   };
 }

@@ -37,7 +37,13 @@ type AppFile = {
     afterPrayer: number[];
     sleep: number[];
   };
-  general: { id: number; text: string; hisnNumber: number; count: number }[];
+  general: {
+    id: number;
+    text: string;
+    hisnNumber: number;
+    count: number;
+    type: string;
+  }[];
   prayerOnly: Record<string, { prayers: string[]; label: string }>;
   sebha: {
     free: Phrase[];
@@ -50,7 +56,7 @@ const source = readJson('data/hisn_almuslim.json') as {
   adhkar: SourceDhikr[];
 };
 const reminders = readJson('data/azkar_notifications.json') as {
-  items: { id: number; text: string; hisn_number: number }[];
+  items: { id: number; text: string; hisn_number: number; type: string }[];
 };
 const app = readJson('src/adhkar/data/adhkar.json') as AppFile;
 const range = (a: number, b: number) =>
@@ -136,6 +142,16 @@ describe('adhkar.json against its sources', () => {
       expect(g.text).toBe(r.text);
       expect(g.hisnNumber).toBe(r.hisn_number);
       expect(g.count).toBe(source.adhkar[r.hisn_number - 1]!.count);
+      expect(g.type).toBe(
+        (
+          {
+            عامة: 'general',
+            'تسبيح وتحميد': 'tasbih',
+            استغفار: 'istighfar',
+            'الصلاة على النبي': 'salawat',
+          } as Record<string, string>
+        )[r.type],
+      );
     });
     expect(app.general[0]!.count).toBe(100); // 91 «سُبْحَانَ اللَّهِ وَبِحَمْدِهِ»
   });

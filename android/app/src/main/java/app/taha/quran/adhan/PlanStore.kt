@@ -8,6 +8,7 @@ import org.json.JSONObject
 data class PlanEntry(
   val id: String,
   val kind: String,
+  /** Empty on adhkar entries (feature 7). */
   val prayer: String,
   val at: Long,
   val sound: String,
@@ -18,17 +19,24 @@ data class PlanEntry(
   val body: String,
   /** The adhan screen's fields as JSON, passed to JS untouched (adhan only). */
   val screen: JSONObject?,
+  /** Adhkar entries: the screen a tap opens (contracts/navigation.md of feature 7). */
+  val open: String?,
+  /** Short adhkar reminders: 1–31. */
+  val reminderId: Int?,
   val json: JSONObject,
 ) {
   val isAdhan: Boolean
     get() = kind == "adhan"
+
+  val isAdhkar: Boolean
+    get() = kind == "adhkar"
 
   companion object {
     fun from(json: JSONObject) =
       PlanEntry(
         id = json.getString("id"),
         kind = json.getString("kind"),
-        prayer = json.getString("prayer"),
+        prayer = json.optString("prayer", ""),
         at = json.getLong("at"),
         sound = json.optString("sound", "adhan"),
         voice = json.optString("voice", "adhan1"),
@@ -37,6 +45,8 @@ data class PlanEntry(
         title = json.optString("title"),
         body = json.optString("body"),
         screen = json.optJSONObject("screen"),
+        open = if (json.has("open")) json.optString("open") else null,
+        reminderId = if (json.has("reminderId")) json.optInt("reminderId") else null,
         json = json,
       )
 

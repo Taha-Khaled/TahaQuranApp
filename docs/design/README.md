@@ -22,7 +22,7 @@ Screenshots of the approved designs. Each light screen has a dark twin in `scree
 | light | S15AdhanFajr.png | أذان الفجر (نفس الشكل في الوضعين) |
 | light | S15AdhanIsha.png | أذان العشاء (نفس الشكل في الوضعين) |
 | light | S15AdhanMaghrib.png | أذان المغرب (نفس الشكل في الوضعين) |
-| light | S16AzkarSettings.png | إعدادات الأذكار |
+| light | S16AzkarSettings.png | إعدادات الأذكار (السطر اللي تحت «لا تزعجني» قديم: التطبيق بيستخدم سطر FR-012 في `specs/007-reminders-settings/spec.md`) |
 | light | S17CityPicker.png | اختيار المدينة |
 | light | S18ReciterPicker.png | اختيار الشيخ |
 | light | S19Favorites.png | المفضلة |

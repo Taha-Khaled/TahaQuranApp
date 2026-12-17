@@ -19,6 +19,8 @@ export type GeneralItem = {
   text: string;
   hisnNumber: number;
   count: number;
+  /** Feature 7: the reminder type (S16 switches). */
+  type: 'general' | 'tasbih' | 'istighfar' | 'salawat';
 };
 export type SebhaPhrase = { text: string; from: number };
 export type SequenceStep = { text: string; target: number };

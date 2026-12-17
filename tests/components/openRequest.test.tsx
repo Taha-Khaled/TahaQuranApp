@@ -49,6 +49,40 @@ describe('opening «المواقيت» from a notification (US5)', () => {
     stop();
   });
 
+  it('opens «الصباح» and «المساء» from their reminders (feature 7)', () => {
+    const navigation = fakeNavigation();
+    openTarget(navigation, 'adhkar:morning');
+    expect(navigation.navigate).toHaveBeenLastCalledWith('Tabs', {
+      screen: 'Adhkar',
+      params: { screen: 'Adhkar', params: { tab: 'morning' } },
+    });
+    openTarget(navigation, 'adhkar:evening');
+    expect(navigation.navigate).toHaveBeenLastCalledWith('Tabs', {
+      screen: 'Adhkar',
+      params: { screen: 'Adhkar', params: { tab: 'evening' } },
+    });
+  });
+
+  it('opens «عامة» at the dhikr of a short reminder (feature 7)', () => {
+    const navigation = fakeNavigation();
+    const stop = listenToOpenRequests(navigation);
+    mockAdhan.__emit('onOpenRequest', { target: 'adhkar:general:12' });
+    expect(navigation.navigate).toHaveBeenCalledWith('Tabs', {
+      screen: 'Adhkar',
+      params: { screen: 'Adhkar', params: { tab: 'general', focus: 12 } },
+    });
+    stop();
+  });
+
+  it.each(['adhkar:general:99', 'adhkar:general:x', 'adhkar:night', 'other'])(
+    'ignores an unknown target %s',
+    target => {
+      const navigation = fakeNavigation();
+      openTarget(navigation, target);
+      expect(navigation.navigate).not.toHaveBeenCalled();
+    },
+  );
+
   it('is ignored during first run', () => {
     jest.spyOn(store, 'getSavedLocation').mockReturnValue(null);
     const navigation = fakeNavigation();

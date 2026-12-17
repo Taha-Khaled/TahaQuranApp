@@ -183,6 +183,7 @@ jest.mock('./src/adhan/NativeTahaAdhan', () => {
       muteAdhan: jest.fn(),
       onAdhanEnded: mockEmitter('onAdhanEnded'),
       takeOpenRequest: jest.fn().mockReturnValue(null),
+      getLastAdhkarShown: jest.fn().mockReturnValue(0),
       onOpenRequest: mockEmitter('onOpenRequest'),
       __emit: (name: MockAdhanEvent, mockEvent: Record<string, string>) => {
         mockListeners[name].forEach(mockListener => mockListener(mockEvent));

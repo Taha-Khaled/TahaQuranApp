@@ -43,8 +43,13 @@ export interface Spec extends TurboModule {
   muteAdhan(): void;
   readonly onAdhanEnded: CodegenTypes.EventEmitter<{ id: string }>;
 
-  /** 'prayer' when the app was opened from a notification that should land there; clears it. */
+  /**
+   * 'prayer', 'adhkar:morning', 'adhkar:evening' or 'adhkar:general:<id>' when the app was opened
+   * from a notification that should land there; clears it.
+   */
   takeOpenRequest(): string | null;
+  /** Feature 7: id (1–31) of the last short adhkar reminder shown; 0 when none. */
+  getLastAdhkarShown(): number;
   readonly onOpenRequest: CodegenTypes.EventEmitter<{ target: string }>;
 }
 

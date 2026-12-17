@@ -22,6 +22,11 @@ object AdhanFire {
   }
 
   fun fire(context: Context, entry: PlanEntry, now: Long = System.currentTimeMillis()) {
+    if (entry.isAdhkar) {
+      // Feature 7: its own path; never the adhan's decision or service.
+      AdhkarReminders.fire(context, entry, now)
+      return
+    }
     if (!entry.isAdhan) {
       // Reminder (FR-023, FR-024a): a normal notification, unless very late.
       if (now - entry.at <= LATE_LIMIT_MS) AdhanNotifications.showSimple(context, entry)

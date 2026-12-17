@@ -12,6 +12,8 @@ const Stack = createNativeStackNavigator<AdhkarStackParamList>();
 type Props = {
   /** Opens the root `Settings` screen (the S09 gear). */
   onOpenSettings: () => void;
+  /** Opens the root `AdhkarSettings` screen (the S09/S38 bell, feature 7). */
+  onOpenAdhkarSettings: () => void;
   /** Goes to the Home tab (back from a sebha opened from Home). */
   onBackToHome: () => void;
 };
@@ -20,7 +22,11 @@ type Props = {
  * The «الأذكار» tab (specs/006-adhkar/contracts/navigation.md): a stack inside the tab, so the tab
  * bar stays visible on every adhkar screen (research R8).
  */
-export function AdhkarStack({ onOpenSettings, onBackToHome }: Props) {
+export function AdhkarStack({
+  onOpenSettings,
+  onOpenAdhkarSettings,
+  onBackToHome,
+}: Props) {
   const { colors } = useTheme();
   return (
     <Stack.Navigator
@@ -31,7 +37,13 @@ export function AdhkarStack({ onOpenSettings, onBackToHome }: Props) {
       }}
     >
       <Stack.Screen name="Adhkar">
-        {props => <AdhkarScreen {...props} onOpenSettings={onOpenSettings} />}
+        {props => (
+          <AdhkarScreen
+            {...props}
+            onOpenSettings={onOpenSettings}
+            onOpenAdhkarSettings={onOpenAdhkarSettings}
+          />
+        )}
       </Stack.Screen>
       <Stack.Screen name="Sebha">
         {props => <SebhaScreen {...props} onBackToHome={onBackToHome} />}

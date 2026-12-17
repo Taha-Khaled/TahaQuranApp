@@ -150,13 +150,28 @@ check(
 );
 check('النوم ١٣ ذكر (باب ٢٨)', lists.sleep.length === 13);
 
+// Feature 7: the reminder type of each item, for the S16 type switches (specs/007 data-model.md).
+const TYPE_KEYS = {
+  عامة: 'general',
+  'تسبيح وتحميد': 'tasbih',
+  استغفار: 'istighfar',
+  'الصلاة على النبي': 'salawat',
+};
 const general = reminders.items.map(item => ({
   id: item.id,
   text: item.text,
   hisnNumber: item.hisn_number,
   count: dhikr(item.hisn_number) ? dhikr(item.hisn_number).count : 0,
+  type: TYPE_KEYS[item.type] || '',
 }));
 check('عامة ٣١ ذكر', general.length === 31);
+check(
+  'كل ذكر في عامة نوعه من الأنواع الأربعة (١٣ / ٨ / ٧ / ٣)',
+  general.every(g => g.type) &&
+    ['general', 'tasbih', 'istighfar', 'salawat']
+      .map(t => general.filter(g => g.type === t).length)
+      .join() === '13,8,7,3',
+);
 check(
   'كل ذكر في عامة رقمه موجود في حصن المسلم',
   general.every(g => g.count >= 1),

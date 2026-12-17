@@ -62,7 +62,11 @@ export async function tearDown() {
 
 export async function renderAdhkar(
   initial?: { name: keyof AdhkarStackParamList; params?: object },
-  handlers: { onOpenSettings?: () => void; onBackToHome?: () => void } = {},
+  handlers: {
+    onOpenSettings?: () => void;
+    onOpenAdhkarSettings?: () => void;
+    onBackToHome?: () => void;
+  } = {},
 ) {
   await render(
     <SafeAreaProvider initialMetrics={METRICS}>
@@ -77,6 +81,7 @@ export async function renderAdhkar(
         >
           <AdhkarStack
             onOpenSettings={handlers.onOpenSettings ?? jest.fn()}
+            onOpenAdhkarSettings={handlers.onOpenAdhkarSettings ?? jest.fn()}
             onBackToHome={handlers.onBackToHome ?? jest.fn()}
           />
         </NavigationContainer>

@@ -38,8 +38,10 @@ export type AdhanScreenData = {
 
 export type PlanEntry = {
   id: string;
-  kind: 'adhan' | 'reminder';
-  prayer: PrayerKey;
+  /** Feature 7 adds `'adhkar'` (specs/007-reminders-settings/data-model.md). */
+  kind: 'adhan' | 'reminder' | 'adhkar';
+  /** Absent on adhkar entries. */
+  prayer?: PrayerKey;
   /** Epoch ms. */
   at: number;
   sound: 'adhan' | 'tone' | 'silent';
@@ -49,6 +51,10 @@ export type PlanEntry = {
   title: string;
   body: string;
   screen?: AdhanScreenData;
+  /** Adhkar entries: where a tap opens the app (contracts/navigation.md). */
+  open?: string;
+  /** Short adhkar reminders: the reminder id 1–31. */
+  reminderId?: number;
 };
 
 export const PLAN_DAYS = 7;

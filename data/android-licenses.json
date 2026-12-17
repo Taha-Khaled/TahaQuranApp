@@ -1,0 +1,239 @@
+{
+  "note": "Android libraries in the release APK (./gradlew :app:dependencies --configuration releaseRuntimeClasspath, 2026-12-17), grouped by license. Hand-written; re-check before each release (specs/007-reminders-settings/research.md R9).",
+  "texts": {
+    "Apache-2.0": "licenses/android/Apache-2.0.txt",
+    "Android-SDK-License": "licenses/android/Android-SDK-License.txt",
+    "MIT-Meta": "licenses/android/MIT-Meta.txt",
+    "BSD-3-Clause-MMKV": "licenses/android/BSD-3-Clause-MMKV.txt",
+    "BSD-Bolts": "licenses/android/BSD-Bolts.txt"
+  },
+  "groups": [
+    {
+      "name": "AndroidX and Material Components",
+      "license": "Apache-2.0",
+      "libraries": [
+        "androidx.activity:activity",
+        "androidx.activity:activity-ktx",
+        "androidx.annotation:annotation",
+        "androidx.annotation:annotation-experimental",
+        "androidx.annotation:annotation-jvm",
+        "androidx.appcompat:appcompat",
+        "androidx.appcompat:appcompat-resources",
+        "androidx.arch.core:core-common",
+        "androidx.arch.core:core-runtime",
+        "androidx.autofill:autofill",
+        "androidx.cardview:cardview",
+        "androidx.collection:collection",
+        "androidx.collection:collection-jvm",
+        "androidx.collection:collection-ktx",
+        "androidx.concurrent:concurrent-futures",
+        "androidx.concurrent:concurrent-futures-ktx",
+        "androidx.constraintlayout:constraintlayout",
+        "androidx.constraintlayout:constraintlayout-core",
+        "androidx.coordinatorlayout:coordinatorlayout",
+        "androidx.core:core",
+        "androidx.core:core-ktx",
+        "androidx.core:core-viewtree",
+        "androidx.cursoradapter:cursoradapter",
+        "androidx.customview:customview",
+        "androidx.customview:customview-poolingcontainer",
+        "androidx.datastore:datastore",
+        "androidx.datastore:datastore-android",
+        "androidx.datastore:datastore-core",
+        "androidx.datastore:datastore-core-android",
+        "androidx.datastore:datastore-core-okio",
+        "androidx.datastore:datastore-core-okio-jvm",
+        "androidx.datastore:datastore-preferences",
+        "androidx.datastore:datastore-preferences-android",
+        "androidx.datastore:datastore-preferences-core",
+        "androidx.datastore:datastore-preferences-core-android",
+        "androidx.datastore:datastore-preferences-external-protobuf",
+        "androidx.datastore:datastore-preferences-proto",
+        "androidx.drawerlayout:drawerlayout",
+        "androidx.dynamicanimation:dynamicanimation",
+        "androidx.emoji2:emoji2",
+        "androidx.emoji2:emoji2-views-helper",
+        "androidx.fragment:fragment",
+        "androidx.fragment:fragment-ktx",
+        "androidx.graphics:graphics-shapes",
+        "androidx.graphics:graphics-shapes-android",
+        "androidx.interpolator:interpolator",
+        "androidx.lifecycle:lifecycle-common",
+        "androidx.lifecycle:lifecycle-livedata",
+        "androidx.lifecycle:lifecycle-livedata-core",
+        "androidx.lifecycle:lifecycle-livedata-core-ktx",
+        "androidx.lifecycle:lifecycle-process",
+        "androidx.lifecycle:lifecycle-runtime",
+        "androidx.lifecycle:lifecycle-runtime-ktx",
+        "androidx.lifecycle:lifecycle-service",
+        "androidx.lifecycle:lifecycle-viewmodel",
+        "androidx.lifecycle:lifecycle-viewmodel-ktx",
+        "androidx.lifecycle:lifecycle-viewmodel-savedstate",
+        "androidx.loader:loader",
+        "androidx.profileinstaller:profileinstaller",
+        "androidx.recyclerview:recyclerview",
+        "androidx.resourceinspection:resourceinspection-annotation",
+        "androidx.room:room-common",
+        "androidx.room:room-ktx",
+        "androidx.room:room-runtime",
+        "androidx.savedstate:savedstate",
+        "androidx.savedstate:savedstate-ktx",
+        "androidx.sqlite:sqlite",
+        "androidx.sqlite:sqlite-framework",
+        "androidx.startup:startup-runtime",
+        "androidx.swiperefreshlayout:swiperefreshlayout",
+        "androidx.tracing:tracing",
+        "androidx.tracing:tracing-ktx",
+        "androidx.transition:transition",
+        "androidx.transition:transition-ktx",
+        "androidx.vectordrawable:vectordrawable",
+        "androidx.vectordrawable:vectordrawable-animated",
+        "androidx.versionedparcelable:versionedparcelable",
+        "androidx.viewpager2:viewpager2",
+        "androidx.viewpager:viewpager",
+        "androidx.window:window",
+        "androidx.window:window-core",
+        "androidx.window:window-core-android",
+        "androidx.work:work-runtime",
+        "androidx.work:work-runtime-ktx",
+        "com.google.android.material:material"
+      ]
+    },
+    {
+      "name": "Kotlin",
+      "license": "Apache-2.0",
+      "libraries": [
+        "org.jetbrains.kotlin:kotlin-android-extensions-runtime",
+        "org.jetbrains.kotlin:kotlin-annotations-jvm",
+        "org.jetbrains.kotlin:kotlin-bom",
+        "org.jetbrains.kotlin:kotlin-parcelize-runtime",
+        "org.jetbrains.kotlin:kotlin-stdlib",
+        "org.jetbrains.kotlin:kotlin-stdlib-common",
+        "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+        "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-android",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-bom",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-play-services",
+        "org.jetbrains.kotlinx:kotlinx-serialization-bom",
+        "org.jetbrains.kotlinx:kotlinx-serialization-core",
+        "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm",
+        "org.jetbrains.kotlinx:kotlinx-serialization-json",
+        "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm",
+        "org.jetbrains:annotations"
+      ]
+    },
+    {
+      "name": "Firebase",
+      "license": "Apache-2.0",
+      "libraries": [
+        "com.google.android.datatransport:transport-api",
+        "com.google.android.datatransport:transport-backend-cct",
+        "com.google.android.datatransport:transport-runtime",
+        "com.google.firebase:firebase-annotations",
+        "com.google.firebase:firebase-bom",
+        "com.google.firebase:firebase-common",
+        "com.google.firebase:firebase-components",
+        "com.google.firebase:firebase-config-interop",
+        "com.google.firebase:firebase-crashlytics",
+        "com.google.firebase:firebase-crashlytics-ndk",
+        "com.google.firebase:firebase-datatransport",
+        "com.google.firebase:firebase-encoders",
+        "com.google.firebase:firebase-encoders-json",
+        "com.google.firebase:firebase-encoders-proto",
+        "com.google.firebase:firebase-installations",
+        "com.google.firebase:firebase-installations-interop",
+        "com.google.firebase:firebase-measurement-connector",
+        "com.google.firebase:firebase-sessions"
+      ]
+    },
+    {
+      "name": "Google Play services",
+      "license": "Android-SDK-License",
+      "libraries": [
+        "com.google.android.gms:play-services-auth",
+        "com.google.android.gms:play-services-auth-api-phone",
+        "com.google.android.gms:play-services-auth-base",
+        "com.google.android.gms:play-services-base",
+        "com.google.android.gms:play-services-basement",
+        "com.google.android.gms:play-services-fido",
+        "com.google.android.gms:play-services-tasks"
+      ]
+    },
+    {
+      "name": "OkHttp and Okio",
+      "license": "Apache-2.0",
+      "libraries": [
+        "com.squareup.okhttp3:okhttp",
+        "com.squareup.okhttp3:okhttp-urlconnection",
+        "com.squareup.okio:okio",
+        "com.squareup.okio:okio-jvm"
+      ]
+    },
+    {
+      "name": "Guava and Java annotations",
+      "license": "Apache-2.0",
+      "libraries": [
+        "com.google.code.findbugs:jsr305",
+        "com.google.errorprone:error_prone_annotations",
+        "com.google.guava:listenablefuture",
+        "javax.inject:javax.inject",
+        "org.jspecify:jspecify"
+      ]
+    },
+    {
+      "name": "Facebook SoLoader and fbjni",
+      "license": "Apache-2.0",
+      "libraries": [
+        "com.facebook.fbjni:fbjni",
+        "com.facebook.soloader:annotation",
+        "com.facebook.soloader:nativeloader",
+        "com.facebook.soloader:soloader"
+      ]
+    },
+    {
+      "name": "React Native, Hermes, Yoga, Fresco and Infer annotations",
+      "license": "MIT-Meta",
+      "libraries": [
+        "com.facebook.fresco:drawee",
+        "com.facebook.fresco:fbcore",
+        "com.facebook.fresco:fresco",
+        "com.facebook.fresco:imagepipeline",
+        "com.facebook.fresco:imagepipeline-base",
+        "com.facebook.fresco:imagepipeline-native",
+        "com.facebook.fresco:imagepipeline-okhttp3",
+        "com.facebook.fresco:memory-type-ashmem",
+        "com.facebook.fresco:memory-type-java",
+        "com.facebook.fresco:memory-type-native",
+        "com.facebook.fresco:middleware",
+        "com.facebook.fresco:nativeimagefilters",
+        "com.facebook.fresco:nativeimagetranscoder",
+        "com.facebook.fresco:soloader",
+        "com.facebook.fresco:ui-common",
+        "com.facebook.fresco:ui-core",
+        "com.facebook.fresco:urimod",
+        "com.facebook.fresco:vito-source",
+        "com.facebook.hermes:hermes-android",
+        "com.facebook.infer.annotation:infer-annotation",
+        "com.facebook.react:react-android",
+        "com.facebook.yoga:proguard-annotations"
+      ]
+    },
+    {
+      "name": "MMKV",
+      "license": "BSD-3-Clause-MMKV",
+      "libraries": [
+        "io.github.zhongwuzw:annotation",
+        "io.github.zhongwuzw:mmkv"
+      ]
+    },
+    {
+      "name": "Bolts",
+      "license": "BSD-Bolts",
+      "libraries": [
+        "com.parse.bolts:bolts-tasks"
+      ]
+    }
+  ]
+}

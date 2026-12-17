@@ -30,12 +30,16 @@ object OpenRequests {
   }
 
   fun prayerIntent(context: Context, requestCode: Int): PendingIntent =
+    intentFor(context, PRAYER, requestCode)
+
+  /** Opens the app with this target (`prayer`, `adhkar:morning`, `adhkar:general:<id>`…). */
+  fun intentFor(context: Context, target: String, requestCode: Int): PendingIntent =
     PendingIntent.getActivity(
       context,
       requestCode,
       Intent(context, MainActivity::class.java)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-        .putExtra(EXTRA_OPEN, PRAYER),
+        .putExtra(EXTRA_OPEN, target),
       PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 }

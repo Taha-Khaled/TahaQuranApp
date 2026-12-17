@@ -177,10 +177,12 @@ describe('Adhkar tab: morning and evening (S09, S25)', () => {
     expect(card(76).getByText('٠ / ٣')).toBeOnTheScreen();
   });
 
-  it('no bell, no adhkar settings and no «مشاركة» (FR-025)', async () => {
+  it('no «مشاركة» (FR-025); the bell (feature 7) opens the adhkar settings', async () => {
     setUp(at(DAY, 10));
-    await renderAdhkar();
-    expect(screen.queryByLabelText('إعدادات الأذكار')).toBeNull();
+    const onOpenAdhkarSettings = jest.fn();
+    await renderAdhkar(undefined, { onOpenAdhkarSettings });
+    await fireEvent.press(screen.getByLabelText('إعدادات الأذكار'));
+    expect(onOpenAdhkarSettings).toHaveBeenCalledTimes(1);
     expect(screen.queryByText('مشاركة')).toBeNull();
     expect(screen.queryByLabelText('مشاركة')).toBeNull();
   });
