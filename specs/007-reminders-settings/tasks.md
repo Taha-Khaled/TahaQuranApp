@@ -62,11 +62,11 @@ policy is already updated (17 Dec 2026).
 
 **Goal**: S29/S36, policy, licenses, «بلّغ عن خطأ». **Independent test**: quickstart 16–17.
 
-- [ ] T021 [P] [US5] `src/about/data.ts` typed access to `about.json`; `tests/unit/aboutData.test.ts` (contracts/about-data.md: in-memory rebuild equals the file, 8 sources in order, «٨ مصادر», every policy line present)
-- [ ] T022 [P] [US5] `src/about/report.ts` (research R11): `openReport()` builds the mailto (subject «طه - بلاغ أو اقتراح», version/model/Android lines from `APP_VERSION` and `Platform.constants`) and returns `false` when `Linking.openURL` fails; `tests/unit/aboutReport.test.ts`
-- [ ] T023 [US5] `src/about/AboutScreen.tsx` (S29/S36, spec FR-020–FR-021, FR-024): header, icon, name, «الإصدار ١٫٠ · مجاني», the three rows, the «المصادر» card opening and closing in place with the entries; the no-email message (sheet with the selectable address)
-- [ ] T024 [P] [US5] `src/about/PolicyScreen.tsx` (FR-022) and `src/about/LicensesScreen.tsx` (FR-023): render the blocks and the license texts (long text in a `FlatList` of sections), offline
-- [ ] T025 [US5] Wire `About`, `PrivacyPolicy`, `Licenses` in `src/navigation/RootNavigator.tsx`; `tests/components/about.test.tsx` (S29 content, card toggle, rows open their screens, policy shows the «بلّغ عن خطأ» sentence and the date, report fallback message)
+- [X] T021 [P] [US5] `src/about/data.ts` typed access to `about.json`; `tests/unit/aboutData.test.ts` (contracts/about-data.md: in-memory rebuild equals the file, 8 sources in order, «٨ مصادر», every policy line present)
+- [X] T022 [P] [US5] `src/about/report.ts` (research R11): `openReport()` builds the mailto (subject «طه - بلاغ أو اقتراح», version/model/Android lines from `APP_VERSION` and `Platform.constants`) and returns `false` when `Linking.openURL` fails; `tests/unit/aboutReport.test.ts`
+- [X] T023 [US5] `src/about/AboutScreen.tsx` (S29/S36, spec FR-020–FR-021, FR-024): header, icon, name, «الإصدار ١٫٠ · مجاني», the three rows, the «المصادر» card opening and closing in place with the entries; the no-email message (sheet with the selectable address)
+- [X] T024 [P] [US5] `src/about/PolicyScreen.tsx` (FR-022) and `src/about/LicensesScreen.tsx` (FR-023): render the blocks and the license texts (long text in a `FlatList` of sections), offline
+- [X] T025 [US5] Wire `About`, `PrivacyPolicy`, `Licenses` in `src/navigation/RootNavigator.tsx`; `tests/components/about.test.tsx` (S29 content, card toggle, rows open their screens, policy shows the «بلّغ عن خطأ» sentence and the date, report fallback message)
 
 ## Phase 7: Polish
 
