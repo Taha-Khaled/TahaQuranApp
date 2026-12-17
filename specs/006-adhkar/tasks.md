@@ -68,9 +68,9 @@ owner's review of `data/hisn-groups-report.md`** before anything that reads the 
 **Goal**: S10 and S37.
 **Independent test**: quickstart 10–12 and 7.
 
-- [ ] T025 [US3] `src/adhkar/SebhaScreen.tsx` free mode (S10): four chips from `sebhaFree` (book spelling, FR-003), the selected dhikr, the circle (whole circle is the tap target), «N» and «من ٣٣», hint with «المجموع النهارده N», «تصفير» (FR-012–FR-014)
-- [ ] T026 [US3] Order mode (S37) in `SebhaScreen` when `route.params.sequence` is set: title line («تسبيح بعد الصلاة · حصن المسلم ٦٩» / «تسبيح قبل النوم · حصن المسلم ١٠٦»), step chips with counts and a check when done, current dhikr (step texts from `sebha.sequences`), «N من <count>», the auto-move hint, «ابدأ من الأول»; each tap also adds to today's total (FR-015)
-- [ ] T027 [US3] `tests/components/sebhaScreen.test.tsx`: 40 taps → 7 and total 40 with one long vibration, per-dhikr counters, «تصفير» keeps the total, 20 rapid presses count 20, order mode steps and done, reset at Fajr
+- [X] T025 [US3] `src/adhkar/SebhaScreen.tsx` free mode (S10): four chips from `sebhaFree` (book spelling, FR-003), the selected dhikr, the circle (whole circle is the tap target), «N» and «من ٣٣», hint with «المجموع النهارده N», «تصفير» (FR-012–FR-014)
+- [X] T026 [US3] Order mode (S37) in `SebhaScreen` when `route.params.sequence` is set: title line («تسبيح بعد الصلاة · حصن المسلم ٦٩» / «تسبيح قبل النوم · حصن المسلم ١٠٦»), step chips with counts and a check when done, current dhikr (step texts from `sebha.sequences`), «N من <count>», the auto-move hint, «ابدأ من الأول»; each tap also adds to today's total (FR-015)
+- [X] T027 [US3] `tests/components/sebhaScreen.test.tsx`: 40 taps → 7 and total 40 with one long vibration, per-dhikr counters, «تصفير» keeps the total, 20 rapid presses count 20, order mode steps and done, reset at Fajr
 
 ## Phase 6: User Story 4 - Hisn al-Muslim (P2)
 
