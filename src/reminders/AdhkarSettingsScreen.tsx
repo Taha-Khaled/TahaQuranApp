@@ -112,6 +112,8 @@ export function AdhkarSettingsScreen({ onBack }: { onBack: () => void }) {
                   accessibilityRole="radio"
                   accessibilityLabel={FREQUENCY_LABELS[frequency]}
                   accessibilityState={{ checked: selected }}
+                  // 44dp chips, 48dp touch target (FR-026).
+                  hitSlop={{ top: 2, bottom: 2 }}
                   onPress={() =>
                     frequency === 'custom'
                       ? setSheet('custom')

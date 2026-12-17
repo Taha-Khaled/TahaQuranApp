@@ -70,9 +70,9 @@ policy is already updated (17 Dec 2026).
 
 ## Phase 7: Polish
 
-- [ ] T026 [P] (spec FR-026, FR-027) Accessibility pass on S16, S11, S29/S36, policy and licenses: Arabic labels, 48 dp targets, switches announce on/off (FR-026)
-- [ ] T027 [P] Light and dark check against the PNGs in `docs/design/screens/`; these screens ignore the system font scale
-- [ ] T028 Update `CLAUDE.md` (`src/reminders/`, `src/about/`, `scripts/build-about.js`, `data/android-licenses.json`, `licenses/` row, the adhkar channel in the android row, feature 7 and 8 status as one feature), add the «Before Release 1» phone steps for this feature from quickstart 1–20, plus the constitution III device trial: the whole Release 1 APK on a real phone including one aggressive battery-saving brand (Xiaomi, Oppo, Realme or similar), adhan and reminders after 3 days closed (SC-001); run typecheck, lint, tests and `node scripts/build-about.js` (no diff); push; CI green; stop before the merge
+- [X] T026 [P] (spec FR-026, FR-027) Accessibility pass on S16, S11, S29/S36, policy and licenses: Arabic labels, 48 dp targets, switches announce on/off (FR-026)
+- [X] T027 [P] Light and dark check against the PNGs in `docs/design/screens/`; these screens ignore the system font scale
+- [X] T028 Update `CLAUDE.md` (`src/reminders/`, `src/about/`, `scripts/build-about.js`, `data/android-licenses.json`, `licenses/` row, the adhkar channel in the android row, feature 7 and 8 status as one feature), add the «Before Release 1» phone steps for this feature from quickstart 1–20, plus the constitution III device trial: the whole Release 1 APK on a real phone including one aggressive battery-saving brand (Xiaomi, Oppo, Realme or similar), adhan and reminders after 3 days closed (SC-001); run typecheck, lint, tests and `node scripts/build-about.js` (no diff); push; CI green; stop before the merge
 
 ## Dependencies & order
 
