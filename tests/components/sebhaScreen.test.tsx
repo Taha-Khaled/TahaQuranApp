@@ -1,7 +1,12 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { Vibration } from 'react-native';
-import { dhikr, sebhaFree, sequence } from '../../src/adhkar/data';
-import { getAdhkar } from '../../src/adhkar/store';
+import {
+  dhikr,
+  sebhaFree,
+  sequence,
+  type SequencePlace,
+} from '../../src/adhkar/data';
+import { advanceSequence, getAdhkar } from '../../src/adhkar/store';
 import {
   adhkarRef,
   at,
@@ -20,6 +25,12 @@ const steps69 = sequence(69)!.steps;
 const circle = () => screen.getByTestId('sebha-circle');
 async function taps(n: number) {
   for (let i = 0; i < n; i++) await fireEvent.press(circle());
+}
+/** Many order-mode taps at once, through the store (the UI path is the same call). */
+async function stepTaps(place: SequencePlace, n: number) {
+  await act(async () => {
+    for (let i = 0; i < n; i++) advanceSequence(place);
+  });
 }
 const total = (n: string) =>
   screen.getByText(`اضغط في أي حتة على الدايرة · المجموع النهارده ${n}`);
@@ -156,7 +167,9 @@ describe('Sebha order mode (S37)', () => {
     expect(
       screen.getByLabelText(`${steps69[1]!.text}، ٣٣، الحالي`),
     ).toBeOnTheScreen();
-    await taps(66);
+    // The middle of the sequence through the store (fast), the step ends on the circle.
+    await stepTaps('afterPrayer:69', 65);
+    await taps(1);
     expect(screen.getByLabelText('عدّ، العدد الحالي ٠ من ١')).toBeOnTheScreen();
     await taps(1);
     expect(screen.getByLabelText('تم')).toBeOnTheScreen();
@@ -171,7 +184,8 @@ describe('Sebha order mode (S37)', () => {
     expect(
       screen.getByText('تسبيح قبل النوم · حصن المسلم ١٠٦'),
     ).toBeOnTheScreen();
-    await taps(70);
+    await stepTaps('sleep:106', 69);
+    await taps(1);
     expect(
       screen.getByLabelText('عدّ، العدد الحالي ٤ من ٣٤'),
     ).toBeOnTheScreen();
@@ -190,7 +204,8 @@ describe('Sebha order mode (S37)', () => {
     await act(async () =>
       adhkarRef.navigate('Sebha', { sequence: 'afterPrayer:69' }),
     );
-    await taps(100);
+    await stepTaps('afterPrayer:69', 99);
+    await taps(1);
     await act(async () => adhkarRef.goBack());
     expect(screen.getByTestId('dhikr-69')).toHaveTextContent(/تم/);
   });
