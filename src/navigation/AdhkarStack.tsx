@@ -1,8 +1,9 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { AdhkarScreen } from '../adhkar/AdhkarScreen';
+import { HisnChapterScreen } from '../adhkar/HisnChapterScreen';
+import { HisnScreen } from '../adhkar/HisnScreen';
 import { SebhaScreen } from '../adhkar/SebhaScreen';
-import { PlaceholderScreen } from '../screens/PlaceholderScreen';
 import { useTheme } from '../theme/ThemeProvider';
 import type { AdhkarStackParamList } from './types';
 
@@ -35,12 +36,8 @@ export function AdhkarStack({ onOpenSettings, onBackToHome }: Props) {
       <Stack.Screen name="Sebha">
         {props => <SebhaScreen {...props} onBackToHome={onBackToHome} />}
       </Stack.Screen>
-      <Stack.Screen name="Hisn">
-        {() => <PlaceholderScreen title="حصن المسلم" />}
-      </Stack.Screen>
-      <Stack.Screen name="HisnChapter">
-        {() => <PlaceholderScreen title="حصن المسلم" />}
-      </Stack.Screen>
+      <Stack.Screen name="Hisn" component={HisnScreen} />
+      <Stack.Screen name="HisnChapter" component={HisnChapterScreen} />
     </Stack.Navigator>
   );
 }

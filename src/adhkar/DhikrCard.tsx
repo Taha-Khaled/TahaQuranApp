@@ -122,7 +122,7 @@ export function DhikrCard({
           </View>
           {pill}
         </View>
-        <AdhkarText text={text} faded={complete && !sequence} />
+        <AdhkarText text={text} faded={complete && !sequence} large />
         {sequence ? (
           <AppText size={12} weight={600} color={colors.primary}>
             {sequence.line}
@@ -188,7 +188,7 @@ export function DhikrCard({
       )}
       {layout === 'chapter' && reference ? (
         <View style={[styles.reference, { borderTopColor: colors.tint }]}>
-          <AppText size={13} weight={600} color={colors.primary}>
+          <AppText size={12} weight={700} color={colors.primary}>
             الفضل والتخريج
           </AppText>
           <AppText size={12} color={colors.muted} style={styles.referenceText}>
@@ -227,18 +227,21 @@ function AdhkarText({
   text,
   faded,
   muted,
+  large,
 }: {
   text: string;
   faded?: boolean;
   muted?: boolean;
+  /** S35 uses 19 / 1.8, the tabs 17 / 1.7. */
+  large?: boolean;
 }) {
   const { colors } = useTheme();
   return (
     <AppText
       variant="adhkar"
-      size={17}
+      size={large ? 19 : 17}
       color={muted ? colors.muted : colors.ink}
-      style={[styles.text, faded && styles.faded]}
+      style={[large ? styles.textLarge : styles.text, faded && styles.faded]}
     >
       {text}
     </AppText>
@@ -312,6 +315,7 @@ const styles = StyleSheet.create({
   bordered: { borderWidth: 1 },
   body: { gap: 12 },
   text: { lineHeight: 29 },
+  textLarge: { lineHeight: 34 },
   faded: { opacity: 0.75 },
   row: {
     flexDirection: 'row',

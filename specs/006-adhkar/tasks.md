@@ -77,9 +77,9 @@ owner's review of `data/hisn-groups-report.md`** before anything that reads the 
 **Goal**: S34 and S35.
 **Independent test**: quickstart 13–14.
 
-- [ ] T028 [US4] `src/adhkar/HisnScreen.tsx` (S34): header «حصن المسلم» and «١٣٢ باب · ٢٦٧ ذكر», «الأكثر استخداماً» chips, «الأبواب حسب الموقف» groups that open/close in place with chapter rows (number box, name, `adhkarCount`), the book credit; no search (FR-016, FR-017); the «المفضلة» section slot (filled in US5)
-- [ ] T029 [US4] `src/adhkar/HisnChapterScreen.tsx` (S35): header with name and «حصن المسلم · باب N · <count>», hint, cards with number, «مرة واحدة» or counter (tapping the text or the counter counts), text, «الفضل والتخريج» + reference, actions; «الباب الجاي · N» card (`replace`), none after 132; counters in place `chapter` (FR-018); 69/106 use the sequence variant with `chapter:69` / `chapter:106`
-- [ ] T030 [US4] `tests/components/hisnScreen.test.tsx`: chips and groups, opening «الأولاد والمرض» shows 47–53 with the right count words, chapter 49 cards (147 «مرة واحدة», 148 «٠ / ٧», tapping 148's text counts), «الباب الجاي» to 50, none on 132
+- [X] T028 [US4] `src/adhkar/HisnScreen.tsx` (S34): header «حصن المسلم» and «١٣٢ باب · ٢٦٧ ذكر», «الأكثر استخداماً» chips, «الأبواب حسب الموقف» groups that open/close in place with chapter rows (number box, name, `adhkarCount`), the book credit; no search (FR-016, FR-017); the «المفضلة» section slot (filled in US5)
+- [X] T029 [US4] `src/adhkar/HisnChapterScreen.tsx` (S35): header with name and «حصن المسلم · باب N · <count>», hint, cards with number, «مرة واحدة» or counter (tapping the text or the counter counts), text, «الفضل والتخريج» + reference, actions; «الباب الجاي · N» card (`replace`), none after 132; counters in place `chapter` (FR-018); 69/106 use the sequence variant with `chapter:69` / `chapter:106`
+- [X] T030 [US4] `tests/components/hisnScreen.test.tsx`: chips and groups, opening «الأولاد والمرض» shows 47–53 with the right count words, chapter 49 cards (147 «مرة واحدة», 148 «٠ / ٧», tapping 148's text counts), «الباب الجاي» to 50, none on 132
 
 ## Phase 7: User Story 5 - Favorites and copy (P2)
 
