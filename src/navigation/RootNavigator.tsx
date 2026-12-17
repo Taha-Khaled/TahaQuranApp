@@ -15,9 +15,9 @@ import { PickPlaceScreen } from '../firstRun/PickPlaceScreen';
 import { WelcomeScreen } from '../firstRun/WelcomeScreen';
 import { getSavedLocation } from '../location/store';
 import { HomeScreen } from '../screens/HomeScreen';
-import { PlaceholderScreen } from '../screens/PlaceholderScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { useTheme } from '../theme/ThemeProvider';
+import { AdhkarStack } from './AdhkarStack';
 import { PrayerStack } from './PrayerStack';
 import { QuranStack } from './QuranStack';
 import { TabBar } from './TabBar';
@@ -67,6 +67,20 @@ function Tabs({ navigation }: TabsProps) {
                     initial: false,
                   })
                 }
+                onOpenSebha={() =>
+                  tabNavigation.navigate('Adhkar', {
+                    screen: 'Sebha',
+                    params: { from: 'Home' },
+                    // Keep the adhkar list under it, so back works the same every time.
+                    initial: false,
+                  })
+                }
+                onOpenAdhkar={listTab =>
+                  tabNavigation.navigate('Adhkar', {
+                    screen: 'Adhkar',
+                    params: { tab: listTab },
+                  })
+                }
                 onContinueReading={ayah =>
                   tabNavigation.navigate('Quran', {
                     screen: 'Mushaf',
@@ -99,8 +113,13 @@ function Tabs({ navigation }: TabsProps) {
             )}
           </Tab.Screen>
         ) : (
-          <Tab.Screen key={tab.route} name={tab.route}>
-            {() => <PlaceholderScreen title={tab.label} />}
+          <Tab.Screen key={tab.route} name="Adhkar">
+            {({ navigation: tabNavigation }) => (
+              <AdhkarStack
+                onOpenSettings={() => navigation.navigate('Settings')}
+                onBackToHome={() => tabNavigation.navigate('Home')}
+              />
+            )}
           </Tab.Screen>
         ),
       )}

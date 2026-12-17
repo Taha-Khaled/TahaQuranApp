@@ -21,6 +21,8 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Keeps the adhan playing with the screen off until it ends. -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Feature 6: the short buzz of the adhkar counters and the sebha (normal permission, no prompt). -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <!-- S12 step 4: the phone brands' own autostart pages (research R8). Only these packages. -->
     <queries>

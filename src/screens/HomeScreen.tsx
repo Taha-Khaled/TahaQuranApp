@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { AdhanBannerSlot } from '../adhan/AdhanBanner';
+import { usePeriod } from '../adhkar/usePeriod';
 import { useSavedLocation } from '../location/store';
 import { formatGregorian, formatHijri } from '../prayer/format';
 import { addDays, localDateOf } from '../prayer/times';
@@ -9,6 +10,7 @@ import { usePrayerDay } from '../prayer/usePrayerDay';
 import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from '../ui/AppText';
 import { Icon } from '../ui/Icon';
+import type { IconName } from '../ui/iconPaths';
 import { RoundButton, ScreenHeader } from '../ui/ScreenHeader';
 import { ContinueCard } from '../mushaf/ContinueCard';
 import type { AyahRef } from '../mushaf/meta';
@@ -25,12 +27,16 @@ type Props = {
   onContinueReading?: (ayah: AyahRef) => void;
   /** The adhan setup banner opens S12 (FR-030). */
   onOpenBattery?: () => void;
+  /** Feature 6 «السبحة»: opens S10. */
+  onOpenSebha?: () => void;
+  /** Feature 6 «أذكار الصباح/المساء»: opens that tab of S09. */
+  onOpenAdhkar?: (tab: 'morning' | 'evening') => void;
 };
 
 /**
  * Home (S01, FR-010, FR-011) in Release 1: greeting, dates, place, the adhan banner (feature 4),
- * the prayer card and the «القبلة» shortcut. «كمّل القراءة», hadith of the day, the other shortcuts and the
- * mini player come with their own features and releases.
+ * the prayer card, «كمّل القراءة» (feature 5) and the shortcuts «القبلة», «السبحة» and «أذكار
+ * الصباح/المساء» (feature 6, FR-022). Hadith of the day and the mini player come in later releases.
  */
 export function HomeScreen({
   onOpenSettings,
@@ -38,6 +44,8 @@ export function HomeScreen({
   onOpenQibla,
   onOpenBattery,
   onContinueReading,
+  onOpenSebha,
+  onOpenAdhkar,
 }: Props) {
   const { colors } = useTheme();
   // Minute precision is enough here (research R2).
@@ -46,6 +54,8 @@ export function HomeScreen({
   const todayDate = localDateOf(now);
   const today = usePrayerDay(todayDate);
   const tomorrow = usePrayerDay(addDays(todayDate, 1));
+  // FR-022: «أذكار الصباح» from Fajr to Asr, «أذكار المساء» from Asr to Fajr.
+  const { defaultTab } = usePeriod();
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.bg }]}>
@@ -89,28 +99,53 @@ export function HomeScreen({
           <ContinueCard variant="home" onOpen={onContinueReading} />
         ) : null}
         <View style={styles.shortcuts}>
-          <Pressable
-            accessibilityRole="button"
-            onPress={onOpenQibla}
-            style={[
-              styles.shortcut,
-              { backgroundColor: colors.card, borderColor: colors.border },
-            ]}
-          >
-            <View
-              style={[styles.shortcutIcon, { backgroundColor: colors.tint }]}
-            >
-              <Icon name="kaaba" size={20} color={colors.primary} />
-            </View>
-            <AppText size={13} weight={600}>
-              القبلة
-            </AppText>
-          </Pressable>
-          <View style={styles.slot} />
-          <View style={styles.slot} />
+          <Shortcut icon="kaaba" label="القبلة" onPress={onOpenQibla} />
+          {onOpenSebha ? (
+            <Shortcut icon="beads" label="السبحة" onPress={onOpenSebha} />
+          ) : (
+            <View style={styles.slot} />
+          )}
+          {onOpenAdhkar ? (
+            <Shortcut
+              icon={defaultTab === 'morning' ? 'sun' : 'moon'}
+              label={defaultTab === 'morning' ? 'أذكار الصباح' : 'أذكار المساء'}
+              onPress={() => onOpenAdhkar(defaultTab)}
+            />
+          ) : (
+            <View style={styles.slot} />
+          )}
         </View>
       </ScrollView>
     </View>
+  );
+}
+
+function Shortcut({
+  icon,
+  label,
+  onPress,
+}: {
+  icon: IconName;
+  label: string;
+  onPress: () => void;
+}) {
+  const { colors } = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      style={[
+        styles.shortcut,
+        { backgroundColor: colors.card, borderColor: colors.border },
+      ]}
+    >
+      <View style={[styles.shortcutIcon, { backgroundColor: colors.tint }]}>
+        <Icon name={icon} size={20} color={colors.primary} />
+      </View>
+      <AppText size={13} weight={600}>
+        {label}
+      </AppText>
+    </Pressable>
   );
 }
 
@@ -118,7 +153,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { paddingBottom: 24 },
   place: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  // Three equal columns as in S01; only «القبلة» is in Release 1, so the other two stay empty.
+  // Three equal columns as in S01.
   shortcuts: {
     marginTop: 12,
     marginHorizontal: 20,

@@ -1,0 +1,29 @@
+{
+  "note": "Hand-written (specs/006-adhkar, research R2): the 16 groups of S34 with the design's names, each chapter placed by its subject (the owner's review; group counts follow the placement, not the design), and the six «الأكثر استخداماً» chips. Review copy: data/hisn-groups-report.md.",
+  "groups": [
+    { "name": "الاستيقاظ واللباس والبيت", "chapters": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] },
+    { "name": "المسجد والأذان", "chapters": [12, 13, 14, 15] },
+    { "name": "الصلاة والوتر", "chapters": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 32, 33] },
+    { "name": "الصباح والمساء والنوم", "chapters": [27, 28, 29, 30, 31] },
+    { "name": "الهم والكرب والخوف", "chapters": [34, 35, 36, 37, 38, 39, 41, 43, 46] },
+    { "name": "الوسوسة والشيطان والذنب", "chapters": [40, 42, 44, 45, 88, 92, 94] },
+    { "name": "الأولاد والمرض", "chapters": [47, 48, 49, 50, 51, 52, 53] },
+    { "name": "الجنازة والقبور", "chapters": [54, 55, 56, 57, 58, 59, 60] },
+    { "name": "المطر والريح والهلال", "chapters": [61, 62, 63, 64, 65, 66, 67] },
+    { "name": "الطعام والصيام", "chapters": [68, 69, 70, 71, 72, 73, 74, 75, 76] },
+    { "name": "الزواج والعطاس والمجالس", "chapters": [77, 78, 79, 80, 81, 82, 83, 84, 85] },
+    { "name": "الدعاء للناس", "chapters": [86, 87, 89, 90, 91, 93, 108, 109, 112, 113, 114] },
+    { "name": "السفر", "chapters": [95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105] },
+    { "name": "الحج والعمرة", "chapters": [115, 116, 117, 118, 119, 120, 121] },
+    { "name": "أحوال متفرقة", "chapters": [106, 110, 111, 122, 123, 124, 125, 126, 127, 128] },
+    { "name": "الذكر والاستغفار", "chapters": [107, 129, 130, 131, 132] }
+  ],
+  "chips": [
+    { "label": "الصباح والمساء", "chapter": 27 },
+    { "label": "النوم", "chapter": 28 },
+    { "label": "بعد الصلاة", "chapter": 25 },
+    { "label": "الاستخارة", "chapter": 26 },
+    { "label": "الكرب", "chapter": 35 },
+    { "label": "السفر", "chapter": 96 }
+  ]
+}

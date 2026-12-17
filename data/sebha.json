@@ -1,0 +1,63 @@
+{
+  "note": "Hand-written (specs/006-adhkar, FR-003): every phrase is copied exactly from the text of the dhikr it cites in data/hisn_almuslim.json (the book's spelling, not the design's). scripts/build-adhkar.js fails if a phrase is not an exact substring of that text.",
+  "free": [
+    {
+      "text": "سُبْحَانَ اللَّهِ",
+      "from": 69
+    },
+    {
+      "text": "الْحَمْدُ لِلَّهِ",
+      "from": 69
+    },
+    {
+      "text": "اللَّهُ أَكْبَرُ",
+      "from": 69
+    },
+    {
+      "text": "لاَ إِلَهَ إِلاَّ اللَّهُ",
+      "from": 69
+    }
+  ],
+  "sequences": {
+    "69": {
+      "title": "تسبيح بعد الصلاة",
+      "line": "٣٣ × ٣ وبعدها مرة",
+      "steps": [
+        {
+          "text": "سُبْحَانَ اللَّهِ",
+          "target": 33
+        },
+        {
+          "text": "الْحَمْدُ لِلَّهِ",
+          "target": 33
+        },
+        {
+          "text": "اللَّهُ أَكْبَرُ",
+          "target": 33
+        },
+        {
+          "text": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          "target": 1
+        }
+      ]
+    },
+    "106": {
+      "title": "تسبيح قبل النوم",
+      "line": "٣٣ و٣٣ و٣٤",
+      "steps": [
+        {
+          "text": "سُبْحَانَ اللَّهِ",
+          "target": 33
+        },
+        {
+          "text": "الْحَمْدُ لِلَّهِ",
+          "target": 33
+        },
+        {
+          "text": "اللَّهُ أَكْبَرُ",
+          "target": 34
+        }
+      ]
+    }
+  }
+}

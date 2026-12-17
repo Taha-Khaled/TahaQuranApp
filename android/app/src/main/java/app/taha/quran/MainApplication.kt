@@ -11,6 +11,7 @@ import com.facebook.react.modules.i18nmanager.I18nUtil
 import app.taha.quran.adhan.AdhanActivity
 import app.taha.quran.adhan.TahaAdhanPackage
 import app.taha.quran.calendar.TahaCalendarPackage
+import app.taha.quran.clipboard.TahaClipboardPackage
 import app.taha.quran.compass.TahaCompassPackage
 import app.taha.quran.location.TahaLocationPackage
 import app.taha.quran.mushaf.TahaMushafPackage
@@ -28,6 +29,7 @@ class MainApplication : Application(), ReactApplication {
           add(TahaCompassPackage())
           add(TahaAdhanPackage())
           add(TahaMushafPackage())
+          add(TahaClipboardPackage())
         },
     )
   }

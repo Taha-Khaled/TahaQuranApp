@@ -1,4 +1,5 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
+import type { ListKey, SequencePlace } from '../adhkar/data';
 import type { AyahRef } from '../mushaf/meta';
 
 /** Feature 3: the «المواقيت» tab is a stack, so the tab bar stays on S05 (research R8). */
@@ -16,12 +17,24 @@ export type QuranStackParamList = {
   MushafTiming: undefined;
 };
 
+/** Feature 6 (specs/006-adhkar/contracts/navigation.md): the «الأذكار» tab is a stack. */
+export type AdhkarStackParamList = {
+  /** S09 / S38 / S25; without `tab` the default of research R4. */
+  Adhkar: { tab?: ListKey } | undefined;
+  /** S10, or S37 with `sequence`. `from: 'Home'`: back returns to Home. */
+  Sebha: { sequence?: SequencePlace; from?: 'Home' } | undefined;
+  /** S34. */
+  Hisn: undefined;
+  /** S35; `dhikr` scrolls to it and highlights it. */
+  HisnChapter: { chapter: number; dhikr?: number };
+};
+
 /** contracts/navigation.md. Release 3 adds `Hadith` between Prayer and Adhkar. */
 export type TabParamList = {
   Home: undefined;
   Quran: NavigatorScreenParams<QuranStackParamList> | undefined;
   Prayer: NavigatorScreenParams<PrayerStackParamList> | undefined;
-  Adhkar: undefined;
+  Adhkar: NavigatorScreenParams<AdhkarStackParamList> | undefined;
 };
 
 /** Why the picker opened instead of using the phone's location (spec FR-007, FR-018). */
