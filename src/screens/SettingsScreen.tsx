@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
+import { versionText } from '../about/version';
 import { SettingsSetupBanner } from '../adhan/AdhanBanner';
 import { preAdhanValue } from '../adhan/copy';
 import { PreAdhanSheet } from '../adhan/PreAdhanSheet';
@@ -10,6 +11,7 @@ import { testCrash } from '../crash/crashReporting';
 import type { SavedLocation } from '../location/location';
 import { useSavedLocation } from '../location/store';
 import { madhabInfo, methodInfo } from '../prayer/methods';
+import { frequencyValue, quietValue } from '../reminders/copy';
 import { AsrMadhabSheet } from '../settings/AsrMadhabSheet';
 import { CalcMethodSheet } from '../settings/CalcMethodSheet';
 import { updateSettings, useSettings } from '../settings/store';
@@ -35,6 +37,10 @@ type Props = {
   onOpenAdhanVoice?: () => void;
   /** The «الأذان ممكن ميشتغلش» banner: S12 (FR-028). */
   onOpenBattery?: () => void;
+  /** «تكرار الأذكار» and «لا تزعجني»: S16 (feature 7, FR-018). */
+  onOpenAdhkarSettings?: () => void;
+  /** «عن التطبيق والمصادر»: S29 (feature 7, FR-019). */
+  onOpenAbout?: () => void;
 };
 
 /** «GPS · القاهرة» for a GPS location, else the place name (FR-016). */
@@ -49,17 +55,28 @@ export function locationValue(location: SavedLocation | null): string {
 
 type Sheet = 'method' | 'madhab' | 'preAdhan' | null;
 
-/** Settings (S11Settings): «المظهر», «التلاوة والأذان» and «المواقيت»; later features add more. */
+/**
+ * Settings (S11, feature 7 FR-016–FR-019): «المظهر», «التلاوة والأذان», «المواقيت», «الأذكار» and
+ * «طه». «القارئ», «مساحة التلاوات» and «إشعار حديث اليوم» come with later releases (FR-017).
+ */
 export function SettingsScreen({
   onBack,
   onOpenLocation,
   onOpenAdhanVoice,
   onOpenBattery,
+  onOpenAdhkarSettings,
+  onOpenAbout,
 }: Props) {
   const { colors } = useTheme();
   const setup = useSetupState();
-  const { appearance, prayerMethod, asrMadhab, adhanVoice, preAdhan } =
-    useSettings();
+  const {
+    appearance,
+    prayerMethod,
+    asrMadhab,
+    adhanVoice,
+    preAdhan,
+    adhkarReminders,
+  } = useSettings();
   const location = useSavedLocation();
   const [sheet, setSheet] = useState<Sheet>(null);
   const close = () => setSheet(null);
@@ -151,6 +168,50 @@ export function SettingsScreen({
           label="الموقع"
           value={locationValue(location)}
           onPress={() => onOpenLocation?.()}
+          last
+        />
+      </SettingsGroup>
+      <AppText
+        accessibilityRole="header"
+        size={13}
+        weight={600}
+        color={colors.primary}
+        style={styles.section}
+      >
+        الأذكار
+      </AppText>
+      {/* «إشعار حديث اليوم» comes with the hadith (Release 3). */}
+      <SettingsGroup>
+        <SettingsRow
+          icon="beads"
+          label="تكرار الأذكار"
+          value={frequencyValue(adhkarReminders)}
+          onPress={() => onOpenAdhkarSettings?.()}
+        />
+        <SettingsRow
+          icon="moon"
+          label="لا تزعجني"
+          value={quietValue(adhkarReminders)}
+          onPress={() => onOpenAdhkarSettings?.()}
+          last
+        />
+      </SettingsGroup>
+      {/* «التخزين» («مساحة التلاوات») comes with downloads (Release 2). */}
+      <AppText
+        accessibilityRole="header"
+        size={13}
+        weight={600}
+        color={colors.primary}
+        style={styles.section}
+      >
+        طه
+      </AppText>
+      <SettingsGroup>
+        <SettingsRow
+          icon="star"
+          label="عن التطبيق والمصادر"
+          value={versionText()}
+          onPress={() => onOpenAbout?.()}
           last
         />
       </SettingsGroup>

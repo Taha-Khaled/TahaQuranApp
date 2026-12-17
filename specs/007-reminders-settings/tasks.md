@@ -55,24 +55,24 @@ policy is already updated (17 Dec 2026).
 
 **Goal**: S11 complete. **Independent test**: quickstart 15.
 
-- [ ] T019 [US4] `src/screens/SettingsScreen.tsx` (spec FR-016–FR-019): groups «الأذكار» («تكرار الأذكار» with `frequencyValue`, «لا تزعجني» with `quietValue`, both → `AdhkarSettings`) and «طه» («عن التطبيق والمصادر», «الإصدار ١٫٠» from `APP_VERSION`, → `About`); no «القارئ», «مساحة التلاوات», «إشعار حديث اليوم»
-- [ ] T020 [US4] Extend `tests/components/SettingsScreen.test.tsx`: five groups in order, the hidden rows absent, values for every frequency and quiet state, navigation of the new rows
+- [X] T019 [US4] `src/screens/SettingsScreen.tsx` (spec FR-016–FR-019): groups «الأذكار» («تكرار الأذكار» with `frequencyValue`, «لا تزعجني» with `quietValue`, both → `AdhkarSettings`) and «طه» («عن التطبيق والمصادر», «الإصدار ١٫٠» from `APP_VERSION`, → `About`); no «القارئ», «مساحة التلاوات», «إشعار حديث اليوم»
+- [X] T020 [US4] Extend `tests/components/SettingsScreen.test.tsx`: five groups in order, the hidden rows absent, values for every frequency and quiet state, navigation of the new rows
 
 ## Phase 6: User Story 5 - About, sources and licenses (P2)
 
 **Goal**: S29/S36, policy, licenses, «بلّغ عن خطأ». **Independent test**: quickstart 16–17.
 
-- [ ] T021 [P] [US5] `src/about/data.ts` typed access to `about.json`; `tests/unit/aboutData.test.ts` (contracts/about-data.md: in-memory rebuild equals the file, 8 sources in order, «٨ مصادر», every policy line present)
-- [ ] T022 [P] [US5] `src/about/report.ts` (research R11): `openReport()` builds the mailto (subject «طه - بلاغ أو اقتراح», version/model/Android lines from `APP_VERSION` and `Platform.constants`) and returns `false` when `Linking.openURL` fails; `tests/unit/aboutReport.test.ts`
-- [ ] T023 [US5] `src/about/AboutScreen.tsx` (S29/S36, spec FR-020–FR-021, FR-024): header, icon, name, «الإصدار ١٫٠ · مجاني», the three rows, the «المصادر» card opening and closing in place with the entries; the no-email message (sheet with the selectable address)
-- [ ] T024 [P] [US5] `src/about/PolicyScreen.tsx` (FR-022) and `src/about/LicensesScreen.tsx` (FR-023): render the blocks and the license texts (long text in a `FlatList` of sections), offline
-- [ ] T025 [US5] Wire `About`, `PrivacyPolicy`, `Licenses` in `src/navigation/RootNavigator.tsx`; `tests/components/about.test.tsx` (S29 content, card toggle, rows open their screens, policy shows the «بلّغ عن خطأ» sentence and the date, report fallback message)
+- [X] T021 [P] [US5] `src/about/data.ts` typed access to `about.json`; `tests/unit/aboutData.test.ts` (contracts/about-data.md: in-memory rebuild equals the file, 8 sources in order, «٨ مصادر», every policy line present)
+- [X] T022 [P] [US5] `src/about/report.ts` (research R11): `openReport()` builds the mailto (subject «طه - بلاغ أو اقتراح», version/model/Android lines from `APP_VERSION` and `Platform.constants`) and returns `false` when `Linking.openURL` fails; `tests/unit/aboutReport.test.ts`
+- [X] T023 [US5] `src/about/AboutScreen.tsx` (S29/S36, spec FR-020–FR-021, FR-024): header, icon, name, «الإصدار ١٫٠ · مجاني», the three rows, the «المصادر» card opening and closing in place with the entries; the no-email message (sheet with the selectable address)
+- [X] T024 [P] [US5] `src/about/PolicyScreen.tsx` (FR-022) and `src/about/LicensesScreen.tsx` (FR-023): render the blocks and the license texts (long text in a `FlatList` of sections), offline
+- [X] T025 [US5] Wire `About`, `PrivacyPolicy`, `Licenses` in `src/navigation/RootNavigator.tsx`; `tests/components/about.test.tsx` (S29 content, card toggle, rows open their screens, policy shows the «بلّغ عن خطأ» sentence and the date, report fallback message)
 
 ## Phase 7: Polish
 
-- [ ] T026 [P] (spec FR-026, FR-027) Accessibility pass on S16, S11, S29/S36, policy and licenses: Arabic labels, 48 dp targets, switches announce on/off (FR-026)
-- [ ] T027 [P] Light and dark check against the PNGs in `docs/design/screens/`; these screens ignore the system font scale
-- [ ] T028 Update `CLAUDE.md` (`src/reminders/`, `src/about/`, `scripts/build-about.js`, `data/android-licenses.json`, `licenses/` row, the adhkar channel in the android row, feature 7 and 8 status as one feature), add the «Before Release 1» phone steps for this feature from quickstart 1–20, plus the constitution III device trial: the whole Release 1 APK on a real phone including one aggressive battery-saving brand (Xiaomi, Oppo, Realme or similar), adhan and reminders after 3 days closed (SC-001); run typecheck, lint, tests and `node scripts/build-about.js` (no diff); push; CI green; stop before the merge
+- [X] T026 [P] (spec FR-026, FR-027) Accessibility pass on S16, S11, S29/S36, policy and licenses: Arabic labels, 48 dp targets, switches announce on/off (FR-026)
+- [X] T027 [P] Light and dark check against the PNGs in `docs/design/screens/`; these screens ignore the system font scale
+- [X] T028 Update `CLAUDE.md` (`src/reminders/`, `src/about/`, `scripts/build-about.js`, `data/android-licenses.json`, `licenses/` row, the adhkar channel in the android row, feature 7 and 8 status as one feature), add the «Before Release 1» phone steps for this feature from quickstart 1–20, plus the constitution III device trial: the whole Release 1 APK on a real phone including one aggressive battery-saving brand (Xiaomi, Oppo, Realme or similar), adhan and reminders after 3 days closed (SC-001); run typecheck, lint, tests and `node scripts/build-about.js` (no diff); push; CI green; stop before the merge
 
 ## Dependencies & order
 

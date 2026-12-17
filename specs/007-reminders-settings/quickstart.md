@@ -25,8 +25,8 @@ Kotlin (`AdhkarRemindersTest`) runs in CI with `:app:testDebugUnitTest`.
    morning/evening still come.
 9. «تذكير بالأذكار» off: S16 faded, nothing comes; Settings «تكرار الأذكار» «مقفول». On again: values
    kept.
-10. «أوقات معينة»: check 4 hours → Settings «٤ أوقات»; a 6th cannot be checked; the last one cannot
-    be unchecked.
+10. «أوقات معينة»: check 4 hours → Settings «٤ أوقات»; a 6th cannot be checked; with none checked
+    «احفظ» is disabled.
 11. Restart the phone: reminders still come. Change the time zone: they follow the new times.
 12. Leave the app closed 3 days (clock forward one day at a time): reminders every day.
 13. Turn the app's notifications off in the phone: S16 shows the banner; its button opens the

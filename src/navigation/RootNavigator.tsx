@@ -5,6 +5,9 @@ import {
   createNativeStackNavigator,
   type NativeStackScreenProps,
 } from '@react-navigation/native-stack';
+import { AboutScreen } from '../about/AboutScreen';
+import { LicensesScreen } from '../about/LicensesScreen';
+import { PolicyScreen } from '../about/PolicyScreen';
 import { AdhanSetupScreen } from '../adhan/AdhanSetupScreen';
 import { AdhanVoiceScreen } from '../adhan/AdhanVoiceScreen';
 import { BatteryScreen } from '../adhan/BatteryScreen';
@@ -143,6 +146,8 @@ function Settings({ navigation }: SettingsProps) {
       }
       onOpenAdhanVoice={() => navigation.navigate('AdhanVoice')}
       onOpenBattery={() => navigation.navigate('Battery')}
+      onOpenAdhkarSettings={() => navigation.navigate('AdhkarSettings')}
+      onOpenAbout={() => navigation.navigate('About')}
     />
   );
 }
@@ -193,6 +198,34 @@ type AdhkarSettingsProps = NativeStackScreenProps<
 function AdhkarSettings({ navigation }: AdhkarSettingsProps) {
   useRefreshSetupOnFocus();
   return <AdhkarSettingsScreen onBack={() => navigation.goBack()} />;
+}
+
+type AboutProps = NativeStackScreenProps<RootStackParamList, 'About'>;
+
+/** S29 / S36 (feature 7) and its two text screens. */
+function About({ navigation }: AboutProps) {
+  return (
+    <AboutScreen
+      onBack={() => navigation.goBack()}
+      onOpenPolicy={() => navigation.navigate('PrivacyPolicy')}
+      onOpenLicenses={() => navigation.navigate('Licenses')}
+    />
+  );
+}
+
+type PrivacyPolicyProps = NativeStackScreenProps<
+  RootStackParamList,
+  'PrivacyPolicy'
+>;
+
+function PrivacyPolicy({ navigation }: PrivacyPolicyProps) {
+  return <PolicyScreen onBack={() => navigation.goBack()} />;
+}
+
+type LicensesProps = NativeStackScreenProps<RootStackParamList, 'Licenses'>;
+
+function Licenses({ navigation }: LicensesProps) {
+  return <LicensesScreen onBack={() => navigation.goBack()} />;
 }
 
 type WelcomeProps = NativeStackScreenProps<RootStackParamList, 'Welcome'>;
@@ -295,6 +328,9 @@ export function RootNavigator() {
       <Stack.Screen name="Battery" component={Battery} />
       <Stack.Screen name="AdhanVoice" component={AdhanVoice} />
       <Stack.Screen name="AdhkarSettings" component={AdhkarSettings} />
+      <Stack.Screen name="About" component={About} />
+      <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
+      <Stack.Screen name="Licenses" component={Licenses} />
     </Stack.Navigator>
   );
 }
