@@ -1,5 +1,6 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { AdhkarScreen } from '../adhkar/AdhkarScreen';
 import { PlaceholderScreen } from '../screens/PlaceholderScreen';
 import { useTheme } from '../theme/ThemeProvider';
 import type { AdhkarStackParamList } from './types';
@@ -17,7 +18,7 @@ type Props = {
  * The «الأذكار» tab (specs/006-adhkar/contracts/navigation.md): a stack inside the tab, so the tab
  * bar stays visible on every adhkar screen (research R8).
  */
-export function AdhkarStack(_props: Props) {
+export function AdhkarStack({ onOpenSettings }: Props) {
   const { colors } = useTheme();
   return (
     <Stack.Navigator
@@ -28,7 +29,7 @@ export function AdhkarStack(_props: Props) {
       }}
     >
       <Stack.Screen name="Adhkar">
-        {() => <PlaceholderScreen title="الأذكار" />}
+        {props => <AdhkarScreen {...props} onOpenSettings={onOpenSettings} />}
       </Stack.Screen>
       <Stack.Screen name="Sebha">
         {() => <PlaceholderScreen title="السبحة" />}
