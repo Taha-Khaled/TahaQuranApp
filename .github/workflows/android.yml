@@ -47,6 +47,11 @@ jobs:
         # Retried only when Maven answers 429 (scripts/ci-gradle.sh).
         run: bash ../scripts/ci-gradle.sh ../gradle-test.log :app:testDebugUnitTest
 
+      # TEMPORARY (feature 7, T002): list the release APK's Android libraries; removed in the same phase.
+      - name: Android libraries (temporary)
+        working-directory: android
+        run: ./gradlew :app:dependencies --configuration releaseRuntimeClasspath --no-daemon | grep -oE "[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+:[0-9][^ ]*" | sed 's/^/DEPS /' | sort -u
+
       # Crash reporting is on only when this secret exists (research R10).
       - name: Firebase config (optional)
         env:
