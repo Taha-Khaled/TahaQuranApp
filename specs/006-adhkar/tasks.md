@@ -59,9 +59,9 @@ owner's review of `data/hisn-groups-report.md`** before anything that reads the 
 **Goal**: the other three tabs, prayer-only adhkar and the order-mode button.
 **Independent test**: quickstart 6–9.
 
-- [ ] T022 [US2] `DhikrCard`: faded state with the label chip and «مش محسوب دلوقتي» for 72/73 when `prayerOnly` does not include `lastPrayer.key` (FR-009); sequence variant for 69/106 with the line («٣٣ × ٣ وبعدها مرة» / «٣٣ و٣٣ و٣٤») and «عدّ في السبحة» → `Sebha { sequence }`, «تم» when done (FR-008)
-- [ ] T023 [US2] `AdhkarScreen`: «بعد الصلاة» (progress counts only active adhkar; a finished 69 sequence counts as done), «النوم», «عامة» (cards from `general[]`, «حصن المسلم · hisnNumber», count from Hisn); «بعد الصلاة» resets at each prayer time (FR-005, FR-010)
-- [ ] T024 [US2] Tests in `tests/components/adhkarScreen.test.tsx`: after Dhuhr «٠ من ٦» with 72/73 faded, after Maghrib «٠ من ٧», after Fajr «٠ من ٨», reset at a new prayer, 13 sleep cards, 31 «عامة» cards with 91's count 100, 66/67 count 1, progress goes up by one when the 69 sequence finishes
+- [X] T022 [US2] `DhikrCard`: faded state with the label chip and «مش محسوب دلوقتي» for 72/73 when `prayerOnly` does not include `lastPrayer.key` (FR-009); sequence variant for 69/106 with the line («٣٣ × ٣ وبعدها مرة» / «٣٣ و٣٣ و٣٤») and «عدّ في السبحة» → `Sebha { sequence }`, «تم» when done (FR-008)
+- [X] T023 [US2] `AdhkarScreen`: «بعد الصلاة» (progress counts only active adhkar; a finished 69 sequence counts as done), «النوم», «عامة» (cards from `general[]`, «حصن المسلم · hisnNumber», count from Hisn); «بعد الصلاة» resets at each prayer time (FR-005, FR-010)
+- [X] T024 [US2] Tests in `tests/components/adhkarTabs.test.tsx`: after Dhuhr «٠ من ٦» with 72/73 faded, after Maghrib «٠ من ٧», after Fajr «٠ من ٨», reset at a new prayer, 13 sleep cards, 31 «عامة» cards with 91's count 100, 66/67 count 1, progress goes up by one when the 69 sequence finishes
 
 ## Phase 5: User Story 3 - Sebha (P1)
 

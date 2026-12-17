@@ -257,7 +257,7 @@ export function AdhkarScreen({ navigation, route, onOpenSettings }: Props) {
         renderItem={renderItem}
         contentContainerStyle={styles.list}
         style={styles.flex}
-        initialNumToRender={4}
+        initialNumToRender={8}
         windowSize={7}
       />
     </View>
