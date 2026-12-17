@@ -13,7 +13,7 @@ export function copyText(number: number, text: string): string {
  */
 export function copyDhikr(number: number, text: string): void {
   TahaClipboard.copy(copyText(number, text));
-  if (Platform.OS === 'android' && Number(Platform.Version) < 33) {
+  if (Number(Platform.Version) < 33) {
     ToastAndroid.show('اتنسخ', ToastAndroid.SHORT);
   }
 }

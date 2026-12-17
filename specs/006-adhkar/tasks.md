@@ -86,9 +86,9 @@ owner's review of `data/hisn-groups-report.md`** before anything that reads the 
 **Goal**: hearts, «المفضلة» on S34, «نسخ».
 **Independent test**: quickstart 15–16.
 
-- [ ] T031 [US5] Wire the heart in `DhikrCard` to `toggleFavorite` (filled when favorite, same in every place); «المفضلة» section in `HisnScreen` (newest first, first 3, «كل المفضلة · N أذكار» shows the rest in place; hidden when empty) (FR-019)
-- [ ] T032 [US5] Favorite rows → `HisnChapter { chapter, dhikr }`; `HisnChapterScreen` scrolls to the dhikr and highlights it for 1.5 s (FR-020); wire «نسخ» to `copyDhikr` (FR-021)
-- [ ] T033 [US5] `tests/components/hisnFavorites.test.tsx`: add/remove from a tab and a chapter, order, «كل المفضلة», hidden when empty, open-and-scroll, copy text and toast rule
+- [X] T031 [US5] Wire the heart in `DhikrCard` to `toggleFavorite` (filled when favorite, same in every place); «المفضلة» section in `HisnScreen` (newest first, first 3, «كل المفضلة · N أذكار» shows the rest in place; hidden when empty) (FR-019)
+- [X] T032 [US5] Favorite rows → `HisnChapter { chapter, dhikr }`; `HisnChapterScreen` scrolls to the dhikr and highlights it for 1.5 s (FR-020); wire «نسخ» to `copyDhikr` (FR-021)
+- [X] T033 [US5] `tests/components/hisnFavorites.test.tsx`: add/remove from a tab and a chapter, order, «كل المفضلة», hidden when empty, open-and-scroll, copy text and toast rule
 
 ## Phase 8: User Story 6 - Home shortcuts (P3)
 
