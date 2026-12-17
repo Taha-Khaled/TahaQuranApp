@@ -1,4 +1,5 @@
-# Builds an installable, debug-signed test APK on every push (FR-015, SC-004, constitution 1.1.1).
+# Builds an installable, debug-signed test APK on every push (FR-015, SC-004, constitution 1.1.1),
+# and on main the Play store bundle (AAB) signed with the upload key from secrets.
 name: Android test APK
 
 on:
@@ -47,6 +48,16 @@ jobs:
         # Retried only when Maven answers 429 (scripts/ci-gradle.sh).
         run: bash ../scripts/ci-gradle.sh ../gradle-test.log :app:testDebugUnitTest
 
+      # TEMPORARY (Before Release 1, item 102): compare the release build's Android libraries with
+      # data/android-licenses.json; removed in the same PR.
+      - name: Android licenses check (temporary)
+        working-directory: android
+        continue-on-error: true
+        run: |
+          ./gradlew :app:dependencies --configuration releaseRuntimeClasspath --no-daemon > ../gradle-deps.txt
+          node ../scripts/check-android-licenses.js ../gradle-deps.txt | tee ../licenses-check.txt
+          sed 's/^/::notice title=licenses::/' ../licenses-check.txt
+
       # Crash reporting is on only when this secret exists (research R10).
       - name: Firebase config (optional)
         env:
@@ -84,3 +95,33 @@ jobs:
           name: ${{ steps.name.outputs.name }}
           path: out/*.apk
           retention-days: 30
+
+      # Store bundle: main (or a manual run) with the upload key secrets. The key is decoded to the
+      # runner's temp folder and deleted after the build; it is never in the repo.
+      - name: Store bundle (AAB)
+        id: store
+        if: (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && env.UPLOAD_KEYSTORE_BASE64 != ''
+        working-directory: android
+        env:
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+          TAHA_UPLOAD_STORE_PASSWORD: ${{ secrets.TAHA_UPLOAD_STORE_PASSWORD }}
+          TAHA_UPLOAD_KEY_ALIAS: ${{ secrets.TAHA_UPLOAD_KEY_ALIAS }}
+          TAHA_UPLOAD_KEY_PASSWORD: ${{ secrets.TAHA_UPLOAD_KEY_PASSWORD }}
+        run: |
+          if [ ! -f app/google-services.json ]; then
+            echo "::error title=Store bundle::GOOGLE_SERVICES_JSON is missing: a store build must report crashes (privacy policy)."
+            exit 1
+          fi
+          export TAHA_UPLOAD_STORE_FILE="$RUNNER_TEMP/upload.jks"
+          echo "$UPLOAD_KEYSTORE_BASE64" | base64 --decode > "$TAHA_UPLOAD_STORE_FILE"
+          trap 'rm -f "$TAHA_UPLOAD_STORE_FILE"' EXIT
+          bash ../scripts/ci-gradle.sh ../gradle-store.log bundleRelease -PstoreBuild=true -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+          mkdir -p ../out-store
+          cp app/build/outputs/bundle/release/app-release.aab "../out-store/taha-store-1.0-${GITHUB_SHA::7}.aab"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.store.outcome == 'success'
+        with:
+          name: taha-store-${{ github.sha }}
+          path: out-store/*.aab
+          retention-days: 90

@@ -12,6 +12,17 @@ if (file("google-services.json").exists()) {
 // Writes src/config/buildFlags.ts before the JS bundle is built. Pass -PstoreBuild=true for a
 // store build: it turns off the hidden test crash (research R10).
 def storeBuild = (findProperty("storeBuild") ?: "false").toString() == "true"
+
+// The Play upload key, never in the repo. Read from Gradle properties (e.g. ~/.gradle/gradle.properties)
+// or environment variables (CI secrets): TAHA_UPLOAD_STORE_FILE, TAHA_UPLOAD_STORE_PASSWORD,
+// TAHA_UPLOAD_KEY_ALIAS, TAHA_UPLOAD_KEY_PASSWORD. Only a store build (-PstoreBuild=true) uses it.
+def uploadKey = { String name -> (findProperty(name) ?: System.getenv(name))?.toString() }
+def uploadStoreFile = uploadKey("TAHA_UPLOAD_STORE_FILE")
+if (storeBuild && !(uploadStoreFile && uploadKey("TAHA_UPLOAD_STORE_PASSWORD")
+        && uploadKey("TAHA_UPLOAD_KEY_ALIAS") && uploadKey("TAHA_UPLOAD_KEY_PASSWORD"))) {
+    throw new GradleException("Store build: set TAHA_UPLOAD_STORE_FILE, TAHA_UPLOAD_STORE_PASSWORD, " +
+            "TAHA_UPLOAD_KEY_ALIAS and TAHA_UPLOAD_KEY_PASSWORD (the upload key is never in the repo).")
+}
 def genBuildFlags = tasks.register("genBuildFlags", Exec) {
     workingDir rootProject.file("..")
     def cmd = ["node", "scripts/gen-build-flags.js"]
@@ -114,6 +125,14 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        if (storeBuild) {
+            upload {
+                storeFile file(uploadStoreFile)
+                storePassword uploadKey("TAHA_UPLOAD_STORE_PASSWORD")
+                keyAlias uploadKey("TAHA_UPLOAD_KEY_ALIAS")
+                keyPassword uploadKey("TAHA_UPLOAD_KEY_PASSWORD")
+            }
+        }
     }
     sourceSets {
         // The owner's adhan recordings ship as APK assets straight from assets/adhan, with no
@@ -125,9 +144,9 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            // Test APKs (every push) use the committed debug key so each installs over the last; the
+            // store build (bundleRelease -PstoreBuild=true) is signed with the Play upload key.
+            signingConfig storeBuild ? signingConfigs.upload : signingConfigs.debug
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
