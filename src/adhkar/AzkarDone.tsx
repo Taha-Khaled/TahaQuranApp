@@ -28,7 +28,12 @@ export function AzkarDone({ tab, onOpenSebha, onReview }: Props) {
     <View style={styles.screen}>
       <View style={styles.center}>
         <View style={[styles.halo, { backgroundColor: colors.tint }]}>
-          <View style={[styles.badge, { backgroundColor: colors.goldbg }]}>
+          <View
+            style={[
+              styles.badge,
+              { backgroundColor: colors.goldbg, borderColor: colors.goldline },
+            ]}
+          >
             <Icon name="check" size={36} color={colors.ink} />
           </View>
         </View>
@@ -74,6 +79,7 @@ const styles = StyleSheet.create({
     width: 84,
     height: 84,
     borderRadius: 42,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },

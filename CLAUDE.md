@@ -33,8 +33,8 @@ Backend (later): ASP.NET Core + SQL Server on MonsterASP, with an admin dashboar
 | `data/places-overrides.json` | Hand-written input for the places build: Egypt's 27 governorates, Arab country names, جدة, and the «فلسطين» divisions (no Israel entry). |
 | `assets/adhan/` | The owner's own adhan recordings: `adhan_1/2/3.m4a` and `adhan_fajr.m4a` (has «الصلاة خير من النوم»). |
 | `assets/icon/taha-icon.svg` | App icon (calligraphy «طه» by the owner). |
-| `src/` | App code (TypeScript): `navigation/`, `screens/`, `ui/` (AppText, icons, controls, `BottomSheetList`, `SettingsRow`), `theme/`, `settings/` (MMKV store, S26/S27 lists), `location/` (saved location, `TahaLocation` native module, `locate.ts`, `refresh.ts` GPS refresh on open), `places/` (place data, search, nearest), `prayer/` (adhan-based times, next prayer, formats, Hijri via `TahaCalendar`), `qibla/` (angle, smoothing, `TahaCompass` sensors), `adhan/` (7-day plan, `sync.ts` re-plan, copy and the S15 lines, S22/S12/S24/S28 screens, banners, `TahaAdhan` native module), `firstRun/` (welcome, location, two-step picker), `mushaf/` (S02 index with surah/juz/bookmark tabs, S03 reader around the native `TahaMushafView`, «كمّل القراءة» card, MMKV `mushaf` record: size, position, bookmarks by ayah; `meta.ts` index maths), `crash/` (the only module that may import Firebase), `config/buildFlags.ts` (generated, not in git). Tests in `tests/`. |
-| `android/` | Native Android project (`app.taha.quran`): RTL forced, fonts, launch screen, adaptive icon. `app.taha.quran.adhan`: alarms, `AdhanService` (playback), `AdhanActivity` (S15 over the lock screen), receivers, the WorkManager re-plan. `app.taha.quran.mushaf`: the Quran text asset, pagination on the phone (`Paginator`, pure `PagePacking`, file cache `PageCache`), `TahaMushafView` (RTL ViewPager2, pages drawn from their own text) and the `TahaMushaf` module; JUnit tests in `android/app/src/test`. |
+| `src/` | App code (TypeScript): `navigation/`, `screens/`, `ui/` (AppText, icons, controls, `BottomSheetList`, `SettingsRow`), `theme/`, `settings/` (MMKV store, S26/S27 lists), `location/` (saved location, `TahaLocation` native module, `locate.ts`, `refresh.ts` GPS refresh on open), `places/` (place data, search, nearest), `prayer/` (adhan-based times, next prayer, formats, Hijri via `TahaCalendar`), `adhkar/` (S09/S38/S25 tabs, S10/S37 sebha, S34/S35 Hisn al-Muslim, `DhikrCard`; typed access to the generated `adhkar.json` in `data.ts`; `period.ts` Fajr and prayer resets; MMKV `adhkar` record: counters per place, sequences, sebha, favorites; `TahaClipboard` native module for «نسخ»), `qibla/` (angle, smoothing, `TahaCompass` sensors), `adhan/` (7-day plan, `sync.ts` re-plan, copy and the S15 lines, S22/S12/S24/S28 screens, banners, `TahaAdhan` native module), `firstRun/` (welcome, location, two-step picker), `mushaf/` (S02 index with surah/juz/bookmark tabs, S03 reader around the native `TahaMushafView`, «كمّل القراءة» card, MMKV `mushaf` record: size, position, bookmarks by ayah; `meta.ts` index maths), `crash/` (the only module that may import Firebase), `config/buildFlags.ts` (generated, not in git). Tests in `tests/`. |
+| `android/` | Native Android project (`app.taha.quran`): RTL forced, fonts, launch screen, adaptive icon. `app.taha.quran.adhan`: alarms, `AdhanService` (playback), `AdhanActivity` (S15 over the lock screen), receivers, the WorkManager re-plan. `app.taha.quran.mushaf`: the Quran text asset, pagination on the phone (`Paginator`, pure `PagePacking`, file cache `PageCache`), `TahaMushafView` (RTL ViewPager2, pages drawn from their own text) and the `TahaMushaf` module; JUnit tests in `android/app/src/test`. `app.taha.quran.clipboard`: `TahaClipboard` (copy plain text). |
 | `scripts/` | `fetch-fonts.sh` (pinned fonts + checksums), `gen-icons.js` (icon and launch screen assets), `gen-build-flags.js` (writes `src/config/buildFlags.ts`), `build-places.js` (downloads GeoNames into `.cache/`, writes `data/places.json`; run by hand, not in CI), `gen-adhan-art.js` (S15 art data from the design boards; run by hand), `build-quran.js` (downloads the pinned Hafs 3.0 package and Tanzil's metadata into `.cache/quran/`, writes the Quran text asset, `meta.json` and `data/quran-report.md`; run by hand, needs `unzip`), `lib/hafs-docx.js` (reads the Complex .docx), `render-quran-changes.js` (the five Hafs 2.2 → 3.0 word changes as images in `data/quran-report/`; run by hand, needs Edge or Chrome), `build-adhkar.js` (writes `src/adhkar/data/adhkar.json` and `data/hisn-groups-report.md`; run by hand, fails on any check). |
 | `licenses/` | Licenses of bundled third-party content (`fonts/` incl. the KFGQPC Hafs EULA, `data/GeoNames.md`, `data/KFGQPC-Hafs-text.md`, `data/Tanzil.md`, `data/Hisn-al-Muslim.md`, `libraries/adhan.md`; more with later features). |
 | `.github/workflows/android.yml` | CI: typecheck, lint, tests, Kotlin unit tests (`:app:testDebugUnitTest`), then a debug-signed test APK for every push (artifact `taha-<branch>-<sha7>`). Crashlytics only when the `GOOGLE_SERVICES_JSON` secret is set. |
@@ -62,7 +62,7 @@ Release 1 (no server):
 3. Prayer times & qibla — done, merged
 4. Adhan — done, merged
 5. Mushaf & bookmarks — done, merged (phone checks open: see «Before Release 1»)
-6. Adhkar, Hisn al-Muslim & sebha
+6. Adhkar, Hisn al-Muslim & sebha — built on `006-adhkar`, waiting for the owner's phone test (see «Before Release 1»)
 7. Adhkar notifications
 8. Settings & About
 
@@ -116,6 +116,30 @@ a mid-range Android phone with the latest `main` APK, then close T018 and T047 i
 - [ ] 18. Close and reopen: bookmarks are kept.
 - [ ] 19. TalkBack: Arabic labels on every button and row; a page reads «صفحة P من T، سورة …، من آية N»; swiping turns pages.
 - [ ] 20. No «قراءة | استماع», speaker button or mini player anywhere.
+
+**Feature 6, adhkar (quickstart 1–20, `specs/006-adhkar/quickstart.md`; airplane mode on).** Run before merging
+`006-adhkar`; steps 18–19 are the phone part of T036–T037.
+
+- [ ] 1. At 10:00 «الأذكار» opens on «الصباح», «٠ من ٢٣»; no bell, no «مشاركة».
+- [ ] 2. Ayat al-Kursi (75): one tap → «تم» with a vibration; a 3-count dhikr «١ / ٣» … «تم»; reset → «٠ / ٣».
+- [ ] 3. All 23 done: «تقبّل الله»; «راجع أذكار الصباح» shows the list; «افتح السبحة» opens the sebha.
+- [ ] 4. Close and reopen: counters kept. Clock past tomorrow's Fajr: all zero.
+- [ ] 5. After Asr: «المساء» with 21 adhkar (no 93, 94, 95).
+- [ ] 6. After Dhuhr «بعد الصلاة»: 72/73 faded with «مش محسوب دلوقتي», «٠ من ٦»; Maghrib «٠ من ٧»; Fajr «٠ من ٨»; a new prayer zeroes it.
+- [ ] 7. 69: «٣٣ × ٣ وبعدها مرة», «عدّ في السبحة» → four steps; when finished the card shows «تم».
+- [ ] 8. «النوم»: 13 adhkar; 106 «٣٣ و٣٣ و٣٤» with «عدّ في السبحة».
+- [ ] 9. «عامة»: 31 cards «حصن المسلم · N»; «سُبْحَانَ اللَّهِ وَبِحَمْدِهِ» counts to ١٠٠.
+- [ ] 10. Sebha: 40 taps → one longer vibration at ٣٣, then ٧, «المجموع النهارده ٤٠».
+- [ ] 11. «الْحَمْدُ لِلَّهِ» 5 taps: total ٤٥; back: ٧ kept; «تصفير»: 0, total ٤٥.
+- [ ] 12. 20 fast taps count exactly 20.
+- [ ] 13. «حصن المسلم»: «١٣٢ باب · ٢٦٧ ذكر», six chips, 16 groups closed.
+- [ ] 14. «الأولاد والمرض» 47–53; chapter 49: 147 «مرة واحدة», 148 «٠ / ٧», «الفضل والتخريج», «الباب الجاي · ٥٠»; none on 132.
+- [ ] 15. Heart on 148 → «المفضلة»; the row opens 49 at 148, highlighted; five favorites → «كل المفضلة · ٥ أذكار»; none → section gone.
+- [ ] 16. «نسخ» on 148 and paste: the text, then «حصن المسلم · ١٤٨»; «اتنسخ» on Android 12 and below only.
+- [ ] 17. Home: «أذكار الصباح» (after Asr «أذكار المساء») opens that tab; «السبحة» opens S10; back returns to Home.
+- [ ] 18. Dark mode on every adhkar screen matches the dark PNGs.
+- [ ] 19. TalkBack: Arabic labels on every card, counter, tab and button; counting works.
+- [ ] 20. Largest system font size: adhkar text does not change.
 
 ## Fixed technical decisions
 

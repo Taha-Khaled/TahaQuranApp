@@ -100,9 +100,9 @@ owner's review of `data/hisn-groups-report.md`** before anything that reads the 
 
 ## Phase 9: Polish
 
-- [ ] T036 [P] Accessibility pass on S09, S10, S25, S34, S35, S37, S38: Arabic labels, 48 dp targets, counting with TalkBack (FR-024, SC-006)
-- [ ] T037 [P] Light and dark check against the PNGs in `docs/design/screens/` (FR-023); adhkar text ignores the system font scale
-- [ ] T038 Update `CLAUDE.md` (`src/adhkar/`, `app.taha.quran.clipboard`, feature list), add the «Before Release 1» phone steps for this feature from quickstart 1–20; run typecheck, lint, tests; push; CI green; stop before the merge with the quickstart steps for the owner
+- [X] T036 [P] Accessibility pass on S09, S10, S25, S34, S35, S37, S38: Arabic labels, 48 dp targets, counting with TalkBack (FR-024, SC-006)
+- [X] T037 [P] Light and dark check against the PNGs in `docs/design/screens/` (FR-023); adhkar text ignores the system font scale
+- [X] T038 Update `CLAUDE.md` (`src/adhkar/`, `app.taha.quran.clipboard`, feature list), add the «Before Release 1» phone steps for this feature from quickstart 1–20; run typecheck, lint, tests; push; CI green; stop before the merge with the quickstart steps for the owner
 
 ## Dependencies & order
 
