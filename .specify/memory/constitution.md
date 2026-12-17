@@ -26,8 +26,9 @@ app where connectivity is poor.
 - Any correction to bundled text happens in the data files, with the reference recorded, never in
   rendering code.
 - Every content source and its license MUST be listed in the About > Sources screen and in the
-  shipped license files (Tanzil, KFGQPC font, quranenc, hadith sources, Hisn al-Muslim sources,
-  GeoNames, adhan library).
+  shipped license files. Release 1 bundles: the KFGQPC Hafs text and font, Tanzil, the Hisn
+  al-Muslim sources, GeoNames, the adhan library, the interface fonts and the app's own adhan
+  recordings. Later sources (recitations, hadith books) are added with their release.
 
 Rationale: errors in sacred text are unacceptable to users and to the project owner.
 
@@ -121,4 +122,4 @@ principle, MINOR for adding a principle or section, PATCH for wording. Every fea
 a constitution check, and any deviation is written down with its justification in that plan.
 Product decisions live in the spec document; this file only records the rules for building.
 
-**Version**: 1.1.1 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-15
+**Version**: 1.1.2 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-17
