@@ -37,7 +37,7 @@ Backend (later): ASP.NET Core + SQL Server on MonsterASP, with an admin dashboar
 | `android/` | Native Android project (`app.taha.quran`): RTL forced, fonts, launch screen, adaptive icon. `app.taha.quran.adhan`: alarms, `AdhanService` (playback), `AdhanActivity` (S15 over the lock screen), receivers, the WorkManager re-plan. `app.taha.quran.mushaf`: the Quran text asset, pagination on the phone (`Paginator`, pure `PagePacking`, file cache `PageCache`), `TahaMushafView` (RTL ViewPager2, pages drawn from their own text) and the `TahaMushaf` module; JUnit tests in `android/app/src/test`. `app.taha.quran.clipboard`: `TahaClipboard` (copy plain text). |
 | `scripts/` | `fetch-fonts.sh` (pinned fonts + checksums), `gen-icons.js` (icon and launch screen assets), `gen-build-flags.js` (writes `src/config/buildFlags.ts`), `build-places.js` (downloads GeoNames into `.cache/`, writes `data/places.json`; run by hand, not in CI), `gen-adhan-art.js` (S15 art data from the design boards; run by hand), `build-quran.js` (downloads the pinned Hafs 3.0 package and Tanzil's metadata into `.cache/quran/`, writes the Quran text asset, `meta.json` and `data/quran-report.md`; run by hand, needs `unzip`), `lib/hafs-docx.js` (reads the Complex .docx), `render-quran-changes.js` (the five Hafs 2.2 → 3.0 word changes as images in `data/quran-report/`; run by hand, needs Edge or Chrome), `build-adhkar.js` (writes `src/adhkar/data/adhkar.json` and `data/hisn-groups-report.md`; run by hand, fails on any check). |
 | `licenses/` | Licenses of bundled third-party content (`fonts/` incl. the KFGQPC Hafs EULA, `data/GeoNames.md`, `data/KFGQPC-Hafs-text.md`, `data/Tanzil.md`, `data/Hisn-al-Muslim.md`, `libraries/adhan.md`; more with later features). |
-| `.github/workflows/android.yml` | CI: typecheck, lint, tests, Kotlin unit tests (`:app:testDebugUnitTest`), then a debug-signed test APK for every push (artifact `taha-<branch>-<sha7>`). Crashlytics only when the `GOOGLE_SERVICES_JSON` secret is set. |
+| `.github/workflows/android.yml` | CI: typecheck, lint, tests, Kotlin unit tests (`:app:testDebugUnitTest`), then a debug-signed test APK for every push (artifact `taha-<branch>-<sha7>`). Gradle runs through `scripts/ci-gradle.sh`, which retries only when Maven answers 429. Crashlytics only when the `GOOGLE_SERVICES_JSON` secret is set. |
 
 Not in the repo yet: the 17 hadith books (≈71 MB of diacritized text). They get a build script in
 the hadith feature. The Quran text and mushaf font are in (feature 5); pagination is computed on
@@ -62,7 +62,7 @@ Release 1 (no server):
 3. Prayer times & qibla — done, merged
 4. Adhan — done, merged
 5. Mushaf & bookmarks — done, merged (phone checks open: see «Before Release 1»)
-6. Adhkar, Hisn al-Muslim & sebha — built on `006-adhkar`, waiting for the owner's phone test (see «Before Release 1»)
+6. Adhkar, Hisn al-Muslim & sebha — done, merged (phone checks open: see «Before Release 1»)
 7. Adhkar notifications
 8. Settings & About
 
@@ -79,7 +79,7 @@ Release 3:
 
 ## Before Release 1 (on a phone)
 
-Feature 5 was merged without a phone (owner, 2026-12-17). Before publishing Release 1, run these on
+Features 5 and 6 were merged without a phone (owner, 2026-12-17). Before publishing Release 1, run these on
 a mid-range Android phone with the latest `main` APK, then close T018 and T047 in
 `specs/005-mushaf/tasks.md`.
 
@@ -117,8 +117,8 @@ a mid-range Android phone with the latest `main` APK, then close T018 and T047 i
 - [ ] 19. TalkBack: Arabic labels on every button and row; a page reads «صفحة P من T، سورة …، من آية N»; swiping turns pages.
 - [ ] 20. No «قراءة | استماع», speaker button or mini player anywhere.
 
-**Feature 6, adhkar (quickstart 1–20, `specs/006-adhkar/quickstart.md`; airplane mode on).** Run before merging
-`006-adhkar`; steps 18–19 are the phone part of T036–T037.
+**Feature 6, adhkar (quickstart 1–20, `specs/006-adhkar/quickstart.md`; airplane mode on).** Merged without
+a phone; steps 18–19 are the phone part of T036–T037.
 
 - [ ] 1. At 10:00 «الأذكار» opens on «الصباح», «٠ من ٢٣»; no bell, no «مشاركة».
 - [ ] 2. Ayat al-Kursi (75): one tap → «تم» with a vibration; a 3-count dhikr «١ / ٣» … «تم»; reset → «٠ / ٣».

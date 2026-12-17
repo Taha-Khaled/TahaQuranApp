@@ -44,9 +44,8 @@ jobs:
       # AGP 9 makes unit-test tasks only for the tested build type (debug).
       - name: Kotlin unit tests
         working-directory: android
-        run: |
-          set -o pipefail
-          ./gradlew :app:testDebugUnitTest --no-daemon 2>&1 | tee ../gradle-test.log
+        # Retried only when Maven answers 429 (scripts/ci-gradle.sh).
+        run: bash ../scripts/ci-gradle.sh ../gradle-test.log :app:testDebugUnitTest
 
       # Crash reporting is on only when this secret exists (research R10).
       - name: Firebase config (optional)
@@ -59,9 +58,7 @@ jobs:
         working-directory: android
         # Release build type (bundles the JS) signed with the committed debug key, so every test
         # APK installs over the previous one. ARM only: every supported phone is ARM.
-        run: |
-          set -o pipefail
-          ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a --no-daemon 2>&1 | tee ../gradle-build.log
+        run: bash ../scripts/ci-gradle.sh ../gradle-build.log assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
 
       # Job logs need a GitHub login; annotations don't. Puts Gradle's errors where they can be read.
       - name: Report Gradle errors
