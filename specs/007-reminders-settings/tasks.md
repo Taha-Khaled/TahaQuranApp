@@ -55,8 +55,8 @@ policy is already updated (17 Dec 2026).
 
 **Goal**: S11 complete. **Independent test**: quickstart 15.
 
-- [ ] T019 [US4] `src/screens/SettingsScreen.tsx` (spec FR-016–FR-019): groups «الأذكار» («تكرار الأذكار» with `frequencyValue`, «لا تزعجني» with `quietValue`, both → `AdhkarSettings`) and «طه» («عن التطبيق والمصادر», «الإصدار ١٫٠» from `APP_VERSION`, → `About`); no «القارئ», «مساحة التلاوات», «إشعار حديث اليوم»
-- [ ] T020 [US4] Extend `tests/components/SettingsScreen.test.tsx`: five groups in order, the hidden rows absent, values for every frequency and quiet state, navigation of the new rows
+- [X] T019 [US4] `src/screens/SettingsScreen.tsx` (spec FR-016–FR-019): groups «الأذكار» («تكرار الأذكار» with `frequencyValue`, «لا تزعجني» with `quietValue`, both → `AdhkarSettings`) and «طه» («عن التطبيق والمصادر», «الإصدار ١٫٠» from `APP_VERSION`, → `About`); no «القارئ», «مساحة التلاوات», «إشعار حديث اليوم»
+- [X] T020 [US4] Extend `tests/components/SettingsScreen.test.tsx`: five groups in order, the hidden rows absent, values for every frequency and quiet state, navigation of the new rows
 
 ## Phase 6: User Story 5 - About, sources and licenses (P2)
 

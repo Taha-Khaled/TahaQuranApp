@@ -143,6 +143,7 @@ function Settings({ navigation }: SettingsProps) {
       }
       onOpenAdhanVoice={() => navigation.navigate('AdhanVoice')}
       onOpenBattery={() => navigation.navigate('Battery')}
+      onOpenAdhkarSettings={() => navigation.navigate('AdhkarSettings')}
     />
   );
 }
