@@ -151,8 +151,9 @@ reason, as constitution principle V requires.
   `postinstall` (so `tsc` and Jest always have the file) and from a Gradle task before the JS
   bundle is built, with the `storeBuild` property passed in. No native code needed.
 - **Test crash**: when `TEST_CRASH_ENABLED` (CI test builds; false for store builds later), a
-  3-second long press on the «الإعدادات» title calls `crashlytics().crash()` through
-  `crashReporting.ts`. Nothing about it is visible on screen.
+  tap on the «الإعدادات» title calls `crashlytics().crash()` through `crashReporting.ts`. Nothing
+  about it is visible on screen. (Was a 3-second long press; changed by the owner on 2026-12-18
+  because the hold was cancelled by the slightest scroll.)
 - **Considered**: Sentry (not allowed by the constitution).
 
 ## R11. Installable build for every push

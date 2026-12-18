@@ -49,7 +49,7 @@ Expected: all green, and an artifact `taha-<branch>-<sha>` with one APK.
 
 ## 4. Crash reporting (needs `GOOGLE_SERVICES_JSON`)
 
-1. Open Settings and press and hold the «الإعدادات» title for 3 seconds. The app closes.
+1. Open Settings and tap the «الإعدادات» title once. The app closes.
 2. Reopen the app (the report is sent on the next launch), with network on.
 3. In the Firebase console > Crashlytics, within a few minutes: one crash with device model,
    Android version, app version and the stack trace, and no location, settings or user content.

@@ -45,8 +45,10 @@ type Props = {
   end?: React.ReactNode;
   /** Extra content under the title (e.g. a subtitle). */
   children?: React.ReactNode;
-  /** Hidden action on a long press of the title (test crash on Settings). Nothing visible. */
+  /** Hidden action on a long press of the title (the mushaf timing screen). Nothing visible. */
   onTitleLongPress?: () => void;
+  /** Hidden action on one tap on the title (test crash on Settings, test builds only). */
+  onTitlePress?: () => void;
   /** Long press duration in ms. */
   titleLongPressMs?: number;
   /** Design spacing: S01 Home is 28 top / 8 bottom, aligned to the top; S11 is 24 / 12, centered. */
@@ -61,6 +63,7 @@ export function ScreenHeader({
   end,
   children,
   onTitleLongPress,
+  onTitlePress,
   titleLongPressMs = 3000,
   layout = 'screen',
 }: Props) {
@@ -84,11 +87,12 @@ export function ScreenHeader({
       ]}>
       {start}
       <View style={styles.titleBlock}>
-        {onTitleLongPress ? (
+        {onTitleLongPress || onTitlePress ? (
           <Pressable
             accessible={false}
             delayLongPress={titleLongPressMs}
             onLongPress={onTitleLongPress}
+            onPress={onTitlePress}
             testID="screen-header-title">
             {titleText}
           </Pressable>
