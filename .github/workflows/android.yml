@@ -48,16 +48,6 @@ jobs:
         # Retried only when Maven answers 429 (scripts/ci-gradle.sh).
         run: bash ../scripts/ci-gradle.sh ../gradle-test.log :app:testDebugUnitTest
 
-      # TEMPORARY (Before Release 1, item 102): compare the release build's Android libraries with
-      # data/android-licenses.json; removed in the same PR.
-      - name: Android licenses check (temporary)
-        working-directory: android
-        continue-on-error: true
-        run: |
-          ./gradlew :app:dependencies --configuration releaseRuntimeClasspath --no-daemon > ../gradle-deps.txt
-          node ../scripts/check-android-licenses.js ../gradle-deps.txt | tee ../licenses-check.txt
-          sed 's/^/::notice title=licenses::/' ../licenses-check.txt
-
       # Crash reporting is on only when this secret exists (research R10).
       - name: Firebase config (optional)
         env:
