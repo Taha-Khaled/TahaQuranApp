@@ -146,14 +146,12 @@ reason, as constitution principle V requires.
     `no-restricted-imports`).
   - In CI, the file comes from a repository secret when present.
 - **Build flags**: `scripts/gen-build-flags.js` writes `src/config/buildFlags.ts` (gitignored)
-  with two constants: `TEST_CRASH_ENABLED` (true unless the Gradle property `storeBuild=true`)
-  and `CRASH_REPORTING_CONFIGURED` (true if `android/app/google-services.json` exists). It runs on
-  `postinstall` (so `tsc` and Jest always have the file) and from a Gradle task before the JS
-  bundle is built, with the `storeBuild` property passed in. No native code needed.
-- **Test crash**: when `TEST_CRASH_ENABLED` (CI test builds; false for store builds later), a
-  tap on the «الإعدادات» title calls `crashlytics().crash()` through `crashReporting.ts`. Nothing
-  about it is visible on screen. (Was a 3-second long press; changed by the owner on 2026-12-18
-  because the hold was cancelled by the slightest scroll.)
+  with `CRASH_REPORTING_CONFIGURED` (true if `android/app/google-services.json` exists) and, from
+  feature 7, `APP_VERSION`. It runs on `postinstall` (so `tsc` and Jest always have the file) and
+  from a Gradle task before the JS bundle is built. No native code needed.
+- **Test crash**: removed by the owner on 2026-12-18, after a test crash reached the Firebase
+  console from a test APK. It was a hidden tap on the «الإعدادات» title in test builds only
+  (`TEST_CRASH_ENABLED`, off in store builds).
 - **Considered**: Sentry (not allowed by the constitution).
 
 ## R11. Installable build for every push

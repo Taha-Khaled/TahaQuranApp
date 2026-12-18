@@ -27,7 +27,8 @@ export function RoundButton({
       style={[
         styles.round,
         { backgroundColor: colors.card, borderColor: colors.border },
-      ]}>
+      ]}
+    >
       <Icon name={icon} size={20} color={colors.primary} />
     </PressableTarget>
   );
@@ -47,8 +48,6 @@ type Props = {
   children?: React.ReactNode;
   /** Hidden action on a long press of the title (the mushaf timing screen). Nothing visible. */
   onTitleLongPress?: () => void;
-  /** Hidden action on one tap on the title (test crash on Settings, test builds only). */
-  onTitlePress?: () => void;
   /** Long press duration in ms. */
   titleLongPressMs?: number;
   /** Design spacing: S01 Home is 28 top / 8 bottom, aligned to the top; S11 is 24 / 12, centered. */
@@ -63,7 +62,6 @@ export function ScreenHeader({
   end,
   children,
   onTitleLongPress,
-  onTitlePress,
   titleLongPressMs = 3000,
   layout = 'screen',
 }: Props) {
@@ -74,7 +72,8 @@ export function ScreenHeader({
       accessibilityRole="header"
       weight={700}
       size={titleSize}
-      color={colors[titleColor]}>
+      color={colors[titleColor]}
+    >
       {title}
     </AppText>
   );
@@ -84,16 +83,17 @@ export function ScreenHeader({
         styles.row,
         layout === 'home' ? styles.home : styles.screen,
         { paddingTop: insets.top + (layout === 'home' ? 28 : 24) },
-      ]}>
+      ]}
+    >
       {start}
       <View style={styles.titleBlock}>
-        {onTitleLongPress || onTitlePress ? (
+        {onTitleLongPress ? (
           <Pressable
             accessible={false}
             delayLongPress={titleLongPressMs}
             onLongPress={onTitleLongPress}
-            onPress={onTitlePress}
-            testID="screen-header-title">
+            testID="screen-header-title"
+          >
             {titleText}
           </Pressable>
         ) : (
