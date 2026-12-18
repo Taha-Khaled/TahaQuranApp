@@ -49,13 +49,11 @@ Expected: all green, and an artifact `taha-<branch>-<sha>` with one APK.
 
 ## 4. Crash reporting (needs `GOOGLE_SERVICES_JSON`)
 
-1. Open Settings and tap the «الإعدادات» title once. The app closes.
-2. Reopen the app (the report is sent on the next launch), with network on.
-3. In the Firebase console > Crashlytics, within a few minutes: one crash with device model,
-   Android version, app version and the stack trace, and no location, settings or user content.
-   (US3-2, FR-013)
-4. Without `GOOGLE_SERVICES_JSON`: the APK installs and runs normally, and the long press does
-   nothing. (research R10)
+Done on 2026-12-18: a test crash from a test APK reached the Firebase console (Crashlytics) with
+the stack trace and no location, settings or user content. The hidden test crash was then removed
+(research R10). (US3-2, FR-013)
+
+Without `GOOGLE_SERVICES_JSON`: the APK installs and runs normally. (research R10)
 
 ## 5. Backup off
 

@@ -1,6 +1,5 @@
 import { getApps } from '@react-native-firebase/app';
 import {
-  crash,
   getCrashlytics,
   setCrashlyticsCollectionEnabled,
 } from '@react-native-firebase/crashlytics';
@@ -35,29 +34,4 @@ export function enableCrashReporting(): void {
   }
   enabled = true;
   setCrashlyticsCollectionEnabled(getCrashlytics(), true).catch(() => {});
-}
-
-/** How long the test crash waits for the native crash before throwing from JS. */
-export const TEST_CRASH_FALLBACK_MS = 1500;
-
-/**
- * Hidden test crash for test builds (one tap on the Settings title). The native crash only fires
- * when collection is on, so it turns collection on first. If the app is still alive after
- * TEST_CRASH_FALLBACK_MS (no Firebase app, or the native crash was skipped), it throws from JS:
- * the app always closes, and the JS crash is reported when Crashlytics is running.
- */
-export function testCrash(): void {
-  if (CRASH_REPORTING_CONFIGURED) {
-    try {
-      const crashlytics = getCrashlytics();
-      setCrashlyticsCollectionEnabled(crashlytics, true)
-        .catch(() => {})
-        .then(() => crash(crashlytics));
-    } catch {
-      // No Firebase app: the JS throw below still closes the app.
-    }
-  }
-  setTimeout(() => {
-    throw new Error('Taha test crash');
-  }, TEST_CRASH_FALLBACK_MS);
 }

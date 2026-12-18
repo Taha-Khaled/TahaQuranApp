@@ -6,8 +6,6 @@ import { preAdhanValue } from '../adhan/copy';
 import { PreAdhanSheet } from '../adhan/PreAdhanSheet';
 import { useSetupState } from '../adhan/useSetupState';
 import { voiceInfo } from '../adhan/voices';
-import { TEST_CRASH_ENABLED } from '../config/buildFlags';
-import { testCrash } from '../crash/crashReporting';
 import type { SavedLocation } from '../location/location';
 import { useSavedLocation } from '../location/store';
 import { madhabInfo, methodInfo } from '../prayer/methods';
@@ -88,9 +86,6 @@ export function SettingsScreen({
       <ScreenHeader
         title="الإعدادات"
         titleColor="ink"
-        // Test builds only: one tap on the title sends a test crash (research R10; the store
-        // build has none). A 3-second hold was cancelled by the slightest scroll.
-        onTitlePress={TEST_CRASH_ENABLED ? testCrash : undefined}
         start={
           <RoundButton icon="back" accessibilityLabel="رجوع" onPress={onBack} />
         }

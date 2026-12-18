@@ -9,8 +9,7 @@ if (file("google-services.json").exists()) {
     apply plugin: "com.google.firebase.crashlytics"
 }
 
-// Writes src/config/buildFlags.ts before the JS bundle is built. Pass -PstoreBuild=true for a
-// store build: it turns off the hidden test crash (research R10).
+// -PstoreBuild=true: the Play store build, signed with the upload key below.
 def storeBuild = (findProperty("storeBuild") ?: "false").toString() == "true"
 
 // The Play upload key, never in the repo. Read from Gradle properties (e.g. ~/.gradle/gradle.properties)
@@ -23,13 +22,10 @@ if (storeBuild && !(uploadStoreFile && uploadKey("TAHA_UPLOAD_STORE_PASSWORD")
     throw new GradleException("Store build: set TAHA_UPLOAD_STORE_FILE, TAHA_UPLOAD_STORE_PASSWORD, " +
             "TAHA_UPLOAD_KEY_ALIAS and TAHA_UPLOAD_KEY_PASSWORD (the upload key is never in the repo).")
 }
+// Writes src/config/buildFlags.ts before the JS bundle is built (research R10).
 def genBuildFlags = tasks.register("genBuildFlags", Exec) {
     workingDir rootProject.file("..")
-    def cmd = ["node", "scripts/gen-build-flags.js"]
-    if (storeBuild) {
-        cmd += "--store-build"
-    }
-    commandLine cmd
+    commandLine "node", "scripts/gen-build-flags.js"
 }
 tasks.matching { it.name.startsWith("createBundle") && it.name.endsWith("JsAndAssets") }.configureEach {
     dependsOn genBuildFlags

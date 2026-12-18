@@ -112,7 +112,7 @@ src/
 ├── theme/                       # colors.ts (from tokens), fonts.ts, ThemeProvider, resolveScheme
 ├── ui/                          # AppText, Icon, PressableTarget, ScreenHeader, Segmented
 ├── lib/digits.ts                # toArabicDigits
-├── config/buildFlags.ts         # GENERATED, gitignored: TEST_CRASH_ENABLED, CRASH_REPORTING_CONFIGURED
+├── config/buildFlags.ts         # GENERATED, gitignored: CRASH_REPORTING_CONFIGURED, APP_VERSION
 └── crash/crashReporting.ts      # the only module that touches Firebase; guarded
 tests/unit/                      # settings, theme, digits, tabs, crashReporting guard
 tests/components/                # TabBar, SettingsScreen
