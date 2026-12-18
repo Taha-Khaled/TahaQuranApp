@@ -33,7 +33,9 @@ function load(configured: boolean, apps: unknown[]) {
 
 function expectNoFirebaseCalls(mocks: FirebaseMocks) {
   expect(mocks.crashlytics.getCrashlytics).not.toHaveBeenCalled();
-  expect(mocks.crashlytics.setCrashlyticsCollectionEnabled).not.toHaveBeenCalled();
+  expect(
+    mocks.crashlytics.setCrashlyticsCollectionEnabled,
+  ).not.toHaveBeenCalled();
   expect(mocks.crashlytics.crash).not.toHaveBeenCalled();
 }
 
@@ -42,7 +44,6 @@ describe('crashReporting guard', () => {
     const { mod, mocks } = load(false, [{ name: '[DEFAULT]' }]);
     expect(mod.isCrashReportingReady()).toBe(false);
     mod.enableCrashReporting();
-    mod.testCrash();
     expectNoFirebaseCalls(mocks);
     expect(mocks.app.getApps).not.toHaveBeenCalled();
   });
@@ -51,7 +52,6 @@ describe('crashReporting guard', () => {
     const { mod, mocks } = load(true, []);
     expect(mod.isCrashReportingReady()).toBe(false);
     mod.enableCrashReporting();
-    mod.testCrash();
     expectNoFirebaseCalls(mocks);
   });
 
@@ -60,11 +60,52 @@ describe('crashReporting guard', () => {
     expect(mod.isCrashReportingReady()).toBe(true);
     mod.enableCrashReporting();
     mod.enableCrashReporting();
-    expect(mocks.crashlytics.setCrashlyticsCollectionEnabled).toHaveBeenCalledTimes(1);
-    expect(mocks.crashlytics.setCrashlyticsCollectionEnabled).toHaveBeenCalledWith(
+    expect(
+      mocks.crashlytics.setCrashlyticsCollectionEnabled,
+    ).toHaveBeenCalledTimes(1);
+    expect(
+      mocks.crashlytics.setCrashlyticsCollectionEnabled,
+    ).toHaveBeenCalledWith(
       mocks.crashlytics.getCrashlytics.mock.results[0]?.value,
       true,
     );
     expect(mocks.crashlytics.crash).not.toHaveBeenCalled();
+  });
+});
+
+describe('testCrash (test builds, one tap on the Settings title)', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it('turns collection on, then calls the native crash', async () => {
+    const { mod, mocks } = load(true, [{ name: '[DEFAULT]' }]);
+    mod.testCrash();
+    expect(
+      mocks.crashlytics.setCrashlyticsCollectionEnabled,
+    ).toHaveBeenCalledWith(
+      mocks.crashlytics.getCrashlytics.mock.results[0]?.value,
+      true,
+    );
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(mocks.crashlytics.crash).toHaveBeenCalledTimes(1);
+    jest.clearAllTimers();
+  });
+
+  it('throws from JS when the app is still alive after the wait', () => {
+    const { mod } = load(true, [{ name: '[DEFAULT]' }]);
+    mod.testCrash();
+    expect(() => jest.advanceTimersByTime(mod.TEST_CRASH_FALLBACK_MS)).toThrow(
+      'Taha test crash',
+    );
+  });
+
+  it('without the Firebase config: no Firebase calls, and the JS throw still closes the app', () => {
+    const { mod, mocks } = load(false, []);
+    mod.testCrash();
+    expectNoFirebaseCalls(mocks);
+    expect(() => jest.advanceTimersByTime(mod.TEST_CRASH_FALLBACK_MS)).toThrow(
+      'Taha test crash',
+    );
   });
 });
