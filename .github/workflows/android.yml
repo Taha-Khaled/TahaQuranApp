@@ -1,5 +1,5 @@
 # Builds an installable, debug-signed test APK on every push (FR-015, SC-004, constitution 1.1.1),
-# and on main the Play store bundle (AAB) signed with the upload key from secrets.
+# and on main and release/* branches the Play store bundle (AAB) signed with the upload key from secrets.
 name: Android test APK
 
 on:
@@ -86,11 +86,11 @@ jobs:
           path: out/*.apk
           retention-days: 30
 
-      # Store bundle: main (or a manual run) with the upload key secrets. The key is decoded to the
+      # Store bundle: main, release/* (or a manual run) with the upload key secrets. The key is decoded to the
       # runner's temp folder and deleted after the build; it is never in the repo.
       - name: Store bundle (AAB)
         id: store
-        if: (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && env.UPLOAD_KEYSTORE_BASE64 != ''
+        if: (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release/') || github.event_name == 'workflow_dispatch') && env.UPLOAD_KEYSTORE_BASE64 != ''
         working-directory: android
         env:
           UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}

@@ -11,7 +11,8 @@
   stored on the device only. Android Auto Backup is disabled in v1 (`allowBackup="false"`).
 - Outbound traffic allowed, by release: release 1 sends crash reports to Firebase Crashlytics and
   nothing else; release 2 adds recitation audio from mp3quran.net (the reciter list is bundled and
-  changes only with an app update); release 3 may add the content-update check against our own
+  changes only with an app update; the hadith books and hadith of the day are bundled and add no
+  network destination); release 3 may add the content-update check against our own
   server, if release 3 decides to have one. No analytics, no ads, no tracking SDKs. Adding any
   other network destination, or adding one before its release, requires amending this
   constitution and the privacy policy first.
@@ -68,17 +69,20 @@ other way around.
   mushaf page, system font scaling, per-prayer minute offsets, Ramadan imsak/iftar, tablet layouts
   and Auto Backup.
 - v1 ships in three releases, each published to the store on its own (spec section «خطة
-  الإصدارات», decided 2026-12-15). Phase 2 comes after all three.
+  الإصدارات», decided 2026-12-15; hadith moved from release 3 to release 2 on 2026-12-18). Phase 2
+  comes after all three.
   - Release 1, no server at all, all content inside the app: app shell, first run, prayer times
     and qibla, adhan, mushaf reading and bookmarks, adhkar, Hisn al-Muslim and sebha, adhkar
     notifications, settings and About.
-  - Release 2: listening to recitations, downloads and the mini player; share as image. The
-    reciter list is bundled and updated with app updates.
-  - Release 3: the 17 hadith books, hadith of the day, hadith favorites, content updates, backend
-    and dashboard. Whether a server and dashboard are needed, or content stays in the app and is
-    updated with app updates, is decided when release 3 starts.
+  - Release 2, still no server: listening to recitations, downloads and the mini player; share
+    as image; the 17 hadith books, hadith of the day and hadith favorites. The reciter list, the
+    hadith books and the hadith of the day are bundled and updated with app updates.
+  - Release 3: content updates, backend and dashboard. Whether a server and dashboard are
+    needed, or content stays in the app and is updated with app updates, is decided when release 3
+    starts.
 - A feature or screen MUST NOT be built, partially built or left as hidden UI before its release
-  (for example, no الأحاديث tab and no mini player in release 1).
+  (for example, no الأحاديث tab and no mini player in release 1; no content-update check in
+  release 2).
 - Prefer the simplest implementation that meets the spec. New dependencies need a stated reason in
   the feature plan.
 
@@ -92,7 +96,7 @@ most.
 - App: React Native (bare project, no Expo), TypeScript in strict mode, Hermes. Native Android code
   (Kotlin) only where JavaScript cannot do the job: alarms, the adhan foreground service,
   full-screen intent, boot/time-change receivers, audio focus.
-- Data: bundled SQLite for hadith books from release 3 (compressed asset, unpacked once in the
+- Data: bundled SQLite for hadith books from release 2 (compressed asset, unpacked once in the
   background on first launch); bundled JSON for Quran text and page data, Hisn al-Muslim,
   notification adhkar, hadith of the day and cities. No plain (undiacritized) search copies in v1.
 - Prayer times: the `adhan` library; default method Egyptian General Authority of Survey; Asr
@@ -122,4 +126,4 @@ principle, MINOR for adding a principle or section, PATCH for wording. Every fea
 a constitution check, and any deviation is written down with its justification in that plan.
 Product decisions live in the spec document; this file only records the rules for building.
 
-**Version**: 1.1.2 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-17
+**Version**: 1.2.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-18

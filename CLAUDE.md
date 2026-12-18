@@ -37,7 +37,7 @@ Backend (later): ASP.NET Core + SQL Server on MonsterASP, with an admin dashboar
 | `android/` | Native Android project (`app.taha.quran`): RTL forced, fonts, launch screen, adaptive icon. `app.taha.quran.adhan`: alarms, `AdhanService` (playback), the adhkar reminders (`AdhkarReminders`, channel `adhkar` «تذكير بالأذكار», 30-min late limit, last shown reminder), `AdhanActivity` (S15 over the lock screen), receivers, the WorkManager re-plan. `app.taha.quran.mushaf`: the Quran text asset, pagination on the phone (`Paginator`, pure `PagePacking`, file cache `PageCache`), `TahaMushafView` (RTL ViewPager2, pages drawn from their own text) and the `TahaMushaf` module; JUnit tests in `android/app/src/test`. `app.taha.quran.clipboard`: `TahaClipboard` (copy plain text). |
 | `scripts/` | `fetch-fonts.sh` (pinned fonts + checksums), `gen-icons.js` (icon and launch screen assets), `gen-build-flags.js` (writes `src/config/buildFlags.ts`), `build-places.js` (downloads GeoNames into `.cache/`, writes `data/places.json`; run by hand, not in CI), `gen-adhan-art.js` (S15 art data from the design boards; run by hand), `build-quran.js` (downloads the pinned Hafs 3.0 package and Tanzil's metadata into `.cache/quran/`, writes the Quran text asset, `meta.json` and `data/quran-report.md`; run by hand, needs `unzip`), `lib/hafs-docx.js` (reads the Complex .docx), `render-quran-changes.js` (the five Hafs 2.2 → 3.0 word changes as images in `data/quran-report/`; run by hand, needs Edge or Chrome), `build-adhkar.js` (writes `src/adhkar/data/adhkar.json` and `data/hisn-groups-report.md`; run by hand, fails on any check), `build-about.js` with `lib/about.js` (bundles the JS with Metro into `.cache/about/` to list the shipped packages, writes `src/about/data/about.json`: the policy blocks, the 8 sources and every license text; run by hand after changing the policy, `licenses/`, JS dependencies or `data/android-licenses.json`; a Jest test fails when it is stale), `check-android-licenses.js` (compares `./gradlew :app:dependencies --configuration releaseRuntimeClasspath` output with `data/android-licenses.json`). |
 | `licenses/` | Licenses of bundled third-party content (`fonts/` incl. the KFGQPC Hafs EULA, `data/GeoNames.md`, `data/KFGQPC-Hafs-text.md`, `data/Tanzil.md`, `data/Hisn-al-Muslim.md`, `libraries/adhan.md`, `android/` license texts for the Android libraries; more with later features). `data/android-licenses.json` lists the Android libraries of the release APK by license (hand-written from `./gradlew :app:dependencies`; re-check before each release). |
-| `.github/workflows/android.yml` | CI: typecheck, lint, tests, Kotlin unit tests (`:app:testDebugUnitTest`), then a debug-signed test APK for every push (artifact `taha-<branch>-<sha7>`). On `main` (or a manual run) with the upload-key secrets (`UPLOAD_KEYSTORE_BASE64`, `TAHA_UPLOAD_STORE_PASSWORD`, `TAHA_UPLOAD_KEY_ALIAS`, `TAHA_UPLOAD_KEY_PASSWORD`) and `GOOGLE_SERVICES_JSON`, also the Play bundle: `bundleRelease -PstoreBuild=true`, artifact `taha-store-<sha>`. The upload key is never in the repo; `android/app/build.gradle` reads it from those names as Gradle properties or environment variables. Gradle runs through `scripts/ci-gradle.sh`, which retries only when Maven answers 429. Crashlytics only when the `GOOGLE_SERVICES_JSON` secret is set. |
+| `.github/workflows/android.yml` | CI: typecheck, lint, tests, Kotlin unit tests (`:app:testDebugUnitTest`), then a debug-signed test APK for every push (artifact `taha-<branch>-<sha7>`). On `main` and `release/*` (or a manual run) with the upload-key secrets (`UPLOAD_KEYSTORE_BASE64`, `TAHA_UPLOAD_STORE_PASSWORD`, `TAHA_UPLOAD_KEY_ALIAS`, `TAHA_UPLOAD_KEY_PASSWORD`) and `GOOGLE_SERVICES_JSON`, also the Play bundle: `bundleRelease -PstoreBuild=true`, artifact `taha-store-<sha>`. The upload key is never in the repo; `android/app/build.gradle` reads it from those names as Gradle properties or environment variables. Gradle runs through `scripts/ci-gradle.sh`, which retries only when Maven answers 429. Crashlytics only when the `GOOGLE_SERVICES_JSON` secret is set. |
 
 Not in the repo yet: the 17 hadith books (≈71 MB of diacritized text). They get a build script in
 the hadith feature. The Quran text and mushaf font are in (feature 5); pagination is computed on
@@ -49,9 +49,15 @@ One feature at a time: `/speckit-specify` → `/speckit-plan` → `/speckit-task
 each on its own branch `NNN-short-name`. The owner installs and tries each feature on a phone before
 it is merged. Spec Kit commands live in `.claude/skills/` (unzip `claude-skills.zip` here if missing).
 
+**Release branches.** `release/1.0` was cut from `main` on 2026-12-18 (at `088c4d8`). Release 1 fixes
+are made on a branch from `release/1.0`, merged into `release/1.0`, then merged back into `main`.
+The 1.0 store build (AAB) comes from `release/1.0`, never from `main`. New features (Release 2 and
+later) branch from `main` only. Each later release gets its own `release/N.N` the same way.
+
 Agreed feature order:
 
-The app ships in 3 releases (section «خطة الإصدارات» in the claude.ai spec).
+The app ships in 3 releases (section «خطة الإصدارات» in the claude.ai spec). Hadith moved from
+Release 3 to Release 2 (owner, 2026-12-18).
 
 0. Constitution (done)
 
@@ -63,23 +69,23 @@ Release 1 (no server):
 4. Adhan — done, merged
 5. Mushaf & bookmarks — done, merged (phone checks open: see «Before Release 1»)
 6. Adhkar, Hisn al-Muslim & sebha — done, merged (phone checks open: see «Before Release 1»)
-7. Adhkar notifications + 8. Settings & About, built as one feature (`007-reminders-settings`) — done, merged (phone checks open: see «Before Release 1»)
+7. Adhkar notifications + Settings & About, built as one feature (`007-reminders-settings`) — done, merged (phone checks open: see «Before Release 1»)
 
-Release 2:
+Release 2 (no server):
 
+8. Hadith books & hadith of the day (with hadith favorites) — next
 9. Listening & downloads
 10. Share as image
 
 Release 3:
 
-11. Hadith books & hadith of the day
-12. Content updates
-13. Backend & dashboard (to be decided)
+11. Content updates
+12. Backend & dashboard (to be decided)
 
 ## Before Release 1 (on a phone)
 
 Features 5, 6 and 7 were merged without a phone (owner, 2026-12-17). Before publishing Release 1, run these on
-a mid-range Android phone with the latest `main` APK, then close T018 and T047 in
+a mid-range Android phone with the latest `release/1.0` APK, then close T018 and T047 in
 `specs/005-mushaf/tasks.md`.
 
 **Pagination timing (quickstart §0).** The timing screen stays behind a hidden entry until this passes:
